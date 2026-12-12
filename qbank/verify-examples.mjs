@@ -33,6 +33,10 @@ for (const f of files) {
     const tag = `${std} ${ex.id || '#' + (i + 1)}`;
     ['scenario_ar', 'scenario_en', 'workings_ar', 'workings_en'].forEach((k) => { if (!ex[k] || String(ex[k]).trim().length < 20) err(`${tag}: ${k} ناقص أو قصير`); });
     if (!Array.isArray(ex.refs) || !ex.refs.length) err(`${tag}: مفيش مرجع فقرة`);
+    if (ex.no_entry) {
+      if (!ex.note_ar || !ex.note_en) err(`${tag}: no_entry من غير شرح`);
+      return;
+    }
     if (!Array.isArray(ex.entries) || !ex.entries.length) { err(`${tag}: مفيش قيود`); return; }
     ex.entries.forEach((en, j) => {
       const lines = Array.isArray(en.lines) ? en.lines : [];
@@ -46,7 +50,8 @@ for (const f of files) {
         dr += Number(l.debit) || 0;
         cr += Number(l.credit) || 0;
       });
-      if (Math.abs(dr - cr) > 0.005) err(`${tag} قيد ${j + 1}: مدين ${dr} ≠ دائن ${cr}`);
+      if (dr === 0 && cr === 0) err(`${tag} قيد ${j + 1}: قيد كله أصفار — مش قيد حقيقي`);
+      else if (Math.abs(dr - cr) > 0.005) err(`${tag} قيد ${j + 1}: مدين ${dr} ≠ دائن ${cr}`);
     });
   });
 }

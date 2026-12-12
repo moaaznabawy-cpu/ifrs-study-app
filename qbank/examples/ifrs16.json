@@ -1,0 +1,67 @@
+{
+  "standard": "IFRS 16",
+  "title_ar": "عقود الإيجار",
+  "title_en": "Leases",
+  "examples": [
+    {
+      "id": "ifrs16-ex1",
+      "scenario_ar": "شركة «مركز الأعمال» (شركة وهمية) استأجرت مكتب لمدة ٥ سنوات بدفعات سنوية ١٠٠٠٠٠ جنيه في نهاية كل سنة، ومعدل الفائدة الإضافية للاستقراض ٨٪.",
+      "scenario_en": "Business Centre (a fictional company) leases an office for five years at EGP 100,000 a year payable at each year end, with an incremental borrowing rate of 8%.",
+      "workings_ar": "القيمة الحالية للدفعات = ١٠٠٠٠٠ × معامل القيمة الحالية لسنتين ٥ عند ٨٪ (٣.٩٩٢٧) = ٣٩٩٢٧١ جنيه. إهلاك أصل حق الاستخدام = ٣٩٩٢٧١ ÷ ٥ = ٧٩٨٥٤. السنة الأولى: فائدة = ٣٩٩٢٧١ × ٨٪ = ٣١٩٤٢، والالتزام بعد الدفع = ٣٩٩٢٧١ + ٣١٩٤٢ − ١٠٠٠٠٠ = ٣٣١٢١٣.",
+      "workings_en": "Present value of payments = 100,000 x the 5-year 8% annuity factor (3.9927) = EGP 399,271. Right-of-use depreciation = 399,271 / 5 = EGP 79,854. Year one: interest = 399,271 x 8% = EGP 31,942; liability after the payment = 399,271 + 31,942 - 100,000 = EGP 331,213.",
+      "entries": [
+        {
+          "memo_ar": "إثبات أصل حق الاستخدام والالتزام عند بداية العقد (IFRS 16.22)",
+          "memo_en": "Recognise the right-of-use asset and the lease liability at commencement (IFRS 16.22)",
+          "lines": [
+            { "account_ar": "أصل حق استخدام", "account_en": "Right-of-use asset", "debit": 399271, "credit": 0 },
+            { "account_ar": "التزام إيجار", "account_en": "Lease liability", "debit": 0, "credit": 399271 }
+          ]
+        },
+        {
+          "memo_ar": "فائدة السنة الأولى (IFRS 16.38)",
+          "memo_en": "Year one interest (IFRS 16.38)",
+          "lines": [
+            { "account_ar": "تكلفة تمويل", "account_en": "Finance cost", "debit": 31942, "credit": 0 },
+            { "account_ar": "التزام إيجار", "account_en": "Lease liability", "debit": 0, "credit": 31942 }
+          ]
+        },
+        {
+          "memo_ar": "دفع الإيجار السنوي",
+          "memo_en": "Annual lease payment",
+          "lines": [
+            { "account_ar": "التزام إيجار", "account_en": "Lease liability", "debit": 100000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 100000 }
+          ]
+        },
+        {
+          "memo_ar": "إهلاك أصل حق الاستخدام (IFRS 16.31)",
+          "memo_en": "Depreciation of the right-of-use asset (IFRS 16.31)",
+          "lines": [
+            { "account_ar": "مصروف إهلاك", "account_en": "Depreciation expense", "debit": 79854, "credit": 0 },
+            { "account_ar": "مجمع إهلاك أصل حق الاستخدام", "account_en": "Accumulated depreciation - right-of-use asset", "debit": 0, "credit": 79854 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 16.22", "IFRS 16.26", "IFRS 16.31", "IFRS 16.36", "IFRS 16.38"]
+    },
+    {
+      "id": "ifrs16-ex2",
+      "scenario_ar": "نفس الشركة استأجرت مستودع لمدة ١٠ أشهر بدفعات ٢٠٠٠٠ جنيه كل ٣ أشهر، واختارت الاستفادة من استثناء الإيجارات قصيرة الأجل.",
+      "scenario_en": "The same company leased a warehouse for 10 months at EGP 20,000 a quarter and applied the short-term lease exemption.",
+      "workings_ar": "الاستثناء بيتطبق لأن المدة ١٢ شهر أو أقل (IFRS 16.5). مفيش أصل حق استخدام ولا التزام: الدفعات بتتحمل كمصروف على أساس القسط الثابت. المثال بيفترض ٤ دفعات في السنة المالية = ٨٠٠٠٠ جنيه مصروف.",
+      "workings_en": "The exemption applies because the term is 12 months or less (IFRS 16.5). No right-of-use asset and no liability: payments are expensed on a straight-line basis. The example assumes four payments in the financial year, EGP 80,000 of expense.",
+      "entries": [
+        {
+          "memo_ar": "تحميل دفعات الإيجار قصير الأجل كمصروف (IFRS 16.6)",
+          "memo_en": "Short-term lease payments expensed (IFRS 16.6)",
+          "lines": [
+            { "account_ar": "مصروف إيجار", "account_en": "Lease expense", "debit": 80000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 80000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 16.5", "IFRS 16.6", "IFRS 16.60"]
+    }
+  ]
+}

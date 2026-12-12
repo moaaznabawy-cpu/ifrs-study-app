@@ -1,0 +1,62 @@
+{
+  "standard": "IAS 36",
+  "title_ar": "انخفاض قيمة الأصول",
+  "title_en": "Impairment of assets",
+  "examples": [
+    {
+      "id": "ias36-ex1",
+      "scenario_ar": "شركة «مطاحن الشرق» (شركة وهمية) عندها وحدة مولدة للنقد قيمتها الدفترية ١٠٠٠٠٠٠ جنيه، منها شهرة ١٠٠٠٠٠ جنيه وأصول ثابتة ٩٠٠٠٠٠ جنيه. القيمة القابلة للاسترداد ٨٥٠٠٠٠ جنيه.",
+      "scenario_en": "Sharq Mills (a fictional company) has a cash-generating unit carried at EGP 1,000,000, made of EGP 100,000 goodwill and EGP 900,000 of plant. Its recoverable amount is EGP 850,000.",
+      "workings_ar": "الانخفاض = ١٠٠٠٠٠٠ − ٨٥٠٠٠٠ = ١٥٠٠٠٠ جنيه. التوزيع: الشهرة الأول بالكامل (١٠٠٠٠٠)، والباقي ٥٠٠٠٠ على الأصول الثابتة (٩٠٠٠٠٠) بنسبة قيمتها الدفترية (٥٠٠٠٠ ÷ ٩٠٠٠٠٠ = ٥.٦٪ تقريبًا).",
+      "workings_en": "Impairment = 1,000,000 - 850,000 = EGP 150,000. Allocation: goodwill first in full (100,000), the remaining 50,000 against plant (900,000) in proportion to carrying amount.",
+      "entries": [
+        {
+          "memo_ar": "خسارة انخفاض القيمة وتوزيعها (IAS 36.104)",
+          "memo_en": "Impairment loss and its allocation (IAS 36.104)",
+          "lines": [
+            {
+              "account_ar": "خسارة انخفاض قيمة",
+              "account_en": "Impairment loss",
+              "debit": 150000,
+              "credit": 0
+            },
+            {
+              "account_ar": "الشهرة",
+              "account_en": "Goodwill",
+              "debit": 0,
+              "credit": 100000
+            },
+            {
+              "account_ar": "مجمع انخفاض قيمة الأصول الثابتة",
+              "account_en": "Accumulated impairment - plant",
+              "debit": 0,
+              "credit": 50000
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "IAS 36.6",
+        "IAS 36.18",
+        "IAS 36.104",
+        "IAS 36.122"
+      ]
+    },
+    {
+      "id": "ias36-ex2",
+      "scenario_ar": "شركة «النسيج الحديث» (شركة وهمية) عندها آلة قيمتها الدفترية ٣٠٠٠٠٠ جنيه وقيمتها القابلة للاسترداد ٣٤٠٠٠٠ جنيه. التكلفة التاريخية ٥٠٠٠٠٠ جنيه، ولو مكنش فيه انخفاض كان الإهلاك المتراكم هيبقى ٢٠٠٠٠٠ جنيه.",
+      "scenario_en": "Hadith Textiles (a fictional company) carries a machine at EGP 300,000 with a recoverable amount of EGP 340,000. Historical cost is EGP 500,000 and, absent the earlier impairment, accumulated depreciation would have been EGP 200,000.",
+      "workings_ar": "الفرق ٤٠٠٠٠ جنيه، لكن سقف الرد = التكلفة التاريخية ناقص الإهلاك اللي كان هيتراكم = ٥٠٠٠٠٠ − ٢٠٠٠٠٠ = ٣٠٠٠٠٠. يعني القيمة الدفترية مينفعش تزيد عن ٣٠٠٠٠٠، فالرد = ٣٠٠٠٠٠ − ٣٠٠٠٠٠ = صفر. مثال مهم: مش أي فرق بين القيمة الدفترية والقابلة للاسترداد بيتسجل كرد.",
+      "workings_en": "The gap is EGP 40,000, but the reversal ceiling is historical cost less the depreciation that would have accumulated: 500,000 - 200,000 = 300,000. The carrying amount cannot rise above 300,000, so the reversal is nil. The point: not every gap between carrying amount and recoverable amount is recognised.",
+      "entries": [],
+      "refs": [
+        "IAS 36.114",
+        "IAS 36.117",
+        "IAS 36.119"
+      ],
+      "no_entry": true,
+      "note_ar": "مفيش قيد في المثال ده، وده هو الدرس: القيمة الدفترية ٣٠٠٠٠٠ وصلت سقف الرد، فأي زيادة في القيمة القابلة للاسترداد مش بتتسجل.",
+      "note_en": "There is no entry here, and that is the lesson: the carrying amount of 300,000 has reached the reversal ceiling, so the higher recoverable amount is not recognised."
+    }
+  ]
+}

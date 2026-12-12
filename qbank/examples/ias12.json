@@ -1,0 +1,43 @@
+{
+  "standard": "IAS 12",
+  "title_ar": "ضرائب الدخل",
+  "title_en": "Income taxes",
+  "examples": [
+    {
+      "id": "ias12-ex1",
+      "scenario_ar": "شركة «النيل للأغذية» (شركة وهمية) عندها ربح محاسبي قبل الضريبة ١٠٠٠٠٠٠ جنيه. المصاريف غير المقبولة ضريبيًا ٥٠٠٠٠ جنيه، والدخل المعفى ٢٠٠٠٠ جنيه. معدل الضريبة ٢٢.٥٪.",
+      "scenario_en": "Nile Foods (a fictional company) has accounting profit before tax of EGP 1,000,000, non-deductible expenses of EGP 50,000 and exempt income of EGP 20,000. The tax rate is 22.5%.",
+      "workings_ar": "الربح الخاضع للضريبة = ١٠٠٠٠٠٠ + ٥٠٠٠٠ − ٢٠٠٠٠ = ١٠٣٠٠٠٠. الضريبة الحالية = ١٠٣٠٠٠٠ × ٢٢.٥٪ = ٢٣١٧٥٠ جنيه.",
+      "workings_en": "Taxable profit = 1,000,000 + 50,000 - 20,000 = 1,030,000. Current tax = 1,030,000 x 22.5% = EGP 231,750.",
+      "entries": [
+        {
+          "memo_ar": "إثبات مصروف الضريبة الحالية (IAS 12.12)",
+          "memo_en": "Recognise current tax expense (IAS 12.12)",
+          "lines": [
+            { "account_ar": "مصروف ضريبة الدخل", "account_en": "Income tax expense", "debit": 231750, "credit": 0 },
+            { "account_ar": "ضريبة دخل مستحقة", "account_en": "Current tax payable", "debit": 0, "credit": 231750 }
+          ]
+        }
+      ],
+      "refs": ["IAS 12.12", "IAS 12.46", "IAS 12.58"]
+    },
+    {
+      "id": "ias12-ex2",
+      "scenario_ar": "شركة «الفجر للأجهزة» (شركة وهمية) عندها مخصص ضمان ١٠٠٠٠٠ جنيه محمّل على الأرباح، ومش مسموح بخصمه ضريبيًا غير لما يتدفع فعلاً. معدل الضريبة ٢٢.٥٪.",
+      "scenario_en": "Al-Fajr Devices (a fictional company) carries a warranty provision of EGP 100,000 charged to profit, deductible for tax only when paid. The tax rate is 22.5%.",
+      "workings_ar": "القيمة الدفترية للمخصص ١٠٠٠٠٠، وأساسه الضريبي صفر، فالفرق المؤقت الخاضع للخصم ١٠٠٠٠٠. أصل ضريبي مؤجل = ١٠٠٠٠٠ × ٢٢.٥٪ = ٢٢٥٠٠ جنيه، بيتسجل لأنه متوقع إن فيه أرباح مستقبلية كفاية.",
+      "workings_en": "Carrying amount of the provision is 100,000 and its tax base is nil, so the deductible temporary difference is 100,000. Deferred tax asset = 100,000 x 22.5% = EGP 22,500, recognised because sufficient future taxable profit is expected.",
+      "entries": [
+        {
+          "memo_ar": "إثبات أصل ضريبي مؤجل عن المخصص (IAS 12.24)",
+          "memo_en": "Recognise a deferred tax asset on the provision (IAS 12.24)",
+          "lines": [
+            { "account_ar": "أصل ضريبي مؤجل", "account_en": "Deferred tax asset", "debit": 22500, "credit": 0 },
+            { "account_ar": "دخل ضريبي مؤجل (أو تخفيض مصروف الضريبة)", "account_en": "Deferred tax income (or reduction of tax expense)", "debit": 0, "credit": 22500 }
+          ]
+        }
+      ],
+      "refs": ["IAS 12.5", "IAS 12.15", "IAS 12.24", "IAS 12.47"]
+    }
+  ]
+}
