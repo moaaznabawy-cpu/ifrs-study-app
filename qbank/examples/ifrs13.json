@@ -1,0 +1,44 @@
+{
+  "standard": "IFRS 13",
+  "title_ar": "قياس القيمة العادلة",
+  "title_en": "Fair value measurement",
+  "examples": [
+    {
+      "id": "ifrs13-ex1",
+      "scenario_ar": "شركة «صناعات الرفيق» (شركة وهمية) اشترت معدات مقابل إصدار ١٠٠٠٠ سهم، والسهم بيتم تداوله بـ٥٠ جنيه في سوق نشط. القيمة الاسمية للسهم ١٠ جنيه.",
+      "scenario_en": "Rafiq Industries (a fictional company) acquired equipment by issuing 10,000 shares. The shares trade at EGP 50 in an active market; nominal value is EGP 10.",
+      "workings_ar": "القيمة العادلة للمعدات بتتقاس بسعر السهم في سوق نشط: ١٠٠٠٠ × ٥٠ = ٥٠٠٠٠٠ جنيه (IFRS 13.16 و٧٩). المدخلات دي من المستوى الأول لأنها أسعار معلنة في سوق نشط. رأس المال ١٠٠٠٠ × ١٠ = ١٠٠٠٠٠، وعلاوة إصدار ٤٠٠٠٠٠.",
+      "workings_en": "The equipment is measured at the quoted share price in an active market: 10,000 x 50 = EGP 500,000 (IFRS 13.16, 13.79). These are Level 1 inputs. Share capital is 10,000 x 10 = 100,000 and the share premium is 400,000.",
+      "entries": [
+        {
+          "memo_ar": "قياس الأصل بالقيمة العادلة مقابل إصدار أسهم (IFRS 13.16)",
+          "memo_en": "Measure the asset at fair value against shares issued (IFRS 13.16)",
+          "lines": [
+            { "account_ar": "معدات", "account_en": "Equipment", "debit": 500000, "credit": 0 },
+            { "account_ar": "رأس المال", "account_en": "Share capital", "debit": 0, "credit": 100000 },
+            { "account_ar": "علاوة إصدار أسهم", "account_en": "Share premium", "debit": 0, "credit": 400000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 13.16", "IFRS 13.79", "IFRS 13.76"]
+    },
+    {
+      "id": "ifrs13-ex2",
+      "scenario_ar": "شركة «خدمات الميناء» (شركة وهمية) عندها التزام مالي مصنّف بالمستوى الثالث قيمته العادلة ٨٠٠٠٠٠ جنيه، وفي نهاية السنة بقت ٧٥٠٠٠٠ جنيه بسبب تغير مدخل غير قابل للملاحظة (هامش المخاطرة).",
+      "scenario_en": "Port Services (a fictional company) has a Level 3 financial liability measured at EGP 800,000, which at year end becomes EGP 750,000 because of a change in an unobservable input (risk margin).",
+      "workings_ar": "انخفاض الالتزام ٥٠٠٠٠ جنيه = مكسب، وبيتسجل في الأرباح لأن الالتزام مش ممسوك بالقيمة العادلة عبر الدخل الشامل الآخر. المستوى الثالث معناه إن المدخلات غير قابلة للملاحظة، فالإفصاح عن أسلوب التقييم والتغيرات إلزامي (IFRS 13.93).",
+      "workings_en": "The EGP 50,000 decrease in the liability is a gain recognised in profit or loss, because the liability is not designated at fair value through other comprehensive income. Level 3 means unobservable inputs, so the valuation technique and the changes must be disclosed (IFRS 13.93).",
+      "entries": [
+        {
+          "memo_ar": "إعادة قياس التزام بالمستوى الثالث (IFRS 13.93)",
+          "memo_en": "Remeasure a Level 3 liability (IFRS 13.93)",
+          "lines": [
+            { "account_ar": "التزام مالي", "account_en": "Financial liability", "debit": 50000, "credit": 0 },
+            { "account_ar": "مكسب من تغير القيمة العادلة", "account_en": "Gain on fair value change", "debit": 0, "credit": 50000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 13.61", "IFRS 13.72", "IFRS 13.93", "IFRS 13.91"]
+    }
+  ]
+}

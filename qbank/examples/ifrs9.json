@@ -1,0 +1,51 @@
+{
+  "standard": "IFRS 9",
+  "title_ar": "الأدوات المالية",
+  "title_en": "Financial instruments",
+  "examples": [
+    {
+      "id": "ifrs9-ex1",
+      "scenario_ar": "شركة «توريدات الدلتا» (شركة وهمية) عندها مدينون تجاريون ١٠٠٠٠٠٠ جنيه. خبرتها إن ٣٪ منهم مش هيتحصلوا، والمدينين مش فيها زيادة مخاطر ائتمانية كبيرة، فبتستخدم مخصص خسائر متوقعة على مدى العمر.",
+      "scenario_en": "Delta Supplies (a fictional company) has trade receivables of EGP 1,000,000. Experience shows 3% will not be collected, and there is no significant increase in credit risk, so the simplified approach with lifetime expected credit losses applies.",
+      "workings_ar": "الخسارة المتوقعة = ١٠٠٠٠٠٠ × ٣٪ = ٣٠٠٠٠ جنيه. المدينون بتتسجل بصافي القيمة (١٠٠٠٠٠٠ − ٣٠٠٠٠ = ٩٧٠٠٠٠)، والمخصص بيتكون في حساب منفصل، مش بيتخصم من قيمة الفاتورة نفسها.",
+      "workings_en": "Expected credit loss = 1,000,000 x 3% = EGP 30,000. Receivables are presented net (1,000,000 - 30,000 = 970,000), with the allowance in a separate account rather than written off against the invoice.",
+      "entries": [
+        {
+          "memo_ar": "تكوين مخصص خسائر ائتمانية متوقعة (IFRS 9.5.5.15)",
+          "memo_en": "Recognise the expected credit loss allowance (IFRS 9.5.5.15)",
+          "lines": [
+            { "account_ar": "خسارة انخفاض قيمة المدينين", "account_en": "Impairment loss on receivables", "debit": 30000, "credit": 0 },
+            { "account_ar": "مخصص خسائر ائتمانية متوقعة", "account_en": "Loss allowance for expected credit losses", "debit": 0, "credit": 30000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 9.5.5.15", "IFRS 9.5.5.17", "IFRS 9.B5.5.35"]
+    },
+    {
+      "id": "ifrs9-ex2",
+      "scenario_ar": "شركة «استثمارات النيل» (شركة وهمية) عندها سند مصنّف بالتكلفة المطفأة بقيمة إجمالية ٥٠٠٠٠٠٠ جنيه، معدل الفائدة الفعلي ٦٪، والخسائر الائتمانية المتوقعة لـ١٢ شهر ٠.٥٪. السند في المرحلة الأولى.",
+      "scenario_en": "Nile Investments (a fictional company) holds a bond measured at amortised cost with a gross carrying amount of EGP 5,000,000, an effective interest rate of 6%, and 12-month expected credit losses of 0.5%. The asset is in stage 1.",
+      "workings_ar": "إيراد الفائدة في المرحلة الأولى بيتحسب على القيمة الإجمالية: ٥٠٠٠٠٠٠ × ٦٪ = ٣٠٠٠٠٠ جنيه. الخسارة المتوقعة = ٥٠٠٠٠٠٠ × ٠.٥٪ = ٢٥٠٠٠ جنيه. لو كان في المرحلة التانية أو التالتة، الفائدة كانت هتتحسب على الصافي بعد المخصص.",
+      "workings_en": "In stage 1 interest revenue is calculated on the gross carrying amount: 5,000,000 x 6% = EGP 300,000. The expected credit loss = 5,000,000 x 0.5% = EGP 25,000. In stage 2 or 3, interest would be calculated on the net amount after the allowance.",
+      "entries": [
+        {
+          "memo_ar": "إيراد الفائدة بالمعدل الفعلي (IFRS 9.5.4.1)",
+          "memo_en": "Interest revenue at the effective rate (IFRS 9.5.4.1)",
+          "lines": [
+            { "account_ar": "فائدة مستحقة على السند", "account_en": "Interest receivable on the bond", "debit": 300000, "credit": 0 },
+            { "account_ar": "إيراد فائدة", "account_en": "Interest revenue", "debit": 0, "credit": 300000 }
+          ]
+        },
+        {
+          "memo_ar": "مخصص خسائر متوقعة لـ١٢ شهر (IFRS 9.5.5.5)",
+          "memo_en": "12-month expected credit loss allowance (IFRS 9.5.5.5)",
+          "lines": [
+            { "account_ar": "خسارة ائتمانية متوقعة", "account_en": "Expected credit loss expense", "debit": 25000, "credit": 0 },
+            { "account_ar": "مخصص خسائر ائتمانية متوقعة", "account_en": "Loss allowance", "debit": 0, "credit": 25000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 9.5.4.1", "IFRS 9.5.5.5", "IFRS 9.5.5.1"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "standard": "IFRS 18",
+  "title_ar": "العرض والإفصاح في القوائم المالية",
+  "title_en": "Presentation and disclosure in financial statements",
+  "examples": [
+    {
+      "id": "ifrs18-ex1",
+      "scenario_ar": "شركة «تجارة الشام» (شركة وهمية) عندها: إيراد ١٠٠٠٠٠٠، تكلفة مبيعات ٦٠٠٠٠٠، مصاريف تشغيل ١٠٠٠٠٠، إيراد فائدة على النقدية ١٠٠٠٠، فائدة على قرض بنكي ٣٠٠٠٠. المطلوب ترتيبها على تصنيفات IFRS 18 والمجاميع الفرعية.",
+      "scenario_en": "Sham Trading (a fictional company) reports revenue 1,000,000, cost of sales 600,000, operating expenses 100,000, interest income on cash 10,000 and interest on a bank loan 30,000. Required: classify under the IFRS 18 categories and show the new subtotals.",
+      "workings_ar": "الربح التشغيلي = ١٠٠٠٠٠٠ − ٦٠٠٠٠٠ − ١٠٠٠٠٠ = ٣٠٠٠٠٠ (تصنيف تشغيلي). إيراد الفائدة على النقدية بيتصنف استثماري (١٠٠٠٠)، والفائدة على القرض تمويلي (٣٠٠٠٠). الربح قبل التمويل والضرائب = ٣٠٠٠٠٠ + ١٠٠٠٠ = ٣١٠٠٠٠. الربح قبل الضريبة = ٣١٠٠٠٠ − ٣٠٠٠٠ = ٢٨٠٠٠٠. **مفيش قيد محاسبي هنا:** ده عرض وإفصاح، مش قياس — الأرقام نفسها ما بتتغيرش، اللي بيتغير مكانها في القائمة.",
+      "workings_en": "Operating profit = 1,000,000 - 600,000 - 100,000 = 300,000 (operating category). Interest income on cash is investing (10,000); the loan interest is financing (30,000). Profit before financing and income taxes = 300,000 + 10,000 = 310,000. Profit before tax = 310,000 - 30,000 = 280,000. There is no journal entry: this is presentation and disclosure, not measurement; the numbers do not change, only where they appear.",
+      "no_entry": true,
+      "note_ar": "مفيش قيد في المثال ده. IFRS 18 معيار عرض وإفصاح، فالتصنيف الجديد للمجاميع الفرعية مش بيعمل قيد — بيغيّر شكل قائمة الأرباح والخسائر بس.",
+      "note_en": "No journal entry here. IFRS 18 is a presentation and disclosure standard: the new subtotals do not create entries, they change the layout of the statement of profit or loss.",
+      "refs": ["IFRS 18 — التصنيفات التشغيلية/الاستثمارية/التمويلية (رقم الفقرة يحتاج مراجعة)", "IFRS 18 — المجاميع الفرعية الإلزامية (رقم الفقرة يحتاج مراجعة)"]
+    },
+    {
+      "id": "ifrs18-ex2",
+      "scenario_ar": "نفس الشركة بتعلن للمستثمرين «ربح تشغيلي معدّل» ٣٢٠٠٠٠ جنيه، بعد استبعاد ٢٠٠٠٠ جنيه مصاريف إعادة هيكلة. الربح التشغيلي حسب المعيار ٣٠٠٠٠٠ جنيه.",
+      "scenario_en": "The same company tells investors its adjusted operating profit is 320,000, excluding 20,000 of restructuring costs. Operating profit under the standard is 300,000.",
+      "workings_ar": "«الربح التشغيلي المعدّل» ده مقياس أداء محدد من الإدارة (MPM) لأنه مش مطلوب بالمعيار. لازم يتحسب صح (٣٠٠٠٠٠ + ٢٠٠٠٠ = ٣٢٠٠٠٠)، ويفصح عنه في إيضاح واحد مع مصالحة بالأرقام للمجموع الفرعي بالمعيار، وتفسير ليه المقياس ده مفيد وليه المصاريف اتستبعدت. برضه مفيش قيد: مفيش تغيير في القوائم، بس إفصاح إضافي.",
+      "workings_en": "The adjusted operating profit is a management-defined performance measure (MPM) because the standard does not require it. It must be calculated correctly (300,000 + 20,000 = 320,000), disclosed in a single note with a reconciliation to the IFRS subtotal, and explained: why the measure is useful and why the costs were excluded. Again no entry: no change to the statements, only additional disclosure.",
+      "no_entry": true,
+      "note_ar": "مفيش قيد. المقياس المحدد من الإدارة بيتحسب ويعرض في إيضاح، ومش بيدخل دفتر اليومية.",
+      "note_en": "No entry. A management-defined performance measure is computed and disclosed in a note; it does not enter the journal.",
+      "refs": ["IFRS 18 — مقاييس الأداء المحددة من الإدارة (رقم الفقرة يحتاج مراجعة)"]
+    }
+  ]
+}
