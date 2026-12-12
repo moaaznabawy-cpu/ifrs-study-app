@@ -1,0 +1,51 @@
+{
+  "standard": "IAS 2",
+  "title_ar": "المخزون",
+  "title_en": "Inventories",
+  "examples": [
+    {
+      "id": "ias2-ex1",
+      "scenario_ar": "شركة «نور للتجارة» (شركة وهمية) اشترت ١٠٠٠ وحدة بسعر ٥٠ جنيه للوحدة، ودفعت ٢٠٠٠ جنيه نقل. في نهاية السنة، ٢٠٠ وحدة اتضررت وقيمتها البيعية المتوقعة ٤٨ جنيه للوحدة بعد خصم مصاريف البيع.",
+      "scenario_en": "Nour Trading (a fictional company) bought 1,000 units at EGP 50 each and paid EGP 2,000 freight. At year end, 200 units are damaged and their net realisable value is EGP 48 each after selling costs.",
+      "workings_ar": "تكلفة الوحدة = (٥٠٠٠٠ + ٢٠٠٠) ÷ ١٠٠٠ = ٥٢ جنيه. صافي القيمة البيعية للوحدة = ٤٨. الهبوط = ٢٠٠ × (٥٢ − ٤٨) = ٨٠٠ جنيه.",
+      "workings_en": "Cost per unit = (50,000 + 2,000) / 1,000 = EGP 52. NRV per unit = EGP 48. Write-down = 200 x (52 - 48) = EGP 800.",
+      "entries": [
+        {
+          "memo_ar": "شراء المخزون مع تكاليف الشراء",
+          "memo_en": "Purchase of inventory including costs of purchase",
+          "lines": [
+            { "account_ar": "المخزون", "account_en": "Inventory", "debit": 52000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 52000 }
+          ]
+        },
+        {
+          "memo_ar": "هبوط المخزون إلى صافي القيمة البيعية (IAS 2.9)",
+          "memo_en": "Write-down of inventory to net realisable value (IAS 2.9)",
+          "lines": [
+            { "account_ar": "تكلفة المبيعات (خسارة هبوط المخزون)", "account_en": "Cost of sales (inventory write-down)", "debit": 800, "credit": 0 },
+            { "account_ar": "المخزون", "account_en": "Inventory", "debit": 0, "credit": 800 }
+          ]
+        }
+      ],
+      "refs": ["IAS 2.9", "IAS 2.10", "IAS 2.28"]
+    },
+    {
+      "id": "ias2-ex2",
+      "scenario_ar": "نفس الشركة عندها رصيد أول المدة ١٠٠ وحدة بتكلفة ٤٠ جنيه، واشترت ٣٠٠ وحدة بـ٥٢ جنيه، وباعت ٢٥٠ وحدة. المطلوب: التكلفة بطريقة المتوسط المرجح وطريقة الوارد أولًا يصرف أولًا (FIFO).",
+      "scenario_en": "The same company holds 100 units at EGP 40 opening, buys 300 units at EGP 52, and sells 250 units. Required: cost of sales under weighted average and under FIFO.",
+      "workings_ar": "المتوسط المرجح: التكلفة المتاحة = (١٠٠ × ٤٠) + (٣٠٠ × ٥٢) = ١٩٦٠٠ لـ٤٠٠ وحدة، متوسط الوحدة ٤٩، تكلفة المبيعات = ٢٥٠ × ٤٩ = ١٢٢٥٠، والمخزون آخر المدة ٧٣٥٠. FIFO: تكلفة المبيعات = (١٠٠ × ٤٠) + (١٥٠ × ٥٢) = ١١٨٠٠، والمخزون آخر المدة ٧٨٠٠.",
+      "workings_en": "Weighted average: goods available = (100 x 40) + (300 x 52) = 19,600 for 400 units, average EGP 49; cost of sales = 250 x 49 = 12,250; closing inventory 7,350. FIFO: cost of sales = (100 x 40) + (150 x 52) = 11,800; closing inventory 7,800.",
+      "entries": [
+        {
+          "memo_ar": "إثبات تكلفة المبيعات (متوسط مرجح)",
+          "memo_en": "Recognise cost of sales (weighted average)",
+          "lines": [
+            { "account_ar": "تكلفة المبيعات", "account_en": "Cost of sales", "debit": 12250, "credit": 0 },
+            { "account_ar": "المخزون", "account_en": "Inventory", "debit": 0, "credit": 12250 }
+          ]
+        }
+      ],
+      "refs": ["IAS 2.23", "IAS 2.25", "IAS 2.27"]
+    }
+  ]
+}
