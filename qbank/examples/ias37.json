@@ -1,0 +1,51 @@
+{
+  "standard": "IAS 37",
+  "title_ar": "المخصصات والالتزامات المحتملة والأصول المحتملة",
+  "title_en": "Provisions, contingent liabilities and contingent assets",
+  "examples": [
+    {
+      "id": "ias37-ex1",
+      "scenario_ar": "شركة «الفارس للمقاولات» (شركة وهمية) عندها قضية قانونية محتملة بنسبة كبيرة، وأفضل تقدير للتسوية ٥٠٠٠٠٠ جنيه بتتدفع بعد ٣ سنوات. معدل الخصم ٥٪ سنويًا.",
+      "scenario_en": "Al-Fares Contracting (a fictional company) faces a probable legal claim with a best estimate of EGP 500,000 payable in three years. The discount rate is 5% a year.",
+      "workings_ar": "القيمة الحالية = ٥٠٠٠٠٠ ÷ (١.٠٥)^٣ = ٥٠٠٠٠٠ ÷ ١.١٥٧٦٢٥ = ٤٣١٩١٨ جنيه (تقريبًا). المخصص بيتسجل بالقيمة الحالية لأن أثر الخصم جوهري، والفرق بيتحمل سنويًا كفائدة.",
+      "workings_en": "Present value = 500,000 / 1.05^3 = 500,000 / 1.157625 = EGP 431,918 (rounded). The provision is measured at present value because the time value is material, and the unwinding is charged as finance cost each year.",
+      "entries": [
+        {
+          "memo_ar": "إثبات المخصص بالقيمة الحالية (IAS 37.45)",
+          "memo_en": "Recognise the provision at present value (IAS 37.45)",
+          "lines": [
+            { "account_ar": "مصروف قضية (أو أصل مرتبط)", "account_en": "Claim expense (or related asset)", "debit": 431918, "credit": 0 },
+            { "account_ar": "مخصص قضية قانونية", "account_en": "Provision for legal claim", "debit": 0, "credit": 431918 }
+          ]
+        },
+        {
+          "memo_ar": "فك الخصم للسنة الأولى (IAS 37.60)",
+          "memo_en": "Unwinding of the discount, year one (IAS 37.60)",
+          "lines": [
+            { "account_ar": "تكلفة تمويل", "account_en": "Finance cost", "debit": 21596, "credit": 0 },
+            { "account_ar": "مخصص قضية قانونية", "account_en": "Provision for legal claim", "debit": 0, "credit": 21596 }
+          ]
+        }
+      ],
+      "refs": ["IAS 37.14", "IAS 37.36", "IAS 37.45", "IAS 37.60"]
+    },
+    {
+      "id": "ias37-ex2",
+      "scenario_ar": "شركة «مصنع الوادي» (شركة وهمية) عندها عقد شراء إجباري لمواد بـ٩٠٠٠٠ جنيه، والمنافع الاقتصادية المتوقعة من العقد ٦٠٠٠٠ جنيه بس، ومفيش طريقة للخروج من العقد.",
+      "scenario_en": "Wadi Factory (a fictional company) has a binding purchase contract for materials costing EGP 90,000, with expected economic benefits of only EGP 60,000, and no way out of the contract.",
+      "workings_ar": "العقد مرهق (onerous): التزامات العقد (٩٠٠٠٠) أكبر من منافعه (٦٠٠٠٠)، فالمخصص = ٣٠٠٠٠ جنيه، وده أقل تكلفة صافية للوفاء بالعقد.",
+      "workings_en": "The contract is onerous: unavoidable costs of EGP 90,000 exceed expected benefits of EGP 60,000, so the provision is EGP 30,000, the lower net cost of fulfilling the contract.",
+      "entries": [
+        {
+          "memo_ar": "مخصص عقد مرهق (IAS 37.66)",
+          "memo_en": "Provision for an onerous contract (IAS 37.66)",
+          "lines": [
+            { "account_ar": "خسارة عقد مرهق", "account_en": "Loss on onerous contract", "debit": 30000, "credit": 0 },
+            { "account_ar": "مخصص عقد مرهق", "account_en": "Provision for onerous contract", "debit": 0, "credit": 30000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 37.10", "IAS 37.66", "IAS 37.68"]
+    }
+  ]
+}

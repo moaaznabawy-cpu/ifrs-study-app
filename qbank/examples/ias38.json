@@ -1,0 +1,67 @@
+{
+  "standard": "IAS 38",
+  "title_ar": "الأصول غير الملموسة",
+  "title_en": "Intangible assets",
+  "examples": [
+    {
+      "id": "ias38-ex1",
+      "scenario_ar": "شركة «تِك نور» (شركة وهمية) صرفت ١٢٠٠٠٠ جنيه على مرحلة البحث، و٣٠٠٠٠٠ جنيه على مرحلة التطوير بعد ما استوفت شروط الرسملة. الأصل الناتج عمره الإنتاجي ٥ سنوات.",
+      "scenario_en": "Tech Nour (a fictional company) spent EGP 120,000 on research and EGP 300,000 on development after the capitalisation criteria were met. The resulting asset has a five-year useful life.",
+      "workings_ar": "مصاريف البحث بتتحمل كمصروف ومش بتترسمل (IAS 38.54). تطوير ٣٠٠٠٠٠ بيترسمل لأنه استوفى الشروط. الإطفاء السنوي = ٣٠٠٠٠٠ ÷ ٥ = ٦٠٠٠٠ جنيه.",
+      "workings_en": "Research is expensed and cannot be capitalised (IAS 38.54). The EGP 300,000 development cost is capitalised because the criteria were met. Annual amortisation = 300,000 / 5 = EGP 60,000.",
+      "entries": [
+        {
+          "memo_ar": "تحميل مصاريف البحث كمصروف",
+          "memo_en": "Research costs expensed",
+          "lines": [
+            { "account_ar": "مصروف بحث وتطوير", "account_en": "Research and development expense", "debit": 120000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 120000 }
+          ]
+        },
+        {
+          "memo_ar": "رسملة تكاليف التطوير (IAS 38.57)",
+          "memo_en": "Capitalise development costs (IAS 38.57)",
+          "lines": [
+            { "account_ar": "أصل غير ملموس — تطوير", "account_en": "Intangible asset - development", "debit": 300000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 300000 }
+          ]
+        },
+        {
+          "memo_ar": "إطفاء السنة الأولى (IAS 38.97)",
+          "memo_en": "First year amortisation (IAS 38.97)",
+          "lines": [
+            { "account_ar": "مصروف الإطفاء", "account_en": "Amortisation expense", "debit": 60000, "credit": 0 },
+            { "account_ar": "مجمع إطفاء الأصل غير الملموس", "account_en": "Accumulated amortisation - intangible", "debit": 0, "credit": 60000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 38.54", "IAS 38.57", "IAS 38.97", "IAS 38.104"]
+    },
+    {
+      "id": "ias38-ex2",
+      "scenario_ar": "شركة «سوق البرمجيات» (شركة وهمية) اشترت علامة تجارية بـ٨٠٠٠٠٠ جنيه، والعمر الإنتاجي غير محدد لأن العلامة متجددة بلا تكلفة جوهرية. بعد سنتين قررت الإدارة إن العمر بقى ١٠ سنوات من تاريخ القرار.",
+      "scenario_en": "Souq Software (a fictional company) bought a trademark for EGP 800,000 with an indefinite useful life because renewal costs nothing material. After two years management decides the remaining life is ten years from that date.",
+      "workings_ar": "طول ما العمر غير محدد: مفيش إطفاء، وفيه اختبار انخفاض سنوي (IAS 38.107 و١١٧). بعد ما العمر بقى محدد: مفيش إطفاء بأثر رجعي، والإطفاء بيبدأ من تاريخ التغيير: ٨٠٠٠٠٠ ÷ ١٠ = ٨٠٠٠٠ جنيه في السنة، من السنة التالتة.",
+      "workings_en": "While the life is indefinite there is no amortisation, but an annual impairment test is required (IAS 38.107, 38.117). When the life becomes finite, no restatement: amortisation starts from the date of change, 800,000 / 10 = EGP 80,000 a year from year three.",
+      "entries": [
+        {
+          "memo_ar": "شراء العلامة التجارية",
+          "memo_en": "Purchase of the trademark",
+          "lines": [
+            { "account_ar": "أصل غير ملموس — علامة تجارية", "account_en": "Intangible asset - trademark", "debit": 800000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 800000 }
+          ]
+        },
+        {
+          "memo_ar": "إطفاء السنة التالتة بعد تحول العمر لعمر محدد (IAS 38.104)",
+          "memo_en": "Year three amortisation after the life became finite (IAS 38.104)",
+          "lines": [
+            { "account_ar": "مصروف الإطفاء", "account_en": "Amortisation expense", "debit": 80000, "credit": 0 },
+            { "account_ar": "مجمع إطفاء العلامة التجارية", "account_en": "Accumulated amortisation - trademark", "debit": 0, "credit": 80000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 38.104", "IAS 38.107", "IAS 38.117"]
+    }
+  ]
+}
