@@ -12,18 +12,31 @@
       "no_entry": true,
       "note_ar": "مفيش قيد في المثال ده. IFRS 18 معيار عرض وإفصاح، فالتصنيف الجديد للمجاميع الفرعية مش بيعمل قيد — بيغيّر شكل قائمة الأرباح والخسائر بس.",
       "note_en": "No journal entry here. IFRS 18 is a presentation and disclosure standard: the new subtotals do not create entries, they change the layout of the statement of profit or loss.",
-      "refs": ["IFRS 18 — التصنيفات التشغيلية/الاستثمارية/التمويلية (رقم الفقرة يحتاج مراجعة)", "IFRS 18 — المجاميع الفرعية الإلزامية (رقم الفقرة يحتاج مراجعة)"]
+      "refs": [
+        "IFRS 18.47",
+        "IFRS 18.52",
+        "IFRS 18.53",
+        "IFRS 18.69(a)",
+        "IFRS 18.70",
+        "IFRS 18.71"
+      ]
     },
     {
       "id": "ifrs18-ex2",
       "scenario_ar": "نفس الشركة بتعلن للمستثمرين «ربح تشغيلي معدّل» ٣٢٠٠٠٠ جنيه، بعد استبعاد ٢٠٠٠٠ جنيه مصاريف إعادة هيكلة. الربح التشغيلي حسب المعيار ٣٠٠٠٠٠ جنيه.",
       "scenario_en": "The same company tells investors its adjusted operating profit is 320,000, excluding 20,000 of restructuring costs. Operating profit under the standard is 300,000.",
-      "workings_ar": "«الربح التشغيلي المعدّل» ده مقياس أداء محدد من الإدارة (MPM) لأنه مش مطلوب بالمعيار. لازم يتحسب صح (٣٠٠٠٠٠ + ٢٠٠٠٠ = ٣٢٠٠٠٠)، ويفصح عنه في إيضاح واحد مع مصالحة بالأرقام للمجموع الفرعي بالمعيار، وتفسير ليه المقياس ده مفيد وليه المصاريف اتستبعدت. برضه مفيش قيد: مفيش تغيير في القوائم، بس إفصاح إضافي.",
-      "workings_en": "The adjusted operating profit is a management-defined performance measure (MPM) because the standard does not require it. It must be calculated correctly (300,000 + 20,000 = 320,000), disclosed in a single note with a reconciliation to the IFRS subtotal, and explained: why the measure is useful and why the costs were excluded. Again no entry: no change to the statements, only additional disclosure.",
+      "workings_ar": "«الربح التشغيلي المعدّل» ده مقياس أداء محدد من الإدارة (MPM) لأنه مش مطلوب بالمعيار (IFRS 18.117)، ومش من الاستثناءات في 18.118. لازم يتحسب صح (٣٠٠٠٠٠ + ٢٠٠٠٠ = ٣٢٠٠٠٠)، ويفصح عنه في إيضاح واحد مع مصالحة بالأرقام للمجموع الفرعي بالمعيار، وتفسير ليه المقياس مفيد وليه المصاريف اتستبعدت (18.121). الأساس إن استخدام المقياس في تواصل عام بيفترض إنه بيعبّر عن رأي الإدارة، والافتراض ده بيتدحض بس بدليل (18.119–18.120). برضه مفيش قيد: مفيش تغيير في القوائم، بس إفصاح إضافي.",
+      "workings_en": "Adjusted operating profit is a management-defined performance measure (MPM) because the standard does not require it (IFRS 18.117) and it is not one of the excluded subtotals (18.118). It must be calculated correctly (300,000 + 20,000 = 320,000) and disclosed with a reconciliation to the IFRS subtotal and an explanation of why the measure is useful and why the costs were excluded (18.121). Using the measure in public communications raises a presumption that it communicates management's view, rebuttable only with reasonable and supportable information (18.119-18.120). Still no entry: no change to the statements, only additional disclosure.",
       "no_entry": true,
       "note_ar": "مفيش قيد. المقياس المحدد من الإدارة بيتحسب ويعرض في إيضاح، ومش بيدخل دفتر اليومية.",
       "note_en": "No entry. A management-defined performance measure is computed and disclosed in a note; it does not enter the journal.",
-      "refs": ["IFRS 18 — مقاييس الأداء المحددة من الإدارة (رقم الفقرة يحتاج مراجعة)"]
+      "refs": [
+        "IFRS 18.117",
+        "IFRS 18.118",
+        "IFRS 18.119",
+        "IFRS 18.120",
+        "IFRS 18.121"
+      ]
     }
   ]
 }
