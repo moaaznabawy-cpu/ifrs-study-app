@@ -1,0 +1,60 @@
+{
+  "standard": "IFRS 15",
+  "title_ar": "الإيراد من العقود مع العملاء",
+  "title_en": "Revenue from contracts with customers",
+  "examples": [
+    {
+      "id": "ifrs15-ex1",
+      "scenario_ar": "شركة «مدار للأنظمة» (شركة وهمية) باعت معدات بـ١٢٠٠٠٠ جنيه مع خدمة صيانة سنتين داخل السعر. سعر البيع المستقل للمعدات ١٠٠٠٠٠ جنيه، وللخدمة ٥٠٠٠٠ جنيه.",
+      "scenario_en": "Madar Systems (a fictional company) sold equipment for EGP 120,000 including two years of maintenance. Standalone selling prices are EGP 100,000 for the equipment and EGP 50,000 for the service.",
+      "workings_ar": "مجموع أسعار البيع المستقلة = ١٥٠٠٠٠. نصيب المعدات = ١٢٠٠٠٠ × (١٠٠٠٠٠ ÷ ١٥٠٠٠٠) = ٨٠٠٠٠. نصيب الخدمة = ١٢٠٠٠٠ × (٥٠٠٠٠ ÷ ١٥٠٠٠٠) = ٤٠٠٠٠. الإيراد المسجل فورًا ٨٠٠٠٠، والباقي التزام تعاقدي بيتحل على السنتين (٢٠٠٠٠ في السنة).",
+      "workings_en": "Total standalone price = 150,000. Equipment allocation = 120,000 x (100,000 / 150,000) = 80,000. Service allocation = 120,000 x (50,000 / 150,000) = 40,000. Revenue recognised now is 80,000; the rest is a contract liability released over two years (20,000 a year).",
+      "entries": [
+        {
+          "memo_ar": "إثبات البيع وتوزيع السعر على التزامات الأداء (IFRS 15.73)",
+          "memo_en": "Recognise the sale and allocate the price to performance obligations (IFRS 15.73)",
+          "lines": [
+            { "account_ar": "النقدية أو المدينون", "account_en": "Cash or receivables", "debit": 120000, "credit": 0 },
+            { "account_ar": "إيراد بيع المعدات", "account_en": "Revenue from equipment", "debit": 0, "credit": 80000 },
+            { "account_ar": "التزام تعاقدي — خدمة الصيانة", "account_en": "Contract liability - maintenance", "debit": 0, "credit": 40000 }
+          ]
+        },
+        {
+          "memo_ar": "إثبات إيراد سنة الصيانة الأولى",
+          "memo_en": "Recognise the first year of maintenance revenue",
+          "lines": [
+            { "account_ar": "التزام تعاقدي — خدمة الصيانة", "account_en": "Contract liability - maintenance", "debit": 20000, "credit": 0 },
+            { "account_ar": "إيراد خدمة الصيانة", "account_en": "Maintenance service revenue", "debit": 0, "credit": 20000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 15.73", "IFRS 15.76", "IFRS 15.79", "IFRS 15.106"]
+    },
+    {
+      "id": "ifrs15-ex2",
+      "scenario_ar": "شركة «بناء الدلتا» (شركة وهمية) بتنفذ عقد إنشاء بسعر إجمالي ١٠٠٠٠٠٠ جنيه وتكلفة متوقعة ٨٠٠٠٠٠ جنيه. في السنة الأولى تكبدت تكاليف ٢٠٠٠٠٠ جنيه، والعقد بيتنفذ على مدى فترة، والتقدم بيتقاس بالتكلفة.",
+      "scenario_en": "Binaa Al-Delta (a fictional company) performs a construction contract for a fixed price of EGP 1,000,000 with expected total cost of EGP 800,000. In year one it incurred EGP 200,000 of cost; the contract is performed over time and progress is measured by cost.",
+      "workings_ar": "نسبة الإنجاز = ٢٠٠٠٠٠ ÷ ٨٠٠٠٠٠ = ٢٥٪. الإيراد = ١٠٠٠٠٠٠ × ٢٥٪ = ٢٥٠٠٠٠. تكلفة المبيعات = ٢٠٠٠٠٠. الربح ٥٠٠٠٠.",
+      "workings_en": "Progress = 200,000 / 800,000 = 25%. Revenue = 1,000,000 x 25% = 250,000. Cost of sales = 200,000. Profit = 50,000.",
+      "entries": [
+        {
+          "memo_ar": "إيراد العقد حسب نسبة الإنجاز (IFRS 15.39)",
+          "memo_en": "Contract revenue by progress (IFRS 15.39)",
+          "lines": [
+            { "account_ar": "أصل عقد (مستحقات غير مفوترة)", "account_en": "Contract asset (unbilled)", "debit": 250000, "credit": 0 },
+            { "account_ar": "إيراد عقود الإنشاء", "account_en": "Construction contract revenue", "debit": 0, "credit": 250000 }
+          ]
+        },
+        {
+          "memo_ar": "إثبات تكلفة العقد",
+          "memo_en": "Recognise contract cost",
+          "lines": [
+            { "account_ar": "تكلفة المبيعات", "account_en": "Cost of sales", "debit": 200000, "credit": 0 },
+            { "account_ar": "أعمال تحت التنفيذ (تكاليف العقد)", "account_en": "Work in progress (contract costs)", "debit": 0, "credit": 200000 }
+          ]
+        }
+      ],
+      "refs": ["IFRS 15.35", "IFRS 15.39", "IFRS 15.41", "IFRS 15.107"]
+    }
+  ]
+}

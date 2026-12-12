@@ -1,0 +1,51 @@
+{
+  "standard": "IAS 23",
+  "title_ar": "تكاليف الاقتراض",
+  "title_en": "Borrowing costs",
+  "examples": [
+    {
+      "id": "ias23-ex1",
+      "scenario_ar": "شركة «إنشاءات المستقبل» (شركة وهمية) بتتبني مصنع، وأخذت قرض مخصص ١٠٠٠٠٠٠ جنيه بفائدة ١٠٪ سنويًا، وصرفت على الإنشاء على مدى السنة. المصنع أصل مؤهل.",
+      "scenario_en": "Mostaqbal Construction (a fictional company) is building a factory funded by a specific loan of EGP 1,000,000 at 10% a year, and spent on construction through the year. The factory is a qualifying asset.",
+      "workings_ar": "تكاليف الاقتراض = ١٠٠٠٠٠٠ × ١٠٪ = ١٠٠٠٠٠ جنيه. المصنع أصل مؤهل (بياخد وقت طويل لحد ما يبقى جاهز للاستخدام)، فالفائدة بتترسمل بالكامل: ١٠٠٠٠٠ جنيه تضاف لتكلفة الأصل ومش بتتحمل كمصروف.",
+      "workings_en": "Borrowing costs = 1,000,000 x 10% = EGP 100,000. The factory is a qualifying asset, so the full 100,000 is capitalised as part of its cost rather than expensed.",
+      "entries": [
+        {
+          "memo_ar": "رسملة تكاليف الاقتراض في تكلفة الأصل المؤهل (IAS 23.8)",
+          "memo_en": "Capitalise borrowing costs in the cost of the qualifying asset (IAS 23.8)",
+          "lines": [
+            { "account_ar": "أعمال تحت التنفيذ — المصنع", "account_en": "Construction in progress - factory", "debit": 100000, "credit": 0 },
+            { "account_ar": "فائدة مستحقة", "account_en": "Interest payable", "debit": 0, "credit": 100000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 23.5", "IAS 23.8", "IAS 23.10", "IAS 23.17"]
+    },
+    {
+      "id": "ias23-ex2",
+      "scenario_ar": "شركة «تجميع الأثاث» (شركة وهمية) عندها قروض عامة ٢٠٠٠٠٠٠ جنيه بتكلفة فائدة ١٨٠٠٠٠ جنيه في السنة، وصرفت ٦٠٠٠٠٠ جنيه على أصل مؤهل. متوسط الأصول المؤهلة خلال السنة ٢٤٠٠٠٠٠ جنيه.",
+      "scenario_en": "Furniture Assembly (a fictional company) has general borrowings of EGP 2,000,000 costing EGP 180,000 a year and spent EGP 600,000 on a qualifying asset. Average qualifying assets during the year were EGP 2,400,000.",
+      "workings_ar": "معدل الرسملة = ١٨٠٠٠٠ ÷ ٢٠٠٠٠٠٠ = ٩٪. تكاليف الاقتراض القابلة للرسملة = ٦٠٠٠٠٠ × ٩٪ = ٥٤٠٠٠ جنيه. الباقي ١٢٦٠٠٠ جنيه بيتحمل كمصروف. الحد الأقصى للرسملة هو التكاليف الفعلية، فمفيش تجاوز.",
+      "workings_en": "Capitalisation rate = 180,000 / 2,000,000 = 9%. Borrowing costs eligible for capitalisation = 600,000 x 9% = EGP 54,000. The remaining 126,000 is expensed. Capitalisation cannot exceed the actual cost incurred.",
+      "entries": [
+        {
+          "memo_ar": "رسملة جزء من تكاليف القروض العامة (IAS 23.14)",
+          "memo_en": "Capitalise part of the general borrowing costs (IAS 23.14)",
+          "lines": [
+            { "account_ar": "أعمال تحت التنفيذ", "account_en": "Construction in progress", "debit": 54000, "credit": 0 },
+            { "account_ar": "مصروف فائدة", "account_en": "Interest expense", "debit": 0, "credit": 54000 }
+          ]
+        },
+        {
+          "memo_ar": "تحميل باقي الفائدة كمصروف",
+          "memo_en": "Expense the remaining interest",
+          "lines": [
+            { "account_ar": "مصروف فائدة", "account_en": "Interest expense", "debit": 126000, "credit": 0 },
+            { "account_ar": "فائدة مستحقة", "account_en": "Interest payable", "debit": 0, "credit": 126000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 23.12", "IAS 23.13", "IAS 23.14"]
+    }
+  ]
+}

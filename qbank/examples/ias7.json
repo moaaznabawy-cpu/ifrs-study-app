@@ -1,0 +1,97 @@
+{
+  "standard": "IAS 7",
+  "title_ar": "قائمة التدفقات النقدية",
+  "title_en": "Statement of cash flows",
+  "examples": [
+    {
+      "id": "ias7-ex1",
+      "scenario_ar": "شركة «مخابز الصباح» (شركة وهمية) ربحها قبل الضريبة ٥٠٠٠٠٠ جنيه، وإهلاك ٨٠٠٠٠ جنيه، والمدينون زادوا ٦٠٠٠٠ جنيه، والدائنون قلّوا ٢٠٠٠٠ جنيه، والضريبة المدفوعة ٤٠٠٠٠ جنيه.",
+      "scenario_en": "Sabah Bakeries (a fictional company) reports profit before tax of EGP 500,000, depreciation of EGP 80,000, an increase in receivables of EGP 60,000, a decrease in payables of EGP 20,000 and tax paid of EGP 40,000.",
+      "workings_ar": "التدفق التشغيلي بالطريقة غير المباشرة: ٥٠٠٠٠٠ + ٨٠٠٠٠ − ٦٠٠٠٠ − ٢٠٠٠٠ = ٥٠٠٠٠٠، ناقص ضريبة مدفوعة ٤٠٠٠٠ = ٤٦٠٠٠٠ جنيه. الزيادة في المدينين والانخفاض في الدائنون بيتخصموا لأنهم ربح محاسبي مش كاش.",
+      "workings_en": "Indirect-method operating cash flow: 500,000 + 80,000 - 60,000 - 20,000 = 500,000, less tax paid of 40,000 = EGP 460,000. The receivable increase and payable decrease are deducted because they are accounting profit, not cash.",
+      "entries": [
+        {
+          "memo_ar": "دفع الضريبة (تدفق تشغيلي) — القيد الوحيد اللي بيتسجل هنا",
+          "memo_en": "Tax paid (operating outflow) - the only entry recorded here",
+          "lines": [
+            {
+              "account_ar": "ضريبة دخل مستحقة",
+              "account_en": "Current tax payable",
+              "debit": 40000,
+              "credit": 0
+            },
+            {
+              "account_ar": "النقدية",
+              "account_en": "Cash",
+              "debit": 0,
+              "credit": 40000
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "IAS 7.18",
+        "IAS 7.20",
+        "IAS 7.14",
+        "IAS 7.35"
+      ]
+    },
+    {
+      "id": "ias7-ex2",
+      "scenario_ar": "شركة «ورشة الأمل» (شركة وهمية) اشترت آلة بـ٣٠٠٠٠٠ جنيه كاش، وباعت آلة قديمة قيمتها الدفترية ٤٠٠٠٠ جنيه بـ٥٠٠٠٠ جنيه كاش.",
+      "scenario_en": "Amal Workshop (a fictional company) bought a machine for EGP 300,000 cash and sold an old machine with a carrying amount of EGP 40,000 for EGP 50,000 cash.",
+      "workings_ar": "الشراء ٣٠٠٠٠٠ تدفق خارج من الأنشطة الاستثمارية. البيع ٥٠٠٠٠ تدفق داخل، وفيه ربح ١٠٠٠٠ جنيه بيتشال من الربح المحاسبي في الطريقة غير المباشرة عشان مايتحسبش مرتين، لأن الكاش كله ظاهر في الاستثمارية.",
+      "workings_en": "The purchase is a EGP 300,000 investing outflow. The sale is a 50,000 inflow, and the EGP 10,000 gain is removed from accounting profit in the indirect method so it is not counted twice, since the whole cash amount appears under investing.",
+      "entries": [
+        {
+          "memo_ar": "شراء آلة كاش (تدفق استثماري خارج)",
+          "memo_en": "Purchase of a machine for cash (investing outflow)",
+          "lines": [
+            {
+              "account_ar": "آلات",
+              "account_en": "Machinery",
+              "debit": 300000,
+              "credit": 0
+            },
+            {
+              "account_ar": "النقدية",
+              "account_en": "Cash",
+              "debit": 0,
+              "credit": 300000
+            }
+          ]
+        },
+        {
+          "memo_ar": "بيع آلة قديمة (تدفق استثماري داخل) والربح",
+          "memo_en": "Sale of the old machine (investing inflow) and the gain",
+          "lines": [
+            {
+              "account_ar": "النقدية",
+              "account_en": "Cash",
+              "debit": 50000,
+              "credit": 0
+            },
+            {
+              "account_ar": "آلات (القيمة الدفترية)",
+              "account_en": "Machinery (carrying amount)",
+              "debit": 0,
+              "credit": 40000
+            },
+            {
+              "account_ar": "ربح بيع أصل",
+              "account_en": "Gain on disposal",
+              "debit": 0,
+              "credit": 10000
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "IAS 7.10",
+        "IAS 7.16",
+        "IAS 7.31",
+        "IAS 7.39"
+      ]
+    }
+  ]
+}

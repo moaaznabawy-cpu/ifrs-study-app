@@ -1,0 +1,53 @@
+{
+  "standard": "IAS 40",
+  "title_ar": "العقارات الاستثمارية",
+  "title_en": "Investment property",
+  "examples": [
+    {
+      "id": "ias40-ex1",
+      "scenario_ar": "شركة «عقارات النخيل» (شركة وهمية) اشترت مبنى للإيجار بـ٢٠٠٠٠٠٠ جنيه واختارت نموذج القيمة العادلة. في نهاية السنة القيمة العادلة بقت ٢١٥٠٠٠٠ جنيه، ومصاريف تقييم ٥٠٠٠ جنيه.",
+      "scenario_en": "Nakheel Real Estate (a fictional company) bought a building to let for EGP 2,000,000 and elected the fair value model. At year end the fair value is EGP 2,150,000; valuation fees were EGP 5,000.",
+      "workings_ar": "الزيادة في القيمة العادلة = ٢١٥٠٠٠٠ − ٢٠٠٠٠٠٠ = ١٥٠٠٠٠ جنيه، وبتتسجل في الأرباح أو الخسائر مباشرة (IAS 40.35) لأن ده نموذج القيمة العادلة. مصاريف التقييم ٥٠٠٠ بتتحمل كمصروف في نفس السنة. مفيش إهلاك على عقار بالقيمة العادلة.",
+      "workings_en": "Fair value gain = 2,150,000 - 2,000,000 = EGP 150,000, recognised in profit or loss (IAS 40.35) under the fair value model. The EGP 5,000 valuation fee is expensed in the year. No depreciation on a property carried at fair value.",
+      "entries": [
+        {
+          "memo_ar": "زيادة القيمة العادلة للعقار الاستثماري (IAS 40.35)",
+          "memo_en": "Fair value gain on investment property (IAS 40.35)",
+          "lines": [
+            { "account_ar": "عقار استثماري", "account_en": "Investment property", "debit": 150000, "credit": 0 },
+            { "account_ar": "ربح من تقييم عقار استثماري", "account_en": "Gain on fair value of investment property", "debit": 0, "credit": 150000 }
+          ]
+        },
+        {
+          "memo_ar": "تحميل مصاريف التقييم كمصروف",
+          "memo_en": "Valuation fee expensed",
+          "lines": [
+            { "account_ar": "مصاريف تشغيل", "account_en": "Operating expenses", "debit": 5000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 5000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 40.33", "IAS 40.35", "IAS 40.40", "IAS 40.75"]
+    },
+    {
+      "id": "ias40-ex2",
+      "scenario_ar": "شركة «بيت العائلة» (شركة وهمية) كانت بتستخدم مبنى كمقر لها (أصل ثابت، تكلفة ١٠٠٠٠٠٠ جنيه، مجمع إهلاك ٢٠٠٠٠٠ جنيه)، وقررت تأجّره للغير فبقى عقار استثماري. القيمة العادلة يوم التحويل ٩٠٠٠٠٠ جنيه.",
+      "scenario_en": "Beit Al-Aila (a fictional company) used a building as its own office (PPE, cost EGP 1,000,000, accumulated depreciation EGP 200,000) and decided to let it out, so it became investment property. Fair value on the date of transfer is EGP 900,000.",
+      "workings_ar": "القيمة الدفترية يوم التحويل = ١٠٠٠٠٠٠ − ٢٠٠٠٠٠ = ٨٠٠٠٠٠. الفرق للقيمة العادلة = ١٠٠٠٠٠ جنيه، وبيتسجل في الدخل الشامل الآخر كفائض إعادة تقييم (IAS 40.61 مع IAS 16.39) لأن الأصل كان ممسوك بالتكلفة ولسه ما اتحولش لنموذج القيمة العادلة.",
+      "workings_en": "Carrying amount on transfer = 1,000,000 - 200,000 = 800,000. The EGP 100,000 difference to fair value goes to other comprehensive income as a revaluation surplus (IAS 40.61 applying IAS 16.39), because the asset was held under the cost model before the transfer.",
+      "entries": [
+        {
+          "memo_ar": "تحويل من أصل ثابت إلى عقار استثماري (IAS 40.61)",
+          "memo_en": "Transfer from PPE to investment property (IAS 40.61)",
+          "lines": [
+            { "account_ar": "عقار استثماري", "account_en": "Investment property", "debit": 900000, "credit": 0 },
+            { "account_ar": "مجمع إهلاك المبنى", "account_en": "Accumulated depreciation - building", "debit": 200000, "credit": 0 },
+            { "account_ar": "المبنى (بالتكلفة)", "account_en": "Building (at cost)", "debit": 0, "credit": 1000000 },
+            { "account_ar": "فائض إعادة تقييم (دخل شامل آخر)", "account_en": "Revaluation surplus (other comprehensive income)", "debit": 0, "credit": 100000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 40.57", "IAS 40.60", "IAS 40.61"]
+    }
+  ]
+}

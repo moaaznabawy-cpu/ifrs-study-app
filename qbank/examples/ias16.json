@@ -1,0 +1,51 @@
+{
+  "standard": "IAS 16",
+  "title_ar": "الممتلكات والآلات والمعدات",
+  "title_en": "Property, plant and equipment",
+  "examples": [
+    {
+      "id": "ias16-ex1",
+      "scenario_ar": "شركة «واحة الصناعة» (شركة وهمية) اشترت آلة بـ٥٠٠٠٠٠ جنيه، وتكلفة التركيب ٢٠٠٠٠ جنيه، والعمر الإنتاجي ٥ سنوات، والقيمة المتبقية ٥٠٠٠٠ جنيه. طريقة القسط الثابت.",
+      "scenario_en": "Wahat Al-Sinaa (a fictional company) bought a machine for EGP 500,000 with EGP 20,000 installation cost, a 5-year useful life and EGP 50,000 residual value. Straight-line method.",
+      "workings_ar": "التكلفة = ٥٠٠٠٠٠ + ٢٠٠٠٠ = ٥٢٠٠٠٠ (تكاليف التركيب جزء من التكلفة). الإهلاك السنوي = (٥٢٠٠٠٠ − ٥٠٠٠٠) ÷ ٥ = ٩٤٠٠٠ جنيه.",
+      "workings_en": "Cost = 500,000 + 20,000 = 520,000 (installation is part of cost). Annual depreciation = (520,000 - 50,000) / 5 = EGP 94,000.",
+      "entries": [
+        {
+          "memo_ar": "شراء الآلة وتكاليف التركيب",
+          "memo_en": "Purchase of the machine and installation",
+          "lines": [
+            { "account_ar": "الممتلكات والآلات والمعدات", "account_en": "Property, plant and equipment", "debit": 520000, "credit": 0 },
+            { "account_ar": "النقدية", "account_en": "Cash", "debit": 0, "credit": 520000 }
+          ]
+        },
+        {
+          "memo_ar": "إهلاك السنة الأولى (IAS 16.48)",
+          "memo_en": "First year depreciation (IAS 16.48)",
+          "lines": [
+            { "account_ar": "مصروف الإهلاك", "account_en": "Depreciation expense", "debit": 94000, "credit": 0 },
+            { "account_ar": "مجمع إهلاك الآلات", "account_en": "Accumulated depreciation - machinery", "debit": 0, "credit": 94000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 16.15", "IAS 16.16", "IAS 16.43", "IAS 16.48", "IAS 16.50"]
+    },
+    {
+      "id": "ias16-ex2",
+      "scenario_ar": "نفس الشركة أعادت تقييم مبنى: القيمة الدفترية ٣٠٠٠٠٠ جنيه والقيمة العادلة ٣٦٠٠٠٠ جنيه، ومفيش فائض تقييم قديم. المطلوب: القيد وموضع الفرق.",
+      "scenario_en": "The same company revalues a building: carrying amount EGP 300,000, fair value EGP 360,000, with no previous revaluation surplus. Required: the entry and where the difference goes.",
+      "workings_ar": "الفرق = ٣٦٠٠٠٠ − ٣٠٠٠٠٠ = ٦٠٠٠٠ جنيه زيادة، بتتسجل في الدخل الشامل الآخر (فائض إعادة التقييم) مش في الأرباح، لأنها أول إعادة تقييم ومفيش خسارة سابقة اتسجلت في الأرباح.",
+      "workings_en": "Difference = 360,000 - 300,000 = EGP 60,000 increase, recognised in other comprehensive income (revaluation surplus) rather than profit or loss, because it is a first revaluation with no prior loss charged to profit.",
+      "entries": [
+        {
+          "memo_ar": "زيادة إعادة التقييم إلى الدخل الشامل الآخر (IAS 16.39)",
+          "memo_en": "Revaluation increase to other comprehensive income (IAS 16.39)",
+          "lines": [
+            { "account_ar": "الممتلكات والآلات والمعدات", "account_en": "Property, plant and equipment", "debit": 60000, "credit": 0 },
+            { "account_ar": "فائض إعادة التقييم (دخل شامل آخر)", "account_en": "Revaluation surplus (other comprehensive income)", "debit": 0, "credit": 60000 }
+          ]
+        }
+      ],
+      "refs": ["IAS 16.31", "IAS 16.39", "IAS 16.41"]
+    }
+  ]
+}
