@@ -43,6 +43,26 @@ for (const f of files) {
     const key = String(q.stem_ar).replace(/\s+/g, ' ').trim();
     if (stems.has(key)) err(`${tag}: سؤال مكرر (نفس ${stems.get(key)})`); else stems.set(key, tag);
   });
+  // فحص تناقض الإجابة مع الشرح: لو الشرح مبيذكرش نص الإجابة الصح ولا أي جزء منه،
+  // يبقى ممكن الشرح بيتكلم عن اختيار تاني — بنطلعه تحذير للمراجعة اليدوية.
+  const norm = (t) => String(t)
+    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\u060C\u061B.,:;!?()\[\]{}«»"'\-–—]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const mismatch = [];
+  qs.forEach((q, i) => {
+    const tag = `${std} ${q.id || '#' + (i + 1)}`;
+    const ans = norm((q.options_ar || [])[q.correct] || '');
+    const exp = norm(q.explain_ar || '');
+    if (!ans || !exp) return;
+    const tokens = ans.split(' ').filter((t) => t.length > 1);
+    const hit = exp.includes(ans) || tokens.some((t) => exp.includes(t));
+    if (!hit) mismatch.push(tag);
+  });
+  if (mismatch.length) console.log(`  تحذير: ${mismatch.length} سؤال الشرح فيه مش بيذكر نص الإجابة (مراجعة يدوية): ${mismatch.join(', ')}`);
   const total = dist.reduce((a, b) => a + b, 0);
   if (total && Math.max(...dist) / total > 0.5) console.log(`  تنبيه: ${std} — ${Math.round(Math.max(...dist) / total * 100)}٪ من الإجابات في موضع واحد`);
 }
