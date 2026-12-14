@@ -8,7 +8,7 @@
    "scenario_ar": "شركة «صناعات الرفيق» (شركة وهمية) اشترت معدات مقابل إصدار ١٠٠٠٠ سهم، والسهم بيتم تداوله بـ٥٠ جنيه في سوق نشط. القيمة الاسمية للسهم ١٠ جنيه.",
    "scenario_en": "Rafiq Industries (a fictional company) acquired equipment by issuing 10,000 shares. The shares trade at EGP 50 in an active market; nominal value is EGP 10.",
    "workings_ar": "القيمة العادلة للمعدات بتتقاس بسعر السهم في سوق نشط: ١٠٠٠٠ × ٥٠ = ٥٠٠٠٠٠ جنيه (IFRS 13 — مرجع عام و٧٩). المدخلات دي من المستوى الأول لأنها أسعار معلنة في سوق نشط. رأس المال ١٠٠٠٠ × ١٠ = ١٠٠٠٠٠، وعلاوة إصدار ٤٠٠٠٠٠.",
-   "workings_en": "The equipment is measured at the quoted share price in an active market: 10,000 x 50 = EGP 500,000 (IFRS 13 — مرجع عام, 13.79). These are Level 1 inputs. Share capital is 10,000 x 10 = 100,000 and the share premium is 400,000.",
+   "workings_en": "The equipment is measured at the quoted share price in an active market: 10,000 x 50 = EGP 500,000 (IFRS 13 — مرجع عام). These are Level 1 inputs. Share capital is 10,000 x 10 = 100,000 and the share premium is 400,000.",
    "entries": [
     {
      "memo_ar": "قياس الأصل بالقيمة العادلة مقابل إصدار أسهم (IFRS 13 — مرجع عام)",
