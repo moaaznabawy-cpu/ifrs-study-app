@@ -80,6 +80,57 @@
    "refs": [
     "IAS 2 — مرجع عام"
    ]
+  },
+  {
+   "id": "ias2-ex3",
+   "scenario_ar": "شركة «مخازن الأمل» (شركة وهمية) عندها مخزون تكلفته ١٢٠٠٠٠ جنيه. في نهاية السنة الأولى السعر السوقي نزل، وصافي القيمة القابلة للتحقق ١٠٠٠٠٠ جنيه (تكاليف البيع اتخصمت). في نهاية السنة التانية نفس المخزون لسه موجود، وصافي القيمة القابلة للتحقق بقى ١١٢٠٠٠ جنيه.",
+   "scenario_en": "Amal Stores (a fictional company) holds inventory costing EGP 120,000. At the end of year 1 market prices fell and net realisable value is EGP 100,000 (after costs to sell). At the end of year 2 the same inventory is still on hand and net realisable value is EGP 112,000.",
+   "workings_ar": "**السنة الأولى:** المخزون بيتقاس بالأقل من التكلفة وصافي القيمة القابلة للتحقق، فبينزل لـ١٠٠٠٠٠، والهبوط = ١٢٠٠٠٠ − ١٠٠٠٠٠ = ٢٠٠٠٠ جنيه، وبيتحمل كمصروف في نفس السنة.\n**السنة التانية:** صافي القيمة القابلة للتحقق زاد لـ١١٢٠٠٠، فبيرجع جزء من الهبوط، بس **العكس محدود بمبلغ الهبوط الأصلي**: العكس = ١١٢٠٠٠ − ١٠٠٠٠٠ = ١٢٠٠٠ جنيه (مش ٢٠٠٠٠)، لأن القيمة الدفترية الجديدة لازم تفضل الأقل من التكلفة (١٢٠٠٠٠) وصافي القيمة القابلة للتحقق (١١٢٠٠٠) = ١١٢٠٠٠. والعكس بينزل من المصروف اللي اتسجل، مش إيراد.",
+   "workings_en": "Year 1: inventory is measured at the lower of cost and net realisable value, so it is written down to 100,000. Write-down = 120,000 - 100,000 = EGP 20,000, recognised as an expense in that year.\nYear 2: net realisable value rises to 112,000, so part of the write-down is reversed, but the reversal is limited to the original write-down: reversal = 112,000 - 100,000 = EGP 12,000 (not 20,000), because the new carrying amount must stay at the lower of cost (120,000) and NRV (112,000) = 112,000. The reversal reduces the expense, it is not income.",
+   "entries": [
+    {
+     "memo_ar": "السنة الأولى — هبوط المخزون لصافي القيمة القابلة للتحقق",
+     "memo_en": "Year 1 - write inventory down to net realisable value",
+     "lines": [
+      {
+       "account_ar": "تكلفة المبيعات (هبوط مخزون)",
+       "account_en": "Cost of sales (inventory write-down)",
+       "debit": 20000,
+       "credit": 0
+      },
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 0,
+       "credit": 20000
+      }
+     ]
+    },
+    {
+     "memo_ar": "السنة التانية — عكس جزء من الهبوط (بحدود الهبوط الأصلي)",
+     "memo_en": "Year 2 - reverse part of the write-down (capped at the original write-down)",
+     "lines": [
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 12000,
+       "credit": 0
+      },
+      {
+       "account_ar": "تكلفة المبيعات (عكس هبوط مخزون)",
+       "account_en": "Cost of sales (reversal of write-down)",
+       "debit": 0,
+       "credit": 12000
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IAS 2.10 — تكلفة المخزون",
+    "IAS 2.28 — الهبوط لصافي القيمة القابلة للتحقق",
+    "IAS 2.33 — العكس محدود بمبلغ الهبوط الأصلي",
+    "IAS 2.34 — الهبوط والعكس بيتسجلوا في المصروف"
+   ]
   }
  ]
 }

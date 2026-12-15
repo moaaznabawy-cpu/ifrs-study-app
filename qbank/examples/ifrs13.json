@@ -68,6 +68,36 @@
    "refs": [
     "IFRS 13 — مرجع عام"
    ]
+  },
+  {
+   "id": "ifrs13-ex3",
+   "scenario_ar": "شركة «صكوك النيل» (شركة وهمية) عندها سند بقيمة اسمية ١٠٠٠٠٠٠ جنيه، كوبون ٨٪ سنويًا (٨٠٠٠٠ جنيه في السنة)، متبقي له ٥ سنوات، ومصنّف بالقيمة العادلة من خلال الأرباح والخسائر. السند مش متداول في سوق نشط، بس فيه عوائد معلنة لسندات مشابهة في المخاطر والاستحقاق عند ١٠٪. القيمة الدفترية قبل القياس ١٠٠٠٠٠٠ جنيه (اتشرى بالقيمة الاسمية).",
+   "scenario_en": "Nile Bonds (a fictional company) holds a bond with a face value of EGP 1,000,000, an 8% annual coupon (EGP 80,000 a year) and five years to maturity, classified at fair value through profit or loss. The bond is not traded in an active market, but observable yields for comparable bonds with similar risk and maturity are 10%. Carrying amount before remeasurement is EGP 1,000,000 (bought at par).",
+   "workings_ar": "القيمة العادلة = القيمة الحالية للكوبونات + القيمة الحالية للاسمية بعائد ١٠٪:\n• الكوبونات: ٨٠٠٠٠ × ٣٫٧٩٠٧٩ = ٣٠٣٢٦٣ جنيه\n• الاسمية: ١٠٠٠٠٠٠ × ٠٫٦٢٠٩٢ = ٦٢٠٩٢١ جنيه\n• الإجمالي = ٩٢٤١٨٤ جنيه\nالخسارة = ١٠٠٠٠٠٠ − ٩٢٤١٨٤ = ٧٥٨١٦ جنيه.\n**المستوى ٢:** المدخلات (العوائد المعلنة لسندات مشابهة) قابلة للملاحظة بشكل مباشر أو غير مباشر، لكنها مش سعر معلن لنفس الأصل في سوق نشط (ده المستوى ١).",
+   "workings_en": "Fair value = present value of the coupons plus the present value of the face value at a 10% yield:\n- Coupons: 80,000 x 3.79079 = EGP 303,263\n- Face value: 1,000,000 x 0.62092 = EGP 620,921\n- Total = EGP 924,184\nLoss = 1,000,000 - 924,184 = EGP 75,816.\nLevel 2: the inputs (observable yields for comparable bonds) are observable directly or indirectly, but they are not a quoted price for the identical asset in an active market (which would be Level 1).",
+   "entries": [
+    {
+     "memo_ar": "إعادة قياس السند بالقيمة العادلة (خسارة في الأرباح والخسائر)",
+     "memo_en": "Remeasure the bond to fair value (loss in profit or loss)",
+     "lines": [
+      {
+       "account_ar": "خسارة قياس بالقيمة العادلة",
+       "account_en": "Fair value loss",
+       "debit": 75816,
+       "credit": 0
+      },
+      {
+       "account_ar": "سندات — بالقيمة العادلة",
+       "account_en": "Bonds - at fair value",
+       "debit": 0,
+       "credit": 75816
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IFRS 13.72 — الإفصاح عن مستوى القيمة العادلة في الهرم"
+   ]
   }
  ]
 }
