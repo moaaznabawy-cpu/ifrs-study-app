@@ -1,0 +1,14 @@
+# --- Secrets: never commit (security) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+credentials*.json
+service-account*.json
+secrets/
