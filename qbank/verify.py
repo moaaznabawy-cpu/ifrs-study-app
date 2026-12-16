@@ -75,7 +75,7 @@ def main():
         if not isinstance(ans, int) or not (0 <= ans < len(opts)):
             bad_range.append((i, x[0], str(x[1])[:50], ans, len(opts)))
             continue
-        if len(x) > 7:  # مُراجَع يدوياً وله رقم فقرة
+        if len(x) > 7 and x[7]:  # مُراجَع يدوياً وله رقم فقرة (المعرّف في العنصر 11 مش رقم فقرة)
             continue
         sc = score(opts, exp)
         best = max(sc)
