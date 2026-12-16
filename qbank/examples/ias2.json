@@ -1,0 +1,136 @@
+{
+ "standard": "IAS 2",
+ "title_ar": "المخزون",
+ "title_en": "Inventories",
+ "examples": [
+  {
+   "id": "ias2-ex1",
+   "scenario_ar": "شركة «نور للتجارة» (شركة وهمية) اشترت ١٠٠٠ وحدة بسعر ٥٠ جنيه للوحدة، ودفعت ٢٠٠٠ جنيه نقل. في نهاية السنة، ٢٠٠ وحدة اتضررت وقيمتها البيعية المتوقعة ٤٨ جنيه للوحدة بعد خصم مصاريف البيع.",
+   "scenario_en": "Nour Trading (a fictional company) bought 1,000 units at EGP 50 each and paid EGP 2,000 freight. At year end, 200 units are damaged and their net realisable value is EGP 48 each after selling costs.",
+   "workings_ar": "تكلفة الوحدة = (٥٠٠٠٠ + ٢٠٠٠) ÷ ١٠٠٠ = ٥٢ جنيه. صافي القيمة البيعية للوحدة = ٤٨. الهبوط = ٢٠٠ × (٥٢ − ٤٨) = ٨٠٠ جنيه.",
+   "workings_en": "Cost per unit = (50,000 + 2,000) / 1,000 = EGP 52. NRV per unit = EGP 48. Write-down = 200 x (52 - 48) = EGP 800.",
+   "entries": [
+    {
+     "memo_ar": "شراء المخزون مع تكاليف الشراء",
+     "memo_en": "Purchase of inventory including costs of purchase",
+     "lines": [
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 52000,
+       "credit": 0
+      },
+      {
+       "account_ar": "النقدية",
+       "account_en": "Cash",
+       "debit": 0,
+       "credit": 52000
+      }
+     ]
+    },
+    {
+     "memo_ar": "هبوط المخزون إلى صافي القيمة البيعية (IAS 2 — مرجع عام)",
+     "memo_en": "Write-down of inventory to net realisable value (IAS 2 — مرجع عام)",
+     "lines": [
+      {
+       "account_ar": "تكلفة المبيعات (خسارة هبوط المخزون)",
+       "account_en": "Cost of sales (inventory write-down)",
+       "debit": 800,
+       "credit": 0
+      },
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 0,
+       "credit": 800
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IAS 2 — مرجع عام"
+   ]
+  },
+  {
+   "id": "ias2-ex2",
+   "scenario_ar": "نفس الشركة عندها رصيد أول المدة ١٠٠ وحدة بتكلفة ٤٠ جنيه، واشترت ٣٠٠ وحدة بـ٥٢ جنيه، وباعت ٢٥٠ وحدة. المطلوب: التكلفة بطريقة المتوسط المرجح وطريقة الوارد أولًا يصرف أولًا (FIFO).",
+   "scenario_en": "The same company holds 100 units at EGP 40 opening, buys 300 units at EGP 52, and sells 250 units. Required: cost of sales under weighted average and under FIFO.",
+   "workings_ar": "المتوسط المرجح: التكلفة المتاحة = (١٠٠ × ٤٠) + (٣٠٠ × ٥٢) = ١٩٦٠٠ لـ٤٠٠ وحدة، متوسط الوحدة ٤٩، تكلفة المبيعات = ٢٥٠ × ٤٩ = ١٢٢٥٠، والمخزون آخر المدة ٧٣٥٠. FIFO: تكلفة المبيعات = (١٠٠ × ٤٠) + (١٥٠ × ٥٢) = ١١٨٠٠، والمخزون آخر المدة ٧٨٠٠.",
+   "workings_en": "Weighted average: goods available = (100 x 40) + (300 x 52) = 19,600 for 400 units, average EGP 49; cost of sales = 250 x 49 = 12,250; closing inventory 7,350. FIFO: cost of sales = (100 x 40) + (150 x 52) = 11,800; closing inventory 7,800.",
+   "entries": [
+    {
+     "memo_ar": "إثبات تكلفة المبيعات (متوسط مرجح)",
+     "memo_en": "Recognise cost of sales (weighted average)",
+     "lines": [
+      {
+       "account_ar": "تكلفة المبيعات",
+       "account_en": "Cost of sales",
+       "debit": 12250,
+       "credit": 0
+      },
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 0,
+       "credit": 12250
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IAS 2 — مرجع عام"
+   ]
+  },
+  {
+   "id": "ias2-ex3",
+   "scenario_ar": "شركة «مخازن الأمل» (شركة وهمية) عندها مخزون تكلفته ١٢٠٠٠٠ جنيه. في نهاية السنة الأولى السعر السوقي نزل، وصافي القيمة القابلة للتحقق ١٠٠٠٠٠ جنيه (تكاليف البيع اتخصمت). في نهاية السنة التانية نفس المخزون لسه موجود، وصافي القيمة القابلة للتحقق بقى ١١٢٠٠٠ جنيه.",
+   "scenario_en": "Amal Stores (a fictional company) holds inventory costing EGP 120,000. At the end of year 1 market prices fell and net realisable value is EGP 100,000 (after costs to sell). At the end of year 2 the same inventory is still on hand and net realisable value is EGP 112,000.",
+   "workings_ar": "**السنة الأولى:** المخزون بيتقاس بالأقل من التكلفة وصافي القيمة القابلة للتحقق، فبينزل لـ١٠٠٠٠٠، والهبوط = ١٢٠٠٠٠ − ١٠٠٠٠٠ = ٢٠٠٠٠ جنيه، وبيتحمل كمصروف في نفس السنة.\n**السنة التانية:** صافي القيمة القابلة للتحقق زاد لـ١١٢٠٠٠، فبيرجع جزء من الهبوط، بس **العكس محدود بمبلغ الهبوط الأصلي**: العكس = ١١٢٠٠٠ − ١٠٠٠٠٠ = ١٢٠٠٠ جنيه (مش ٢٠٠٠٠)، لأن القيمة الدفترية الجديدة لازم تفضل الأقل من التكلفة (١٢٠٠٠٠) وصافي القيمة القابلة للتحقق (١١٢٠٠٠) = ١١٢٠٠٠. والعكس بينزل من المصروف اللي اتسجل، مش إيراد.",
+   "workings_en": "Year 1: inventory is measured at the lower of cost and net realisable value, so it is written down to 100,000. Write-down = 120,000 - 100,000 = EGP 20,000, recognised as an expense in that year.\nYear 2: net realisable value rises to 112,000, so part of the write-down is reversed, but the reversal is limited to the original write-down: reversal = 112,000 - 100,000 = EGP 12,000 (not 20,000), because the new carrying amount must stay at the lower of cost (120,000) and NRV (112,000) = 112,000. The reversal reduces the expense, it is not income.",
+   "entries": [
+    {
+     "memo_ar": "السنة الأولى — هبوط المخزون لصافي القيمة القابلة للتحقق",
+     "memo_en": "Year 1 - write inventory down to net realisable value",
+     "lines": [
+      {
+       "account_ar": "تكلفة المبيعات (هبوط مخزون)",
+       "account_en": "Cost of sales (inventory write-down)",
+       "debit": 20000,
+       "credit": 0
+      },
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 0,
+       "credit": 20000
+      }
+     ]
+    },
+    {
+     "memo_ar": "السنة التانية — عكس جزء من الهبوط (بحدود الهبوط الأصلي)",
+     "memo_en": "Year 2 - reverse part of the write-down (capped at the original write-down)",
+     "lines": [
+      {
+       "account_ar": "المخزون",
+       "account_en": "Inventory",
+       "debit": 12000,
+       "credit": 0
+      },
+      {
+       "account_ar": "تكلفة المبيعات (عكس هبوط مخزون)",
+       "account_en": "Cost of sales (reversal of write-down)",
+       "debit": 0,
+       "credit": 12000
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IAS 2.10 — تكلفة المخزون",
+    "IAS 2.28 — الهبوط لصافي القيمة القابلة للتحقق",
+    "IAS 2.33 — العكس محدود بمبلغ الهبوط الأصلي",
+    "IAS 2.34 — الهبوط والعكس بيتسجلوا في المصروف"
+   ]
+  }
+ ]
+}
