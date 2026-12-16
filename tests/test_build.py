@@ -51,9 +51,19 @@ class RoundTrip(unittest.TestCase):
 
 class Refusals(unittest.TestCase):
     def test_answer_outside_the_options_is_refused(self):
-        bad = build.problems([row("س", answer=4)])
+        bad = build.problems([row("سؤال بايظ", answer=4)])
         self.assertEqual(len(bad), 1, bad)
-        self.assertIn("outside", bad[0])
+        self.assertIn("outside 0..3", bad[0])
+        self.assertIn("answer index 4", bad[0])
+        self.assertIn("IAS 1", bad[0])          # اسم السؤال ومعياره في الرسالة
+        self.assertIn("سؤال بايظ", bad[0])
+
+    def test_five_options_are_refused(self):
+        bad_row = row("سؤال بخمسة اختيارات")
+        bad_row[build.OPTIONS] = ["أ", "ب", "ج", "د", "هـ"]
+        bad = build.problems([bad_row])
+        self.assertEqual(len(bad), 1, bad)
+        self.assertIn("5 options", bad[0])
 
     def test_short_row_is_refused(self):
         self.assertTrue(build.problems([["IAS 1", "سؤال"]]))

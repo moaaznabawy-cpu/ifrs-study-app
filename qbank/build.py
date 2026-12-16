@@ -33,6 +33,7 @@ from verify import norm  # noqa: E402
 DATA_START = "const D = "
 MIN_FIELDS = 7
 OPTIONS = 3      # فهرس الاختيارات في صف السؤال
+OPTION_COUNT = 4  # التطبيق بيعرض أربع اختيارات؛ إجابة برّه 0..3 بتطلع غلط أو مكسورة
 ID_AT = 10       # العنصر الحادي عشر: معرّف ثابت للسؤال
 
 
@@ -140,10 +141,12 @@ def problems(bank):
             out.append("question %d has %d fields, fewer than %d" % (n, len(row), MIN_FIELDS))
             continue
         opts, ans = row[OPTIONS], row[4]
-        if not isinstance(opts, list) or not opts:
-            out.append("question %d has no options" % n)
-        elif not isinstance(ans, int) or not (0 <= ans < len(opts)):
-            out.append("question %d answer %r is outside 0..%d" % (n, ans, len(opts) - 1))
+        where = "question %d (%s: %s)" % (n, row[0], str(row[1])[:60])
+        if not isinstance(opts, list) or len(opts) != OPTION_COUNT:
+            out.append("%s has %s options, the app renders %d"
+                       % (where, len(opts) if isinstance(opts, list) else "no", OPTION_COUNT))
+        elif not isinstance(ans, int) or not (0 <= ans < OPTION_COUNT):
+            out.append("%s has answer index %r, outside 0..%d" % (where, ans, OPTION_COUNT - 1))
     return out
 
 
