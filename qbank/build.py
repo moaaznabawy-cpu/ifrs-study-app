@@ -108,10 +108,21 @@ def with_ids(bank):
 
 
 def migration(old, new):
-    """جدول للمرة الواحدة: موضع السؤال القديم -> معرّفه، عشان التقدّم المحفوظ بالرقم يتحوّل."""
+    """جدول للمرة الواحدة: موضع السؤال القديم -> معرّفه، عشان التقدّم المحفوظ بالرقم يتحوّل.
+
+    لو معرّف قديم مش موجود في البنك الجديد (سؤال اتشال، أو نسخة مكرّرة انطوت)،
+    بنجرّب المعرّف الأساسي من غير لاحقة التكرار قبل ما نسيب الخانة فاضية.
+    """
     old_ids = [r[ID_AT] for r in with_ids(old)] if old else []
     new_ids = set(r[ID_AT] for r in new)
-    return [i if i in new_ids else None for i in old_ids]
+    table = []
+    for i in old_ids:
+        if i in new_ids:
+            table.append(i)
+            continue
+        base = re.sub(r"-\d+$", "", i)
+        table.append(base if base in new_ids else None)
+    return table
 
 
 def problems(bank):
@@ -208,15 +219,19 @@ def main(argv=None):
     old = data.get("q", [])
     bank = with_ids(bank)
     data["q"] = bank
-    data["mig"] = migration(old, bank)
+    # جدول الترحيل بيتحسب مرة واحدة من ترتيب التطبيق اللي كان بيخزّن التقدّم بالرقم،
+    # وأي بناء بعده بيحافظ على نفس الجدول بدل ما يعيد حسابه من الترتيب الجديد.
+    if not data.get("mig"):
+        data["mig"] = migration(old, bank)
     out = render_shell(before, data, after)
 
     removed, added, kept = delta(old, bank)
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(out)
     print("shell questions: %d, bank questions: %d" % (len(old), len(bank)))
+    ids = set(r[ID_AT] for r in bank)
     print("stable ids: %d, migration rows: %d, of them still in the bank: %d"
-          % (len(bank), len(data["mig"]), sum(1 for x in data["mig"] if x)))
+          % (len(bank), len(data["mig"]), sum(1 for x in data["mig"] if x in ids)))
     print("kept %d, added %d, removed %d" % (kept, added, removed))
     print("wrote %s (%d bytes, identical to the shell: %s)"
           % (args.out, len(out.encode()), "yes" if out == html else "no"))
