@@ -1,0 +1,402 @@
+{
+ "source": "ACCA DipIFR syllabus and study guide, December 2026 to June 2027",
+ "exam": {
+  "duration": "3h15m",
+  "questions": 4,
+  "marks_each": 25,
+  "pass_mark": 0.5,
+  "q1": "consolidated financial statement",
+  "q2": "scenario + ethics, ethics capped at 5 marks",
+  "q3": "usually one standard",
+  "q4": "queries from a colleague"
+ },
+ "areas": [
+  {
+   "id": "A",
+   "name": "المصادر الدولية للسلطة",
+   "topics": [
+    "1 IASB والإطار التنظيمي (بما فيه الإطار المفاهيمي ودور ISSB)",
+    "2 المبادئ الأخلاقية والمهنية الأساسية"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "عناصر القوائم المالية",
+   "topics": [
+    "1 الإيراد · 2 الأصول الثابتة · 3 الاضمحلال · 4 الإيجار",
+    "5 غير الملموسة والشهرة · 6 المخزون · 7 الأدوات المالية",
+    "8 المخصصات · 9 مزايا العاملين · 10 الضريبة · 11 الصرف",
+    "12 الزراعة · 13 المدفوعات بالأسهم · 14 التنقيب · 15 القيمة العادلة"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "العرض والإفصاحات الإضافية",
+   "topics": [
+    "1 العرض · 2 ربحية السهم · 3 الأحداث اللاحقة",
+    "4 السياسات والتقديرات · 5 الأطراف ذوو العلاقة · 6 القطاعات",
+    "7 المنشآت الصغيرة والمتوسطة · 8 التابعة بلا مساءلة عامة",
+    "9 إفصاحات الاستدامة"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "تقارير المنشآت المجمعة والشقيقة",
+   "topics": [
+    "1 القوائم المجمعة · 2 تعديلات ما بين الشركات",
+    "3 تعديلات القيمة العادلة · 4 الشقيقة والترتيبات المشتركة",
+    "5 التخلص الكامل من أسهم تابعة"
+   ]
+  }
+ ],
+ "excluded_topics": [
+  "complex group structures",
+  "step acquisitions",
+  "partial disposal of subsidiaries",
+  "bank financial statements",
+  "cash flow statements",
+  "interim financial statements",
+  "insurance entities",
+  "exposure drafts",
+  "public sector",
+  "multi-employer schemes",
+  "hyperinflation"
+ ],
+ "standards": [
+  {
+   "standard": "Conceptual Framework",
+   "questions": 5,
+   "area": "A",
+   "topic": "1(c) الإطار المفاهيمي",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 15",
+   "questions": 15,
+   "area": "B",
+   "topic": "1 الإيراد",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 12",
+   "questions": 11,
+   "area": "B",
+   "topic": "10 الضريبة في القوائم المالية",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 21",
+   "questions": 8,
+   "area": "B",
+   "topic": "11 آثار تغير أسعار الصرف",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 41",
+   "questions": 6,
+   "area": "B",
+   "topic": "12 الزراعة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 2",
+   "questions": 7,
+   "area": "B",
+   "topic": "13 المدفوعات المبنية على الأسهم",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 6",
+   "questions": 5,
+   "area": "B",
+   "topic": "14 التنقيب والتقييم",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 13",
+   "questions": 4,
+   "area": "B",
+   "topic": "15 القياس بالقيمة العادلة",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 16",
+   "questions": 8,
+   "area": "B",
+   "topic": "2 الأصول الثابتة",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 23",
+   "questions": 6,
+   "area": "B",
+   "topic": "2(b) رسملة تكاليف الاقتراض",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 36",
+   "questions": 11,
+   "area": "B",
+   "topic": "3 اضمحلال القيمة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 16",
+   "questions": 15,
+   "area": "B",
+   "topic": "4 عقود الإيجار",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 38",
+   "questions": 7,
+   "area": "B",
+   "topic": "5 الأصول غير الملموسة والشهرة",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 2",
+   "questions": 8,
+   "area": "B",
+   "topic": "6 المخزون",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 9",
+   "questions": 15,
+   "area": "B",
+   "topic": "7 الأدوات المالية",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 7",
+   "questions": 3,
+   "area": "B",
+   "topic": "7 الأدوات المالية (إفصاح)",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 32",
+   "questions": 5,
+   "area": "B",
+   "topic": "7 الأدوات المالية (عرض)",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 37",
+   "questions": 8,
+   "area": "B",
+   "topic": "8 المخصصات والأصول والالتزامات المحتملة",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 19",
+   "questions": 7,
+   "area": "B",
+   "topic": "9 مزايا العاملين",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 18",
+   "questions": 7,
+   "area": "C",
+   "topic": "1 العرض (يحل محل IAS 1 من 2027)",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 5",
+   "questions": 7,
+   "area": "C",
+   "topic": "1 ضمن العرض (غير مسمّى)",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 1",
+   "questions": 6,
+   "area": "C",
+   "topic": "1 عرض القوائم المالية",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 33",
+   "questions": 6,
+   "area": "C",
+   "topic": "2 ربحية السهم",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 10",
+   "questions": 5,
+   "area": "C",
+   "topic": "3 الأحداث بعد فترة التقرير",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 8",
+   "questions": 4,
+   "area": "C",
+   "topic": "4 السياسات والتقديرات والأخطاء",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 24",
+   "questions": 5,
+   "area": "C",
+   "topic": "5 إفصاحات الأطراف ذوي العلاقة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 8",
+   "questions": 5,
+   "area": "C",
+   "topic": "6 القطاعات التشغيلية",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 19",
+   "questions": 4,
+   "area": "C",
+   "topic": "8 تابعة بلا مساءلة عامة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 12",
+   "questions": 6,
+   "area": "D",
+   "topic": "1 إفصاحات الحصص في منشآت أخرى",
+   "status": "wider"
+  },
+  {
+   "standard": "IFRS 10",
+   "questions": 6,
+   "area": "D",
+   "topic": "1 القوائم المجمعة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 3",
+   "questions": 10,
+   "area": "D",
+   "topic": "2-3 تعديلات ما بين الشركات والقيمة العادلة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 11",
+   "questions": 4,
+   "area": "D",
+   "topic": "4 الشقيقة والترتيبات المشتركة",
+   "status": "named"
+  },
+  {
+   "standard": "IAS 28",
+   "questions": 5,
+   "area": "D",
+   "topic": "4 الشقيقة والترتيبات المشتركة",
+   "status": "named"
+  },
+  {
+   "standard": "IFRS 1",
+   "questions": 5,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 20",
+   "questions": 3,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 40",
+   "questions": 4,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 27",
+   "questions": 2,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 26",
+   "questions": 5,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IFRS 14",
+   "questions": 5,
+   "area": "-",
+   "topic": "غير مسمّى في بنود المنهج",
+   "status": "unnamed"
+  },
+  {
+   "standard": "IAS 7",
+   "questions": 8,
+   "area": "-",
+   "topic": "مستبعد صريحاً: إعداد قائمة التدفقات النقدية",
+   "status": "excluded"
+  },
+  {
+   "standard": "IAS 29",
+   "questions": 4,
+   "area": "-",
+   "topic": "مستبعد صريحاً: الاقتصاديات شديدة التضخم",
+   "status": "excluded"
+  },
+  {
+   "standard": "IAS 34",
+   "questions": 2,
+   "area": "-",
+   "topic": "مستبعد صريحاً: القوائم الدورية",
+   "status": "excluded"
+  },
+  {
+   "standard": "IFRS 17",
+   "questions": 3,
+   "area": "-",
+   "topic": "مستبعد صريحاً: محاسبة منشآت التأمين",
+   "status": "excluded"
+  }
+ ],
+ "totals": {
+  "questions": 275,
+  "named": 221,
+  "wider": 6,
+  "unnamed": 31,
+  "excluded": 17
+ },
+ "gaps": [
+  {
+   "topic": "A2",
+   "name": "المبادئ الأخلاقية والمهنية",
+   "gap": "لا سؤال واحد في البنك، وهي 5 درجات مضمونة السقف في السؤال 2"
+  },
+  {
+   "topic": "C7",
+   "name": "المنشآت الصغيرة والمتوسطة",
+   "gap": "لا سؤال، ولا بطاقة"
+  },
+  {
+   "topic": "C9",
+   "name": "إفصاحات الاستدامة (ISSB)",
+   "gap": "لا سؤال، ولا بطاقة"
+  },
+  {
+   "topic": "D5",
+   "name": "التخلص الكامل من أسهم تابعة",
+   "gap": "لا سؤال مخصص، والتغطية الحالية داخل أسئلة السيطرة"
+  },
+  {
+   "topic": "D3",
+   "name": "تعديلات القيمة العادلة يوم الاستحواذ",
+   "gap": "موجودة داخل أسئلة IFRS 3 لكن بلا تمرين مستقل"
+  }
+ ]
+}
