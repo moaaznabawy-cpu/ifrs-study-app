@@ -131,8 +131,7 @@ html,body{margin:0;padding:0}
 :root{--bg:#F5F7F9;--card:#fff;--ink:#0D2537;--ink2:#33506A;--muted:#566B7E;--navy1:#0E2A3D;--navy2:#163B52;
 --accent:#0C7A6C;--accentDeep:#0A6459;--accentSoft:#E7F4F1;--gold:#8A5A12;--goldSoft:#FBF1DE;--line:#E4EAEF;--bad:#A5322E}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:'rlig' 0}
-/* rlig:0 مقصود: بدون كسر الرابطة لا، طبقة النص في الـPDF بتطلع عربي سليم للنسخ والبحث. */
+body{background:#fff;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .sheet{width:794px;min-height:1123px;padding:24px 28px 20px;background:var(--bg);page-break-after:always;display:flex;flex-direction:column}
 .sheet:last-child{page-break-after:auto}
 .hd{background:linear-gradient(135deg,var(--navy1),var(--navy2));border-radius:14px;padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
@@ -284,6 +283,45 @@ json.dump({
  'gaps': [{'topic': a, 'name': t, 'gap': d} for a, t, d in gaps],
 }, open(HERE / 'syllabus-map.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('wrote', (HERE / 'syllabus-map.json').relative_to(REPO))
+
+# ---------- نسخة نصية للنسخ والبحث ----------
+# الـPDF للقراءة، والملف ده هو اللي بيتنسخ منه ومنه بيتم البحث.
+md = []
+md.append('# خريطة منهج DipIFR ومطابقة ما لدينا\n')
+md.append('المصدر: ACCA DipIFR syllabus, December 2026 to June 2027\n')
+md.append('## شكل الامتحان\n')
+md.append('- المدة 3 ساعات و15 دقيقة، أربعة أسئلة إجبارية، كل سؤال 25 درجة، ونسبة النجاح 50% من الدرجة الكلية.')
+md.append('- السؤال 1: إعداد قائمة مالية مجمعة، وغالباً مع معالجات في قوائم الأم قبل التجميع.')
+md.append('- السؤال 2: سيناريو معالجة وإفصاح، وفيه جزء أخلاقي ومهني بسقف 5 درجات.')
+md.append('- السؤال 3: عادةً معيار واحد: شرح المبادئ وتطبيقها.')
+md.append('- السؤال 4: استفسارات متعددة من زميل عمل، ونادراً ما تحتاج رقماً.\n')
+md.append('## المناطق الأربع (A إلى D)\n')
+for a, name, topics in areas:
+    md.append(f'### المنطقة {a}: {name}')
+    for t in topics:
+        md.append(f'- {t}')
+    md.append('')
+md.append('## المعايير ومواقعها وعدد أسئلتها\n')
+md.append('| المعيار | المنطقة | البند | أسئلة | الحالة |')
+md.append('| --- | --- | --- | --- | --- |')
+for std, n in order:
+    area, topic, st = M[std]
+    md.append(f'| {std} | {area} | {topic} | {n} | {LBL[st][0]} |')
+md.append('')
+md.append('## الحصيلة\n')
+md.append(f'- إجمالي البنك: {total} سؤالاً على {len(cnt)} معياراً.')
+md.append(f'- {grp["named"]} سؤالاً في بنود مسمّاة، {grp["wider"]} ضمن بند أوسع، {grp["unnamed"]} في معايير غير مسمّاة، {grp["excluded"]} في مواضيع مستبعدة صريحاً.')
+md.append(f'- يعني {grp["unnamed"] + grp["excluded"]} سؤالاً ({round((grp["unnamed"] + grp["excluded"]) / total * 100)}%) خارج بنود المنهج المسقّط.\n')
+md.append('## الفجوات\n')
+for a, t, d in gaps:
+    md.append(f'- **{a} — {t}:** {d}')
+md.append('')
+md.append('## توصية الترتيب\n')
+md.append('- الوحدة القادمة: الأخلاق والمهنية (A2) لأنها 5 درجات مضمونة وبلا تغطية.')
+md.append('- ثم أسئلة بنمط الامتحان على D1-D5 (السؤال 1 هو التجميع دائماً) — 25 درجة.')
+md.append('- ثم C7 وC9 كقراءة قصيرة وأسئلة قليلة.')
+(HERE / 'syllabus-map.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+print('wrote', (HERE / 'syllabus-map.md').relative_to(REPO))
 
 # ---------- طباعة الـPDF ----------
 # المتصفح بيطبع الـHTML على A4 (الـCSS فيه @page). مفيش مكتبات خارجية.
