@@ -298,7 +298,7 @@ function startQuiz(code,q){const lv=q&&q.get&&q.get('lvl')||'all';const ids=shuf
 function startReview(q){let ids=dueIds();ids.sort((a,b)=>S.q[QID(a)].due-S.q[QID(b)].due);ids=shuffle(ids.slice(0,15));
  if(!ids.length){$('#app').innerHTML=`<div class="card"><div class="state"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div class="t">لا مراجعات مستحقة اليوم</div><div class="d">كل ما درسته في موعده. اختبر نفسك في معيار جديد أو في ورقة كاملة.</div></div><a class="btn block" href="#/">خطة اليوم</a><a class="btn block ghost" style="margin-top:8px" href="#/mock">اختبار بزمن</a></div>`;return}
  SESS={kind:'due',queue:ids.map(i=>({id:i,retest:false})),i:0,res:[],requeued:{},answered:null};quiz()}
-function qEN(q){try{if(Array.isArray(q[8]))return{opts:q[8],exp:q[9]||''};if(q[7]&&q[7].en_options)return{opts:q[7].en_options,exp:''}}catch(e){}return null}
+function qEN(q){try{if(Array.isArray(q[8]))return{opts:q[8],exp:q[9]||''};if(q[7]&&q[7].en_options)return{opts:q[7].en_options,exp:q[7].en_explanation||''}}catch(e){}return null}
 function quiz(reuse){
  const s=SESS;if(!s)return;
  if(s.i>=s.queue.length){return results()}
@@ -339,7 +339,9 @@ function answer(k,replay){
  const sc=STD[byCode[q[0]].i];const sec=q[4];
  if(ok&&!window.__auto&&!replay)cheer();
  const ENa=qEN(q);const useENexp=!!(ENa&&(S.qlang||'ar')==='en'&&ENa.exp);
- let fb=`<div style="margin-top:10px" class="chip ${ok?'ok':'bad'}">${ok?'صحيح':'غير صحيح'}</div>${ok?'<div class="msg">'+PRAISE[Math.floor(Math.random()*5)]+'</div>':''}<div class="${useENexp?'en':'ar'}" style="margin-top:6px">${esc(useENexp?ENa.exp:q[5])}</div>`;
+ const enMissing=!!(ENa&&(S.qlang||'ar')==='en'&&!ENa.exp);
+ const enMissingNote=enMissing?'<div class="mute" dir="ltr" style="text-align:left;margin-top:6px">English explanation not available yet: the Arabic explanation is shown below.</div>':'';
+ let fb=enMissingNote+`<div style="margin-top:10px" class="chip ${ok?'ok':'bad'}">${ok?'صحيح':'غير صحيح'}</div>${ok?'<div class="msg">'+PRAISE[Math.floor(Math.random()*5)]+'</div>':''}<div class="${useENexp?'en':'ar'}" style="margin-top:6px">${esc(useENexp?ENa.exp:q[5])}</div>`;
  if(!ok){
   const en=sec===4?sc.ex_en:sc.en_pts[sec],ar=sec===4?sc.ex_ar:sc.ar_pts[sec];
   fb+=`<div class="sec weak" style="margin-top:10px"><div class="lbl">راجع هذا الجزء بالضبط (${esc(q[0])} · ${secTitle(sec)})</div>${bil(en,ar)}</div><div class="mute" style="margin-top:4px">سأعيد هذا السؤال بعد أسئلة قليلة وفي مراجعات الأيام القادمة.</div>`}
