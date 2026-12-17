@@ -93,9 +93,21 @@ def qid(row, taken):
     return "%s-%d" % (base, n)
 
 
+PINS_PATH = os.path.join(HERE, "id-pins.json")
+
+
+def load_pins():
+    """معرّفات مثبّتة: سؤال اتغيّر نصه ومعرّفه لازم يفضل زي ما هو عشان تقدّم المحفوظ."""
+    if not os.path.isfile(PINS_PATH):
+        return {}
+    with open(PINS_PATH, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def with_ids(bank):
     """كل سؤال بياخد معرّف في العنصر الحادي عشر؛ الصفوف الأقصر بتتملي null قبله."""
     taken = set()
+    pins = load_pins()
     out = []
     for row in bank:
         r = list(row)
@@ -103,7 +115,7 @@ def with_ids(bank):
             r.append(None)
         if len(r) == ID_AT:
             r.append(None)
-        r[ID_AT] = qid(r, taken)
+        r[ID_AT] = pins.get(norm(r[0]) + "|" + norm(r[1])) or qid(r, taken)
         taken.add(r[ID_AT])
         out.append(r)
     return out

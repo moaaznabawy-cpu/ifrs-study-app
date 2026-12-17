@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -126,3 +128,34 @@ class Guards(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Prompts(unittest.TestCase):
+    def test_no_question_asks_which_eas_without_naming_its_standard(self):
+        vague = "ما معيار الدخل المصري المقابل (موثق)؟"
+        hits = [n for n, row in enumerate(DATA["q"]) if row[1] == vague]
+        self.assertEqual(hits, [], "questions still asking the vague prompt: %r" % hits)
+
+    def test_the_two_that_were_vague_now_name_their_standard_and_keep_their_id(self):
+        pins = json.load(open(os.path.join(ROOT, "qbank", "id-pins.json"), encoding="utf-8"))
+        self.assertEqual(len(pins), 2)
+        by_id = {row[ID_AT]: row for row in DATA["q"]}
+        for key, ident in pins.items():
+            row = by_id.get(ident)
+            self.assertIsNotNone(row, "pinned id %s is not in the bank" % ident)
+            std = row[0]
+            self.assertIn(std, row[1], "prompt for %s does not name its standard" % std)
+            self.assertIn(std, row[2], "English prompt for %s does not name its standard" % std)
+            self.assertEqual(pins[norm(row[0]) + "|" + norm(row[1])], ident,
+                             "pinned id for %s moved" % std)
+
+
+class LoadInTheApp(unittest.TestCase):
+    """بيشغّل load() المنفّذة جوه index.html نفسها عبر node: الحالتين 281 و269."""
+
+    def test_the_shipped_load_converts_both_old_and_new_saves(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed here")
+        r = subprocess.run([node, os.path.join(ROOT, "tests", "test_load.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
