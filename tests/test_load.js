@@ -75,5 +75,30 @@ if (gone >= 0) {
   ok(Object.keys(r4.q).length === 0, 'removed question: left a key behind');
 }
 
+// ٥) ترقية من 269 لـ275: كل إجابة محفوظة في عصر الـ269 لازم تفضل على نفس السؤال.
+// بنحفظ كل المواضع الـ269، وبعد الترقية بنقارن مجموعة المعرّفات بمجموعة جدول الـ269.
+{
+  const save = { v: 1, q: {}, weak: {}, read: {} };
+  for (let i = 0; i < D.mig.length; i++) {
+    save.q[i] = { b: 0, due: after + i * DAY, s: 1, w: 0 };
+  }
+  const r5 = withSave(save);
+  const wantIds = new Set(D.mig.filter((x) => x != null));
+  const gotIds = Object.keys(r5.q);
+  ok(D.n === 275, '269→275: bank size is ' + D.n + ', expected 275');
+  ok(wantIds.size === 269, '269→275: the 269 table carries ' + wantIds.size + ' ids, expected 269');
+  ok(gotIds.length === wantIds.size, '269→275: kept ' + gotIds.length + ' of ' + wantIds.size + ' answers');
+  const stray = gotIds.filter((id) => !wantIds.has(id));
+  ok(stray.length === 0, '269→275: ' + stray.length + ' answers landed on an id the 269 bank never had');
+  // والمعرّفات نفسها لازم تكون موجودة في البنك الجديد، وإلا الإجابة بقت على سؤال مش موجود
+  const bankIds = new Set(D.q.map((row) => row[10]));
+  const missing = [...wantIds].filter((id) => !bankIds.has(id));
+  ok(missing.length === 0, '269→275: ' + missing.length + ' of the 269 ids are not in the 275 bank');
+  // والستة الجداد مش لازم يكون لهم إجابة محفوظة من العصر القديم
+  const newIds = [...bankIds].filter((id) => !wantIds.has(id));
+  ok(newIds.length === 6, '269→275: expected 6 new ids, found ' + newIds.length);
+  ok(newIds.every((id) => !(id in r5.q)), '269→275: a new question came back with a saved answer');
+}
+
 if (fail.length) { console.error('FAIL\n' + fail.join('\n')); process.exit(1); }
-console.log('load(): 5 checks pass (281 save, 281 position after 117, 269 save, empty save, removed question)');
+console.log('load(): 6 checks pass (281 save, 281 position after 117, 269 save, empty save, removed question, 269 to 275 upgrade)');

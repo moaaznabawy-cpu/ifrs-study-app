@@ -58,8 +58,10 @@ class Ids(unittest.TestCase):
 
 class Migration(unittest.TestCase):
     def test_current_table_points_at_the_same_question(self):
+        """جدول الـ269 بيغطي أول 269 سؤال في ترتيب البنك الحالي، والسؤال اللي بعده
+        في البنك (307 وما بعده) مش في الجدول لأنه ما كانش موجود في عصر الـ269."""
         mig = DATA["mig"]
-        self.assertEqual(len(mig), len(DATA["q"]))
+        self.assertEqual(len(mig), 269)
         for pos, ident in enumerate(mig):
             self.assertEqual(ident, DATA["q"][pos][ID_AT])
 
@@ -98,8 +100,11 @@ class Migration(unittest.TestCase):
         الاختبار بيتحقق من الشرط اللي القاعدة متبنية عليه: جدول الـ269 ما بيغطيش أي موضع
         أكبر من 269، وجدول الـ281 بيغطيه. لو الرقمين اتساووا، القاعدة ما بقتش تفرّق.
         """
-        self.assertEqual(len(DATA["mig"]), DATA["n"])
-        self.assertGreater(len(DATA["mig281"]), DATA["n"])
+        # جدول الترحيل بيغطي عصر الـ269 نفسه (269 صف) مهما كبر البنك الحيّ بعد كده،
+        # وجدول الـ281 أطول منه. اختيار الجدول في load() بيعتمد على وقت آخر إجابة (CUT)،
+        # مش على حجم البنك، فكبر البنك لـ275 مش بيغيّر القاعدة.
+        self.assertEqual(len(DATA["mig"]), 269)
+        self.assertGreater(len(DATA["mig281"]), len(DATA["mig"]))
 
     def test_bank_size_is_recorded(self):
         self.assertEqual(DATA["n"], len(DATA["q"]))
