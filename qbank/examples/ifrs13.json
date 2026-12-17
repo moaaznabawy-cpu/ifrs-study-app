@@ -1,0 +1,103 @@
+{
+ "standard": "IFRS 13",
+ "title_ar": "قياس القيمة العادلة",
+ "title_en": "Fair value measurement",
+ "examples": [
+  {
+   "id": "ifrs13-ex1",
+   "scenario_ar": "شركة «صناعات الرفيق» (شركة وهمية) اشترت معدات مقابل إصدار ١٠٠٠٠ سهم، والسهم بيتم تداوله بـ٥٠ جنيه في سوق نشط. القيمة الاسمية للسهم ١٠ جنيه.",
+   "scenario_en": "Rafiq Industries (a fictional company) acquired equipment by issuing 10,000 shares. The shares trade at EGP 50 in an active market; nominal value is EGP 10.",
+   "workings_ar": "القيمة العادلة للمعدات بتتقاس بسعر السهم في سوق نشط: ١٠٠٠٠ × ٥٠ = ٥٠٠٠٠٠ جنيه (IFRS 13 — مرجع عام و٧٩). المدخلات دي من المستوى الأول لأنها أسعار معلنة في سوق نشط. رأس المال ١٠٠٠٠ × ١٠ = ١٠٠٠٠٠، وعلاوة إصدار ٤٠٠٠٠٠.",
+   "workings_en": "The equipment is measured at the quoted share price in an active market: 10,000 x 50 = EGP 500,000 (IFRS 13 — مرجع عام). These are Level 1 inputs. Share capital is 10,000 x 10 = 100,000 and the share premium is 400,000.",
+   "entries": [
+    {
+     "memo_ar": "قياس الأصل بالقيمة العادلة مقابل إصدار أسهم (IFRS 13 — مرجع عام)",
+     "memo_en": "Measure the asset at fair value against shares issued (IFRS 13 — مرجع عام)",
+     "lines": [
+      {
+       "account_ar": "معدات",
+       "account_en": "Equipment",
+       "debit": 500000,
+       "credit": 0
+      },
+      {
+       "account_ar": "رأس المال",
+       "account_en": "Share capital",
+       "debit": 0,
+       "credit": 100000
+      },
+      {
+       "account_ar": "علاوة إصدار أسهم",
+       "account_en": "Share premium",
+       "debit": 0,
+       "credit": 400000
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IFRS 13 — مرجع عام"
+   ]
+  },
+  {
+   "id": "ifrs13-ex2",
+   "scenario_ar": "شركة «خدمات الميناء» (شركة وهمية) عندها التزام مالي مصنّف بالمستوى الثالث قيمته العادلة ٨٠٠٠٠٠ جنيه، وفي نهاية السنة بقت ٧٥٠٠٠٠ جنيه بسبب تغير مدخل غير قابل للملاحظة (هامش المخاطرة).",
+   "scenario_en": "Port Services (a fictional company) has a Level 3 financial liability measured at EGP 800,000, which at year end becomes EGP 750,000 because of a change in an unobservable input (risk margin).",
+   "workings_ar": "انخفاض الالتزام ٥٠٠٠٠ جنيه = مكسب، وبيتسجل في الأرباح لأن الالتزام مش ممسوك بالقيمة العادلة عبر الدخل الشامل الآخر. المستوى الثالث معناه إن المدخلات غير قابلة للملاحظة، فالإفصاح عن أسلوب التقييم والتغيرات إلزامي (IFRS 13 — مرجع عام).",
+   "workings_en": "The EGP 50,000 decrease in the liability is a gain recognised in profit or loss, because the liability is not designated at fair value through other comprehensive income. Level 3 means unobservable inputs, so the valuation technique and the changes must be disclosed (IFRS 13 — مرجع عام).",
+   "entries": [
+    {
+     "memo_ar": "إعادة قياس التزام بالمستوى الثالث (IFRS 13 — مرجع عام)",
+     "memo_en": "Remeasure a Level 3 liability (IFRS 13 — مرجع عام)",
+     "lines": [
+      {
+       "account_ar": "التزام مالي",
+       "account_en": "Financial liability",
+       "debit": 50000,
+       "credit": 0
+      },
+      {
+       "account_ar": "مكسب من تغير القيمة العادلة",
+       "account_en": "Gain on fair value change",
+       "debit": 0,
+       "credit": 50000
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IFRS 13 — مرجع عام"
+   ]
+  },
+  {
+   "id": "ifrs13-ex3",
+   "scenario_ar": "شركة «صكوك النيل» (شركة وهمية) عندها سند بقيمة اسمية ١٠٠٠٠٠٠ جنيه، كوبون ٨٪ سنويًا (٨٠٠٠٠ جنيه في السنة)، متبقي له ٥ سنوات، ومصنّف بالقيمة العادلة من خلال الأرباح والخسائر. السند مش متداول في سوق نشط، بس فيه عوائد معلنة لسندات مشابهة في المخاطر والاستحقاق عند ١٠٪. القيمة الدفترية قبل القياس ١٠٠٠٠٠٠ جنيه (اتشرى بالقيمة الاسمية).",
+   "scenario_en": "Nile Bonds (a fictional company) holds a bond with a face value of EGP 1,000,000, an 8% annual coupon (EGP 80,000 a year) and five years to maturity, classified at fair value through profit or loss. The bond is not traded in an active market, but observable yields for comparable bonds with similar risk and maturity are 10%. Carrying amount before remeasurement is EGP 1,000,000 (bought at par).",
+   "workings_ar": "القيمة العادلة = القيمة الحالية للكوبونات + القيمة الحالية للاسمية بعائد ١٠٪:\n• الكوبونات: ٨٠٠٠٠ × ٣٫٧٩٠٧٩ = ٣٠٣٢٦٣ جنيه\n• الاسمية: ١٠٠٠٠٠٠ × ٠٫٦٢٠٩٢ = ٦٢٠٩٢١ جنيه\n• الإجمالي = ٩٢٤١٨٤ جنيه\nالخسارة = ١٠٠٠٠٠٠ − ٩٢٤١٨٤ = ٧٥٨١٦ جنيه.\n**المستوى ٢:** المدخلات (العوائد المعلنة لسندات مشابهة) قابلة للملاحظة بشكل مباشر أو غير مباشر، لكنها مش سعر معلن لنفس الأصل في سوق نشط (ده المستوى ١).",
+   "workings_en": "Fair value = present value of the coupons plus the present value of the face value at a 10% yield:\n- Coupons: 80,000 x 3.79079 = EGP 303,263\n- Face value: 1,000,000 x 0.62092 = EGP 620,921\n- Total = EGP 924,184\nLoss = 1,000,000 - 924,184 = EGP 75,816.\nLevel 2: the inputs (observable yields for comparable bonds) are observable directly or indirectly, but they are not a quoted price for the identical asset in an active market (which would be Level 1).",
+   "entries": [
+    {
+     "memo_ar": "إعادة قياس السند بالقيمة العادلة (خسارة في الأرباح والخسائر)",
+     "memo_en": "Remeasure the bond to fair value (loss in profit or loss)",
+     "lines": [
+      {
+       "account_ar": "خسارة قياس بالقيمة العادلة",
+       "account_en": "Fair value loss",
+       "debit": 75816,
+       "credit": 0
+      },
+      {
+       "account_ar": "سندات — بالقيمة العادلة",
+       "account_en": "Bonds - at fair value",
+       "debit": 0,
+       "credit": 75816
+      }
+     ]
+    }
+   ],
+   "refs": [
+    "IFRS 13.72 — الإفصاح عن مستوى القيمة العادلة في الهرم"
+   ]
+  }
+ ]
+}

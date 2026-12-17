@@ -1,3 +1,7 @@
+__pycache__/
+*.pyc
+
+
 # --- Secrets: never commit (security) ---
 .env
 .env.*
