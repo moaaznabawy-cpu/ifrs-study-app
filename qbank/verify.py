@@ -75,7 +75,15 @@ def main():
         if not isinstance(ans, int) or not (0 <= ans < len(opts)):
             bad_range.append((i, x[0], str(x[1])[:50], ans, len(opts)))
             continue
-        if len(x) > 7:  # مُراجَع يدوياً وله رقم فقرة
+        # إذا كان للسؤال خيارات إنجليزية، يجب أن تطابق العربية في العدد (رقم إجابة واحد للغتين)
+        en = None
+        if len(x) >= 10 and isinstance(x[7], str):
+            en = x[8]
+        elif len(x) >= 8 and isinstance(x[7], dict) and x[7].get('en_options'):
+            en = x[7]['en_options']
+        if en is not None and len(en) != len(opts):
+            bad_answer.append((i, x[0], str(x[1])[:50], 'EN/AR option count', len(en), len(opts), ''))
+        if isinstance(x[7] if len(x) > 7 else None, str):  # مُراجَع يدوياً وله رقم فقرة نصي
             continue
         sc = score(opts, exp)
         best = max(sc)
