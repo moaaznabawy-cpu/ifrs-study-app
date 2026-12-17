@@ -1,0 +1,920 @@
+                                              INTERNATIONAL STANDARD ON AUDITING 505
+                                                                 EXTERNAL CONFIRMATIONS
+                        (Effective for audits of financial statements for periods beginning on or after December 15, 2009)
+
+                                                                                      CONTENTS
+                                                                                                                                                                                    Paragraph
+Introduction
+Scope of this ISA ...........................................................................................................................................................               1
+External Confirmation Procedures to Obtain Audit Evidence .......................................................................................                                        2−3
+Effective Date ..................................................................................................................................................................           4
+Objective .......................................................................................................................................................................           5
+Definitions .....................................................................................................................................................................           6
+Requirements
+External Confirmation Procedures .................................................................................................................................                          7
+Management’s Refusal to Allow the Auditor to Send a Confirmation Request .............................................................                                                   8−9
+Results of the External Confirmation Procedures ..........................................................................................................                             10−14
+Negative Confirmations .................................................................................................................................................                   15
+Evaluating the Evidence Obtained .................................................................................................................................                         16
+Application and Other Explanatory Material
+External Confirmation Procedures .................................................................................................................................                    A1−A7
+Management’s Refusal to Allow the Auditor to Send a Confirmation Request .............................................................                                               A8−A10
+Results of the External Confirmation Procedures ..........................................................................................................                          A11−A22
+Negative Confirmations .................................................................................................................................................                 A23
+
+
+
+
+                                                                                                                                                                                                 ISA
+Evaluating the Evidence Obtained .................................................................................................................................                  A24−A25
+
+
+
+  International Standard on Auditing (ISA) 505, External Confirmations, should be read in conjunction with ISA 200, Overall
+  Objectives of the Independent Auditor and the Conduct of an Audit in Accordance with International Standards on Auditing.
+
+
+
+
+                                                                                                                                                                                       ISA 505
+                                                                                             387
+                                                              EXTERNAL CONFIRMATIONS
+
+
+
+Introduction
+Scope of this ISA
+1.        This International Standard on Auditing (ISA) deals with the auditor’s use of external confirmation procedures to obtain
+          audit evidence in accordance with the requirements of ISA 3301 and ISA 500.2 It does not address inquiries regarding
+          litigation and claims, which are dealt with in ISA 501.3
+
+External Confirmation Procedures to Obtain Audit Evidence
+2.        ISA 500 indicates that the reliability of audit evidence is influenced by its source and by its nature, and is dependent on the
+          individual circumstances under which it is obtained.4 That ISA also includes the following generalizations applicable to
+          audit evidence:5
+          •      Audit evidence is more reliable when it is obtained from independent sources outside the entity.
+          •      Audit evidence obtained directly by the auditor is more reliable than audit evidence obtained indirectly or by
+                 inference.
+          •      Audit evidence is more reliable when it exists in documentary form, whether paper, electronic or other medium.
+          Accordingly, depending on the circumstances of the audit, audit evidence in the form of external confirmations received
+          directly by the auditor from confirming parties may be more reliable than evidence generated internally by the entity. This
+          ISA is intended to assist the auditor in designing and performing external confirmation procedures to obtain relevant and
+          reliable audit evidence.
+3.        Other ISAs recognize the importance of external confirmations as audit evidence, for example:
+          •      ISA 330 discusses the auditor’s responsibility to design and implement overall responses to address the assessed risks
+                 of material misstatement at the financial statement level, and to design and perform further audit procedures whose
+                 nature, timing and extent are based on, and are responsive to, the assessed risks of material misstatement at the
+                 assertion level.6 In addition, ISA 330 requires that, irrespective of the assessed risks of material misstatement, the
+                 auditor designs and performs substantive procedures for each material class of transactions, account balance, and
+                 disclosure. The auditor is also required to consider whether external confirmation procedures are to be performed as
+                 substantive audit procedures.7
+          •      ISA 330 requires that the auditor obtain more persuasive audit evidence the higher the auditor’s assessment of risk.8
+                 To do this, the auditor may increase the quantity of the evidence or obtain evidence that is more relevant or reliable, or
+                 both. For example, the auditor may place more emphasis on obtaining evidence directly from third parties or obtaining
+                 corroborating evidence from a number of independent sources. ISA 330 also indicates that external confirmation
+                 procedures may assist the auditor in obtaining audit evidence with the high level of reliability that the auditor requires
+                 to respond to significant risks of material misstatement, whether due to fraud or error.9
+          •      ISA 240 indicates that the auditor may design confirmation requests to obtain additional corroborative information as
+                 a response to address the assessed risks of material misstatement due to fraud at the assertion level.10
+          •      ISA 500 indicates that corroborating information obtained from a source independent of the entity, such as external
+                 confirmations, may increase the assurance the auditor obtains from evidence existing within the accounting records or
+                 from representations made by management.11
+
+
+1
+     ISA 330, The Auditor’s Responses to Assessed Risks
+2
+     ISA 500, Audit Evidence
+3
+     ISA 501, Audit Evidence—Specific Considerations for Selected Items
+4
+     ISA 500, paragraph A9
+5
+     ISA 500, paragraph A35
+6
+     ISA 330, paragraphs 5–6
+7
+     ISA 330, paragraphs 18–19
+8
+     ISA 330, paragraph 7(b)
+9
+     ISA 330, paragraph A55
+10
+     ISA 240, The Auditor’s Responsibilities Relating to Fraud in an Audit of Financial Statements, paragraph A38
+11
+     ISA 500, paragraphs A12–A13
+
+ISA 505
+                                                                               388
+                                                             EXTERNAL CONFIRMATIONS
+
+
+
+Effective Date
+4.     This ISA is effective for audits of financial statements for periods beginning on or after December 15, 2009.
+
+Objective
+5.     The objective of the auditor, when using external confirmation procedures, is to design and perform such procedures to
+       obtain relevant and reliable audit evidence.
+
+Definitions
+6.     For purposes of the ISAs, the following terms have the meanings attributed below:
+       (a)      External confirmation – Audit evidence obtained as a direct written response to the auditor from a third party (the
+                confirming party), in paper form, or by electronic or other medium.
+       (b)      Positive confirmation request – A request that the confirming party respond directly to the auditor indicating whether
+                the confirming party agrees or disagrees with the information in the request, or providing the requested information.
+       (c)      Negative confirmation request – A request that the confirming party respond directly to the auditor only if the
+                confirming party disagrees with the information provided in the request.
+       (d)      Non-response – A failure of the confirming party to respond, or fully respond, to a positive confirmation request, or a
+                confirmation request returned undelivered.
+       (e)      Exception – A response that indicates a difference between information requested to be confirmed, or contained in the
+                entity’s records, and information provided by the confirming party.
+
+Requirements
+External Confirmation Procedures
+7.     When using external confirmation procedures, the auditor shall maintain control over external confirmation requests,
+       including:
+       (a)      Determining the information to be confirmed or requested; (Ref: Para. A1)
+       (b)      Selecting the appropriate confirming party; (Ref: Para. A2)
+       (c)      Designing the confirmation requests, including determining that requests are properly addressed and contain return
+
+
+
+
+                                                                                                                                           ISA
+                information for responses to be sent directly to the auditor; and (Ref: Para. A3–A6)
+       (d)      Sending the requests, including follow-up requests when applicable, to the confirming party. (Ref: Para. A7)
+
+Management’s Refusal to Allow the Auditor to Send a Confirmation Request
+8.     If management refuses to allow the auditor to send a confirmation request, the auditor shall:
+       (a)      Inquire as to management’s reasons for the refusal, and seek audit evidence as to their validity and reasonableness;
+                (Ref: Para. A8)
+       (b)      Evaluate the implications of management’s refusal on the auditor’s assessment of the relevant risks of material
+                misstatement, including the risk of fraud, and on the nature, timing and extent of other audit procedures; and (Ref:
+                Para. A9)
+       (c)      Perform alternative audit procedures designed to obtain relevant and reliable audit evidence. (Ref: Para. A10)
+9.     If the auditor concludes that management’s refusal to allow the auditor to send a confirmation request is unreasonable, or the
+       auditor is unable to obtain relevant and reliable audit evidence from alternative audit procedures, the auditor shall
+       communicate with those charged with governance in accordance with ISA 260 (Revised).12 The auditor also shall determine
+       the implications for the audit and the auditor’s opinion in accordance with ISA 705 (Revised).13
+
+
+
+
+12
+     ISA 260 (Revised), Communication with Those Charged with Governance, paragraph 16
+13
+     ISA 705 (Revised), Modifications to the Opinion in the Independent Auditor’s Report
+
+                                                                                                                                 ISA 505
+                                                                          389
+                                                        EXTERNAL CONFIRMATIONS
+
+
+
+Results of the External Confirmation Procedures
+Reliability of Responses to Confirmation Requests
+10.       If the auditor identifies factors that give rise to doubts about the reliability of the response to a confirmation request, the
+          auditor shall obtain further audit evidence to resolve those doubts. (Ref: Para. A11–A16)
+11.       If the auditor determines that a response to a confirmation request is not reliable, the auditor shall evaluate the implications
+          on the assessment of the relevant risks of material misstatement, including the risk of fraud, and on the related nature, timing
+          and extent of other audit procedures. (Ref: Para. A17)
+
+Non-Responses
+12.       In the case of each non-response, the auditor shall perform alternative audit procedures to obtain relevant and reliable audit
+          evidence. (Ref: Para A18–A19)
+
+When a Response to a Positive Confirmation Request Is Necessary to Obtain Sufficient Appropriate Audit Evidence
+13.       If the auditor has determined that a response to a positive confirmation request is necessary to obtain sufficient appropriate
+          audit evidence, alternative audit procedures will not provide the audit evidence the auditor requires. If the auditor does not
+          obtain such confirmation, the auditor shall determine the implications for the audit and the auditor’s opinion in accordance
+          with ISA 705 (Revised). (Ref: Para A20)
+
+Exceptions
+14.       The auditor shall investigate exceptions to determine whether or not they are indicative of misstatements. (Ref: Para. A21–
+          A22)
+
+Negative Confirmations
+15.       Negative confirmations provide less persuasive audit evidence than positive confirmations. Accordingly, the auditor shall not
+          use negative confirmation requests as the sole substantive audit procedure to address an assessed risk of material
+          misstatement at the assertion level unless all of the following are present: (Ref: Para. A23)
+          (a)    The auditor has assessed the risk of material misstatement as low and has obtained sufficient appropriate audit
+                 evidence regarding the operating effectiveness of controls relevant to the assertion;
+          (b)    The population of items subject to negative confirmation procedures comprises a large number of small,
+                 homogeneous account balances, transactions or conditions;
+          (c)    A very low exception rate is expected; and
+          (d)    The auditor is not aware of circumstances or conditions that would cause recipients of negative confirmation requests
+                 to disregard such requests.
+
+Evaluating the Evidence Obtained
+16.       The auditor shall evaluate whether the results of the external confirmation procedures provide relevant and reliable audit
+          evidence, or whether further audit evidence is necessary. (Ref: Para A24–A25)
+
+
+                                                                    ***
+
+Application and Other Explanatory Material
+External Confirmation Procedures
+Determining the Information to Be Confirmed or Requested (Ref: Para. 7(a))
+A1.       External confirmation procedures frequently are performed to confirm or request information regarding account balances and
+          their elements. They may also be used to confirm terms of agreements, contracts, or transactions between an entity and other
+          parties, or to confirm the absence of certain conditions, such as a “side agreement.”
+
+
+
+
+ISA 505
+                                                                       390
+                                                    EXTERNAL CONFIRMATIONS
+
+
+
+Selecting the Appropriate Confirming Party (Ref: Para. 7(b))
+A2.   Responses to confirmation requests provide more relevant and reliable audit evidence when confirmation requests are sent to
+      a confirming party the auditor believes is knowledgeable about the information to be confirmed. For example, a financial
+      institution official who is knowledgeable about the transactions or arrangements for which confirmation is requested may be
+      the most appropriate person at the financial institution from whom to request confirmation.
+
+Designing Confirmation Requests (Ref: Para. 7(c))
+A3.   The design of a confirmation request may directly affect the confirmation response rate, and the reliability and the nature of
+      the audit evidence obtained from responses.
+A4.   Factors to consider when designing confirmation requests include:
+      •      The assertions being addressed.
+      •      Specific identified risks of material misstatement, including fraud risks.
+      •      The layout and presentation of the confirmation request.
+      •      Prior experience on the audit or similar engagements.
+      •      The method of communication (for example, in paper form, or by electronic or other medium).
+      •      Management’s authorization or encouragement to the confirming parties to respond to the auditor. Confirming parties
+             may only be willing to respond to a confirmation request containing management’s authorization.
+      •      The ability of the intended confirming party to confirm or provide the requested information (for example, individual
+             invoice amount versus total balance).
+A5.   A positive external confirmation request asks the confirming party to reply to the auditor in all cases, either by indicating the
+      confirming party’s agreement with the given information, or by asking the confirming party to provide information. A
+      response to a positive confirmation request ordinarily is expected to provide reliable audit evidence. There is a risk, however,
+      that a confirming party may reply to the confirmation request without verifying that the information is correct. The auditor
+      may reduce this risk by using positive confirmation requests that do not state the amount (or other information) on the
+      confirmation request, and ask the confirming party to fill in the amount or furnish other information. On the other hand, use
+      of this type of “blank” confirmation request may result in lower response rates because additional effort is required of the
+      confirming parties.
+A6.   Determining that requests are properly addressed includes testing the validity of some or all of the addresses on confirmation
+
+
+
+
+                                                                                                                                          ISA
+      requests before they are sent out.
+
+Follow-Up on Confirmation Requests (Ref: Para. 7(d))
+A7.   The auditor may send an additional confirmation request when a reply to a previous request has not been received within a
+      reasonable time. For example, the auditor may, having re-verified the accuracy of the original address, send an additional or
+      follow-up request.
+
+Management’s Refusal to Allow the Auditor to Send a Confirmation Request
+
+Reasonableness of Management’s Refusal (Ref: Para. 8(a))
+A8.   A refusal by management to allow the auditor to send a confirmation request is a limitation on the audit evidence the auditor
+      may wish to obtain. The auditor is therefore required to inquire as to the reasons for the limitation. A common reason
+      advanced is the existence of a legal dispute or ongoing negotiation with the intended confirming party, the resolution of
+      which may be affected by an untimely confirmation request. The auditor is required to seek audit evidence as to the validity
+      and reasonableness of the reasons because of the risk that management may be attempting to deny the auditor access to audit
+      evidence that may reveal fraud or error.
+
+
+
+
+                                                                                                                               ISA 505
+                                                               391
+                                                              EXTERNAL CONFIRMATIONS
+
+
+
+Implications for the Assessment of Risks of Material Misstatement (Ref: Para. 8(b))
+A9.       The auditor may conclude from the evaluation in paragraph 8(b) that it would be appropriate to revise the assessment of the
+          risks of material misstatement at the assertion level and modify planned audit procedures in accordance with ISA 315
+          (Revised 2019).14 For example, if management’s request to not confirm is unreasonable, this may indicate a fraud risk factor
+          that requires evaluation in accordance with ISA 240.15
+
+Alternative Audit Procedures (Ref: Para. 8(c))
+A10. The alternative audit procedures performed may be similar to those appropriate for a non-response as set out in paragraphs
+     A18–A19 of this ISA. Such procedures also would take account of the results of the auditor’s evaluation in paragraph 8(b) of
+     this ISA.
+
+Results of the External Confirmation Procedures
+Reliability of Responses to Confirmation Requests (Ref: Para. 10)
+A11. ISA 500 indicates that even when audit evidence is obtained from sources external to the entity, circumstances may exist that
+     affect its reliability.16 All responses carry some risk of interception, alteration or fraud. Such risk exists regardless of whether
+     a response is obtained in paper form, or by electronic or other medium. Factors that may indicate doubts about the reliability
+     of a response include that it:
+          •      Was received by the auditor indirectly; or
+     •      Appeared not to come from the originally intended confirming party.
+A12. Responses received electronically, for example, by facsimile or electronic mail, involve risks as to reliability because proof
+     of origin and authority of the respondent may be difficult to establish, and alterations may be difficult to detect. A process
+     used by the auditor and the respondent that creates a secure environment for responses received electronically may mitigate
+     these risks. If the auditor is satisfied that such a process is secure and properly controlled, the reliability of the related
+     responses is enhanced. An electronic confirmation process might incorporate various techniques for validating the identity of
+     a sender of information in electronic form, for example, through the use of encryption, electronic digital signatures, and
+     procedures to verify web site authenticity.
+A13. If a confirming party uses a third party to coordinate and provide responses to confirmation requests, the auditor may perform
+     procedures to address the risks that:
+          (a)    The response may not be from the proper source;
+          (b)    A respondent may not be authorized to respond; and
+          (c)    The integrity of the transmission may have been compromised.
+A14. The auditor is required by ISA 500 to determine whether to modify or add procedures to resolve doubts over the reliability of
+     information to be used as audit evidence.17 The auditor may choose to verify the source and contents of a response to a
+     confirmation request by contacting the confirming party. For example, when a confirming party responds by electronic mail,
+     the auditor may telephone the confirming party to determine whether the confirming party did, in fact, send the response.
+     When a response has been returned to the auditor indirectly (for example, because the confirming party incorrectly addressed
+     it to the entity rather than to the auditor), the auditor may request the confirming party to respond in writing directly to the
+     auditor.
+A15. On its own, an oral response to a confirmation request does not meet the definition of an external confirmation because it is
+     not a direct written response to the auditor. However, upon obtaining an oral response to a confirmation request, the auditor
+     may, depending on the circumstances, request the confirming party to respond in writing directly to the auditor. If no such
+     response is received, in accordance with paragraph 12, the auditor seeks other audit evidence to support the information in the
+     oral response.
+A16. A response to a confirmation request may contain restrictive language regarding its use. Such restrictions do not necessarily
+     invalidate the reliability of the response as audit evidence.
+
+14
+      ISA 315 (Revised 2019), Identifying and Assessing the Risks of Material Misstatement, paragraph 37
+15
+      ISA 240, paragraph 25
+16
+      ISA 500, paragraph A35
+17
+      ISA 500, paragraph 11
+
+ISA 505
+                                                                                392
+                                                     EXTERNAL CONFIRMATIONS
+
+
+
+Unreliable Responses (Ref: Para. 11)
+A17. When the auditor concludes that a response is unreliable, the auditor may need to revise the assessment of the risks of
+     material misstatement at the assertion level and modify planned audit procedures accordingly, in accordance with ISA 315
+     (Revised 2019).18 For example, an unreliable response may indicate a fraud risk factor that requires evaluation in accordance
+     with ISA 240.19
+
+Non-Responses (Ref: Para. 12)
+A18. Examples of alternative audit procedures the auditor may perform include:
+       •       For accounts receivable balances – examining specific subsequent cash receipts, shipping documentation, and sales
+               near the period end.
+       •       For accounts payable balances – examining subsequent cash disbursements or correspondence from third parties, and
+               other records, such as goods received notes.
+A19. The nature and extent of alternative audit procedures are affected by the account and assertion in question. A non-response to
+     a confirmation request may indicate a previously unidentified risk of material misstatement. In such situations, the auditor
+     may need to revise the assessed risk of material misstatement at the assertion level, and modify planned audit procedures, in
+     accordance with ISA 315 (Revised 2019).20 For example, fewer responses to confirmation requests than anticipated, or a
+     greater number of responses than anticipated, may indicate a previously unidentified fraud risk factor that requires evaluation
+     in accordance with ISA 240.21
+
+When a Response to a Positive Confirmation Request Is Necessary to Obtain Sufficient Appropriate Audit Evidence (Ref: Para. 13)
+A20. In certain circumstances, the auditor may identify an assessed risk of material misstatement at the assertion level for which a
+     response to a positive confirmation request is necessary to obtain sufficient appropriate audit evidence. Such circumstances
+     may include where:
+       •       The information available to corroborate management’s assertion(s) is only available outside the entity.
+       •       Specific fraud risk factors, such as the risk of management override of controls, or the risk of collusion which can
+               involve employee(s) and/or management, prevent the auditor from relying on evidence from the entity.
+
+Exceptions (Ref: Para. 14)
+A21. Exceptions noted in responses to confirmation requests may indicate misstatements or potential misstatements in the
+     financial statements. When a misstatement is identified, the auditor is required by ISA 240 to evaluate whether such
+
+
+
+
+                                                                                                                                          ISA
+     misstatement is indicative of fraud.22 Exceptions may provide a guide to the quality of responses from similar confirming
+     parties or for similar accounts. Exceptions also may indicate a deficiency, or deficiencies, in the entity’s internal control over
+     financial reporting.
+A22. Some exceptions do not represent misstatements. For example, the auditor may conclude that differences in responses to
+     confirmation requests are due to timing, measurement, or clerical errors in the external confirmation procedures.
+
+Negative Confirmations (Ref: Para. 15)
+A23. The failure to receive a response to a negative confirmation request does not explicitly indicate receipt by the intended
+     confirming party of the confirmation request or verification of the accuracy of the information contained in the request.
+     Accordingly, a failure of a confirming party to respond to a negative confirmation request provides significantly less
+     persuasive audit evidence than does a response to a positive confirmation request. Confirming parties also may be more
+     likely to respond indicating their disagreement with a confirmation request when the information in the request is not in their
+     favor, and less likely to respond otherwise. For example, holders of bank deposit accounts may be more likely to respond if
+     they believe that the balance in their account is understated in the confirmation request, but may be less likely to respond
+     when they believe the balance is overstated. Therefore, sending negative confirmation requests to holders of bank deposit
+
+
+18
+     ISA 315 (Revised 2019), paragraph 37
+19
+     ISA 240, paragraph 25
+20
+     ISA 315 (Revised 2019), paragraph 37
+21
+     ISA 240, paragraph 25
+22
+     ISA 240, paragraph 36
+
+                                                                                                                                ISA 505
+                                                               393
+                                                      EXTERNAL CONFIRMATIONS
+
+
+
+          accounts may be a useful procedure in considering whether such balances may be understated, but is unlikely to be effective
+          if the auditor is seeking evidence regarding overstatement.
+
+Evaluating the Evidence Obtained (Ref: Para. 16)
+A24. When evaluating the results of individual external confirmation requests, the auditor may categorize such results as follows:
+          (a)   A response by the appropriate confirming party indicating agreement with the information provided in the
+                confirmation request, or providing requested information without exception;
+          (b)   A response deemed unreliable;
+          (c)   A non-response; or
+          (d)   A response indicating an exception.
+A25. The auditor’s evaluation, when taken into account with other audit procedures the auditor may have performed, may assist
+     the auditor in concluding whether sufficient appropriate audit evidence has been obtained or whether further audit evidence is
+     necessary, as required by ISA 330.23
+
+
+
+
+23
+     ISA 330, paragraphs 26–27
+
+ISA 505
+                                                                    394
+                                              INTERNATIONAL STANDARD ON AUDITING 510
+                                     INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+                        (Effective for audits of financial statements for periods beginning on or after December 15, 2009)
+
+                                                                                      CONTENTS
+                                                                                                                                                                                    Paragraph
+Introduction
+Scope of this ISA ...........................................................................................................................................................               1
+Effective Date ................................................................................................................................................................             2
+Objective .......................................................................................................................................................................           3
+Definitions .....................................................................................................................................................................           4
+Requirements
+Audit Procedures ............................................................................................................................................................            5−9
+Audit Conclusions and Reporting ..................................................................................................................................                     10−13
+Application and Other Explanatory Material
+Audit Procedures ............................................................................................................................................................         A1−A7
+Audit Conclusions and Reporting ..................................................................................................................................                    A8−A9
+Appendix: Illustrations of Auditors’ Reports with Modified Opinions
+
+
+
+  International Standard on Auditing (ISA) 510, Initial Audit Engagements—Opening Balances, should be read in conjunction
+  with ISA 200, Overall Objectives of the Independent Auditor and the Conduct of an Audit in Accordance with International
+  Standards on Auditing.
+
+
+
+
+                                                                                                                                                                                                 ISA
+
+
+
+
+                                                                                                                                                                                       ISA 510
+                                                                                             395
+                                              INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+Introduction
+Scope of this ISA
+1.        This International Standard on Auditing (ISA) deals with the auditor’s responsibilities relating to opening balances in an
+          initial audit engagement. In addition to financial statement amounts, opening balances include matters requiring disclosure
+          that existed at the beginning of the period, such as contingencies and commitments. When the financial statements include
+          comparative financial information, the requirements and guidance in ISA 7101 also apply. ISA 3002 includes additional
+          requirements and guidance regarding activities prior to starting an initial audit.
+
+Effective Date
+2.        This ISA is effective for audits of financial statements for periods beginning on or after December 15, 2009.
+
+Objective
+3.        In conducting an initial audit engagement, the objective of the auditor with respect to opening balances is to obtain sufficient
+          appropriate audit evidence about whether:
+          •      Opening balances contain misstatements that materially affect the current period’s financial statements; and
+          •      Appropriate accounting policies reflected in the opening balances have been consistently applied in the current
+                 period’s financial statements, or changes thereto are appropriately accounted for and adequately presented and
+                 disclosed in accordance with the applicable financial reporting framework.
+
+Definitions
+4.        For the purposes of the ISAs, the following terms have the meanings attributed below:
+          (a)    Initial audit engagement – An engagement in which either:
+                 (i)    The financial statements for the prior period were not audited; or
+                 (ii)   The financial statements for the prior period were audited by a predecessor auditor.
+          (b)    Opening balances – Those account balances that exist at the beginning of the period. Opening balances are based upon
+                 the closing balances of the prior period and reflect the effects of transactions and events of prior periods and
+                 accounting policies applied in the prior period. Opening balances also include matters requiring disclosure that existed
+                 at the beginning of the period, such as contingencies and commitments.
+          (c)    Predecessor auditor – The auditor from a different audit firm, who audited the financial statements of an entity in the
+                 prior period and who has been replaced by the current auditor.
+
+Requirements
+Audit Procedures
+Opening Balances
+5.        The auditor shall read the most recent financial statements, if any, and the predecessor auditor’s report thereon, if any, for
+          information relevant to opening balances, including disclosures.
+6.        The auditor shall obtain sufficient appropriate audit evidence about whether the opening balances contain misstatements that
+          materially affect the current period’s financial statements by: (Ref: Para. A1–A2)
+          (a)    Determining whether the prior period’s closing balances have been correctly brought forward to the current period or,
+                 when appropriate, have been restated;
+          (b)    Determining whether the opening balances reflect the application of appropriate accounting policies; and
+          (c)    Performing one or more of the following: (Ref: Para. A3–A7)
+
+
+
+1
+     ISA 710, Comparative Information—Corresponding Figures and Comparative Financial Statements
+2
+     ISA 300, Planning an Audit of Financial Statements
+
+ISA 510
+                                                                            396
+                                                INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+                 (i)     Where the prior year financial statements were audited, reviewing the predecessor auditor’s working papers to
+                         obtain evidence regarding the opening balances;
+                 (ii)    Evaluating whether audit procedures performed in the current period provide evidence relevant to the opening
+                         balances; or
+                 (iii)   Performing specific audit procedures to obtain evidence regarding the opening balances.
+7.      If the auditor obtains audit evidence that the opening balances contain misstatements that could materially affect the current
+        period’s financial statements, the auditor shall perform such additional audit procedures as are appropriate in the
+        circumstances to determine the effect on the current period’s financial statements. If the auditor concludes that such
+        misstatements exist in the current period’s financial statements, the auditor shall communicate the misstatements with the
+        appropriate level of management and those charged with governance in accordance with ISA 450.3
+
+Consistency of Accounting Policies
+8.      The auditor shall obtain sufficient appropriate audit evidence about whether the accounting policies reflected in the opening
+        balances have been consistently applied in the current period’s financial statements, and whether changes in the accounting
+        policies have been appropriately accounted for and adequately presented and disclosed in accordance with the applicable
+        financial reporting framework.
+
+Relevant Information in the Predecessor Auditor’s Report
+9.      If the prior period’s financial statements were audited by a predecessor auditor and there was a modification to the opinion,
+        the auditor shall evaluate the effect of the matter giving rise to the modification in assessing the risks of material
+        misstatement in the current period’s financial statements in accordance with ISA 315 (Revised 2019).4
+
+Audit Conclusions and Reporting
+Opening Balances
+10.     If the auditor is unable to obtain sufficient appropriate audit evidence regarding the opening balances, the auditor shall
+        express a qualified opinion or disclaim an opinion on the financial statements, as appropriate, in accordance with ISA 705
+        (Revised).5 (Ref: Para. A8)
+11.     If the auditor concludes that the opening balances contain a misstatement that materially affects the current period’s financial
+        statements, and the effect of the misstatement is not appropriately accounted for or not adequately presented or disclosed, the
+        auditor shall express a qualified opinion or an adverse opinion, as appropriate, in accordance with ISA 705 (Revised).
+
+
+
+
+                                                                                                                                            ISA
+Consistency of Accounting Policies
+12.     If the auditor concludes that:
+        (a)      the current period’s accounting policies are not consistently applied in relation to opening balances in accordance with
+                 the applicable financial reporting framework; or
+        (b)      a change in accounting policies is not appropriately accounted for or not adequately presented or disclosed in
+                 accordance with the applicable financial reporting framework,
+        the auditor shall express a qualified opinion or an adverse opinion as appropriate in accordance with ISA 705 (Revised).
+
+Modification to the Opinion in the Predecessor Auditor’s Report
+13.     If the predecessor auditor’s opinion regarding the prior period’s financial statements included a modification to the auditor’s
+        opinion that remains relevant and material to the current period’s financial statements, the auditor shall modify the auditor’s
+        opinion on the current period’s financial statements in accordance with ISA 705 (Revised) and ISA 710. (Ref: Para. A9)
+
+
+                                                                             ***
+
+3
+      ISA 450, Evaluation of Misstatements Identified during the Audit, paragraphs 8 and 12
+4
+      ISA 315 (Revised 2019), Identifying and Assessing the Risks of Material Misstatement
+5
+      ISA 705 (Revised), Modifications to the Opinion in the Independent Auditor’s Report
+
+                                                                                                                                  ISA 510
+                                                                           397
+                                           INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+Application and Other Explanatory Material
+Audit Procedures
+Considerations Specific to Public Sector Entities (Ref: Para. 6)
+A1.       In the public sector, there may be legal or regulatory limitations on the information that the current auditor can obtain from a
+          predecessor auditor. For example, if a public sector entity that has previously been audited by a statutorily appointed auditor
+          (for example, an Auditor General, or other suitably qualified person appointed on behalf of the Auditor General) is
+          privatized, the amount of access to working papers or other information that the statutorily appointed auditor can provide a
+          newly-appointed auditor that is in the private sector may be constrained by privacy or secrecy laws or regulations. In
+          situations where such communications are constrained, audit evidence may need to be obtained through other means and, if
+          sufficient appropriate audit evidence cannot be obtained, consideration given to the effect on the auditor’s opinion.
+A2.       If the statutorily appointed auditor outsources an audit of a public sector entity to a private sector audit firm, and the
+          statutorily appointed auditor appoints an audit firm other than the firm that audited the financial statements of the public
+          sector entity in the prior period, this is not usually regarded as a change in auditors for the statutorily appointed auditor.
+          Depending on the nature of the outsourcing arrangement, however, the audit engagement may be considered an initial audit
+          engagement from the perspective of the private sector auditor in fulfilling the auditor’s responsibilities, and therefore this
+          ISA applies.
+
+Opening Balances (Ref: Para. 6(c))
+A3.       The nature and extent of audit procedures necessary to obtain sufficient appropriate audit evidence regarding opening
+          balances depend on such matters as:
+          •      The accounting policies followed by the entity.
+          •      The nature of the account balances, classes of transactions and disclosures and the risks of material misstatement in
+                 the current period’s financial statements.
+          •      The significance of the opening balances relative to the current period’s financial statements.
+          •      Whether the prior period’s financial statements were audited and, if so, whether the predecessor auditor’s opinion was
+                 modified.
+A4.       If the prior period’s financial statements were audited by a predecessor auditor, the auditor may be able to obtain sufficient
+          appropriate audit evidence regarding the opening balances by reviewing the predecessor auditor’s working papers. Whether
+          such a review provides sufficient appropriate audit evidence is influenced by the professional competence and independence
+          of the predecessor auditor.
+A5.       Relevant ethical and professional requirements guide the current auditor’s communications with the predecessor auditor.
+A6.       For current assets and liabilities, some audit evidence about opening balances may be obtained as part of the current period’s
+          audit procedures. For example, the collection (payment) of opening accounts receivable (accounts payable) during the
+          current period will provide some audit evidence of their existence, rights and obligations, completeness and valuation at the
+          beginning of the period. In the case of inventories, however, the current period’s audit procedures on the closing inventory
+          balance provide little audit evidence regarding inventory on hand at the beginning of the period. Therefore, additional audit
+          procedures may be necessary, and one or more of the following may provide sufficient appropriate audit evidence:
+          •      Observing a current physical inventory count and reconciling it to the opening inventory quantities.
+          •      Performing audit procedures on the valuation of the opening inventory items.
+          •      Performing audit procedures on gross profit and cutoff.
+A7.       For non-current assets and liabilities, such as property, plant and equipment, investments and long-term debt, some audit
+          evidence may be obtained by examining the accounting records and other information underlying the opening balances. In
+          certain cases, the auditor may be able to obtain some audit evidence regarding opening balances through confirmation with
+          third parties, for example, for long-term debt and investments. In other cases, the auditor may need to carry out additional
+          audit procedures.
+
+
+
+
+ISA 510
+                                                                       398
+                                       INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+Audit Conclusions and Reporting
+Opening Balances (Ref: Para. 10)
+A8.   ISA 705 (Revised) establishes requirements and provides guidance on circumstances that may result in a modification to the
+      auditor’s opinion on the financial statements, the type of opinion appropriate in the circumstances, and the content of the
+      auditor’s report when the auditor’s opinion is modified. The inability of the auditor to obtain sufficient appropriate audit
+      evidence regarding opening balances may result in one of the following modifications to the opinion in the auditor’s report:
+      •      A qualified opinion or a disclaimer of opinion, as is appropriate in the circumstances; or
+      •      Unless prohibited by law or regulation, an opinion which is qualified or disclaimed, as appropriate, regarding the
+             results of operations, and cash flows, where relevant, and unmodified regarding financial position.
+      The Appendix includes illustrative auditors’ reports.
+
+Modification to the Opinion in the Predecessor Auditor’s Report (Ref: Para. 13)
+A9.   In some situations, a modification to the predecessor auditor’s opinion may not be relevant and material to the opinion on the
+      current period’s financial statements. This may be the case where, for example, there was a scope limitation in the prior
+      period, but the matter giving rise to the scope limitation has been resolved in the current period.
+
+
+
+
+                                                                                                                                       ISA
+
+
+
+
+                                                                                                                             ISA 510
+                                                              399
+                                                INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+                                                                                                                                                     Appendix
+                                                                                                                                                 (Ref: Para. A8)
+
+Illustrations of Auditors’ Reports with Modified Opinions
+Illustration 1:
+For purposes of this illustrative auditor’s report, the following circumstances are assumed:
+•     Audit of a complete set of financial statements of an entity other than a listed entity using a fair presentation
+      framework. The audit is not a group audit (i.e., ISA 600 (Revised)1 does not apply).
+•     The financial statements are prepared by management of the entity in accordance with IFRS Accounting Standards
+      as issued by the International Accounting Standards Board (IASB) (a general purpose framework).
+•     The terms of the audit engagement reflect the description of management’s responsibility for the financial statements
+      in ISA 210.2
+•     The auditor did not observe the counting of the physical inventory at the beginning of the current period and was
+      unable to obtain sufficient appropriate audit evidence regarding the opening balances of inventory.
+•     The possible effects of the inability to obtain sufficient appropriate audit evidence regarding opening balances of
+      inventory are deemed to be material but not pervasive to the entity’s financial performance and cash flows.3
+•     The financial position at year end is fairly presented.
+•     In this particular jurisdiction, law and regulation prohibit the auditor from giving an opinion which is qualified
+      regarding the financial performance and cash flows and unmodified regarding financial position.
+•     The relevant ethical requirements that apply to the audit are those of the jurisdiction.
+•     Based on the audit evidence obtained, the auditor has concluded that a material uncertainty does not exist related to
+      events or conditions that may cast significant doubt on the entity’s ability to continue as a going concern in accord-
+      ance with ISA 570 (Revised).4
+•     The auditor is not required, and has otherwise not decided, to communicate key audit matters in accordance with
+      ISA 701.5
+•     The auditor has obtained all of the other information prior to the date of the auditor’s report and has not identified a
+      material misstatement of the other information.
+•     Corresponding figures are presented, and the prior period’s financial statements were audited by a predecessor
+      auditor. The auditor is not prohibited by law or regulation from referring to the predecessor auditor’s report on the
+      corresponding figures and has decided to do so.
+•     Those responsible for oversight of the financial statements differ from those responsible for the preparation of the
+      financial statements.
+•     In addition to the audit of the financial statements, the auditor has other reporting responsibilities required under
+      local law.
+
+
+
+
+1
+    ISA 600 (Revised), Special Considerations—Audits of Group Financial Statements (Including the Work of Component Auditors)
+2
+    ISA 210, Agreeing the Terms of Audit Engagements
+3
+    If the possible effects, in the auditor’s judgment, are considered to be material and pervasive to the entity’s financial performance and cash flows, the auditor
+    would disclaim an opinion on the financial performance and cash flows.
+4
+    ISA 570 (Revised), Going Concern
+5
+    ISA 701, Communicating Key Audit Matters in the Independent Auditor’s Report
+
+ISA 510 APPENDIX
+                                                                                  400
+                                              INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+INDEPENDENT AUDITOR’S REPORT
+
+To the Shareholders of ABC Company [or Other Appropriate Addressee]
+
+Report on the Audit of the Financial Statements6
+Qualified Opinion
+We have audited the financial statements of ABC Company (the Company), which comprise the statement of financial position as at
+December 31, 20X1, and the statement of comprehensive income, statement of changes in equity and statement of cash flows for the
+year then ended, and notes to the financial statements, including material accounting policy information.
+In our opinion, except for the possible effects of the matter described in the Basis for Qualified Opinion section of our report, the
+accompanying financial statements present fairly, in all material respects, (or give a true and fair view of) the financial position of
+the Company as at December 31, 20X1, and (of) its financial performance and its cash flows for the year then ended in accordance
+with IFRS Accounting Standards as issued by the International Accounting Standards Board.
+
+Basis for Qualified Opinion
+We were appointed as auditors of the company on June 30, 20X1 and thus did not observe the counting of the physical inventories at
+the beginning of the year. We were unable to satisfy ourselves by alternative means concerning inventory quantities held at De-
+cember 31, 20X0. Since opening inventories enter into the determination of the financial performance and cash flows, we were
+unable to determine whether adjustments might have been necessary in respect of the profit for the year reported in the statement of
+comprehensive income and the net cash flows from operating activities reported in the statement of cash flows.
+We conducted our audit in accordance with International Standards on Auditing (ISAs). Our responsibilities under those standards
+are further described in the Auditor’s Responsibilities for the Audit of the Financial Statements section of our report. We are in-
+dependent of the Company in accordance with the ethical requirements that are relevant to our audit of the financial statements in
+[jurisdiction], and we have fulfilled our other ethical responsibilities in accordance with these requirements. We believe that the
+audit evidence we have obtained is sufficient and appropriate to provide a basis for our qualified opinion.
+Other Matter
+The financial statements of the Company for the year ended December 31, 20X0 were audited by another auditor who expressed an
+unmodified opinion on those statements on March 31, 20X1.
+Other Information [or another title if appropriate such as “Information Other than the Financial Statements and Auditor’s
+
+
+
+
+                                                                                                                                                              ISA
+Report Thereon”]
+[Reporting in accordance with the reporting requirements in ISA 720 (Revised) – see Illustration 1 in Appendix 2 of ISA 720 (Re-
+vised).]
+Responsibilities of Management and Those Charged with Governance for the Financial Statements7
+[Reporting in accordance with ISA 700 (Revised)8 – see Illustration 1 in ISA 700 (Revised).]
+Auditor’s Responsibilities for the Audit of the Financial Statements
+[Reporting in accordance with ISA 700 (Revised) – see Illustration 1 in ISA 700 (Revised).]
+Report on Other Legal and Regulatory Requirements
+[Reporting in accordance with ISA 700 (Revised) – see Illustration 1 in ISA 700 (Revised).]
+[Signature in the name of the audit firm, the personal name of the auditor, or both, as appropriate for the particular jurisdiction]
+[Auditor Address]
+[Date]
+
+
+6
+    The sub-title “Report on the Audit of the Financial Statements” is unnecessary in circumstances when the second sub-title “Report on Other Legal and
+    Regulatory Requirements” is not applicable.
+7
+    Throughout these illustrative auditor’s reports, the terms management and those charged with governance may need to be replaced by another term that is
+    appropriate in the context of the legal framework in the particular jurisdiction.
+8
+    ISA 700 (Revised), Forming an Opinion and Reporting on Financial Statements
+
+                                                                                                                                      ISA 510 APPENDIX
+                                                                        401
+                                                    INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+
+    Illustration 2:
+    For purposes of this illustrative auditor’s report, the following circumstances are assumed:
+    •        Audit of a complete set of financial statements of an entity other than a listed entity using a fair presentation
+             framework. The audit is not a group audit (i.e., ISA 600 (Revised) does not apply).
+    •        The financial statements are prepared by management of the entity in accordance with IFRS Accounting
+             Standards as issued by the IASB (a general purpose framework).
+    •        The terms of the audit engagement reflect the description of management’s responsibility for the financial
+             statements in ISA 210.
+    •        The auditor did not observe the counting of the physical inventory at the beginning of the current period and was
+             unable to obtain sufficient appropriate audit evidence regarding the opening balances of inventory.
+    •        The possible effects of the inability to obtain sufficient appropriate audit evidence regarding opening balances of
+             inventory are deemed to be material but not pervasive to the entity’s financial performance and cash flows.9
+    •        The financial position at year end is fairly presented.
+    •        An opinion that is qualified regarding the financial performance and cash flows and unmodified regarding
+             financial position is considered appropriate in the circumstances.
+    •        The relevant ethical requirements that apply to the audit are those of the jurisdiction.
+    •        Based on the audit evidence obtained, the auditor has concluded that a material uncertainty does not exist related
+             to events or conditions that may cast significant doubt on the entity’s ability to continue as a going concern in
+             accordance with ISA 570 (Revised).
+    •        The auditor is not required, and has otherwise not decided, to communicate key audit matters in accordance with
+             ISA 701.
+    •        The auditor has obtained all of the other information prior to the date of the auditor’s report and has not identified
+             a material misstatement of the other information.
+    •        Corresponding figures are presented, and the prior period’s financial statements were audited by a predecessor
+             auditor. The auditor is not prohibited by law or regulation from referring to the predecessor auditor’s report on
+             the corresponding figures and has decided to do so.
+    •        Those responsible for oversight of the financial statements differ from those responsible for the preparation of the
+             financial statements.
+    •        In addition to the audit of the financial statements, the auditor has other reporting responsibilities required under
+             local law.
+
+
+
+
+9
+        If the possible effects, in the auditor’s judgment, are considered to be material and pervasive to the entity’s financial performance and cash flows, the auditor
+        would disclaim the opinion on the financial performance and cash flows.
+
+ISA 510 APPENDIX
+                                                                                      402
+                                                  INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+INDEPENDENT AUDITOR’S REPORT
+To the Shareholders of ABC Company [or Other Appropriate Addressee]
+
+Report on the Audit of the Financial Statements10
+Opinions
+We have audited the financial statements of ABC Company (the Company), which comprise the statement of financial position as at
+December 31, 20X1, and the statement of comprehensive income, statement of changes in equity and statement of cash flows for the
+year then ended, and notes to the financial statements, including material accounting policy information.
+Qualified Opinion on the Financial Performance and Cash Flows
+In our opinion, except for the possible effects of the matter described in the Basis for Qualified Opinion section of our report, the
+accompanying statement of comprehensive income and statement of cash flows present fairly, in all material respects (or give a true
+and fair view of), the financial performance and cash flows of the Company for the year ended December 31, 20X1 in accordance
+with IFRS Accounting Standards as issued by the International Accounting Standards Board (IASB).
+Opinion on the Financial Position
+In our opinion, the accompanying statement of financial position presents fairly, in all material respects (or gives a true and fair view
+of), the financial position of the Company as at December 31, 20X1 in accordance with IFRS Accounting Standards as issued by the
+IASB.
+Basis for Opinions, Including Basis for Qualified Opinion on the Financial Performance and Cash Flows
+We were appointed as auditors of the Company on June 30, 20X1 and thus did not observe the counting of the physical inventories
+at the beginning of the year. We were unable to satisfy ourselves by alternative means concerning inventory quantities held at
+December 31, 20X0. Since opening inventories enter into the determination of the financial performance and cash flows, we were
+unable to determine whether adjustments might have been necessary in respect of the profit for the year reported in the statement of
+comprehensive income and the net cash flows from operating activities reported in the statement of cash flows.
+We conducted our audit in accordance with International Standards on Auditing (ISAs). Our responsibilities under those standards
+are further described in the Auditor’s Responsibilities for the Audit of the Financial Statements section of our report. We are
+independent of the Company in accordance with the ethical requirements that are relevant to our audit of the financial statements in
+[jurisdiction], and we have fulfilled our other ethical responsibilities in accordance with these requirements. We believe that the
+audit evidence we have obtained is sufficient and appropriate to provide a basis for our unmodified opinion on the financial position
+and our qualified audit opinion on the financial performance and cash flows.
+
+
+
+
+                                                                                                                                                            ISA
+Other Matter
+The financial statements of the Company for the year ended December 31, 20X0 were audited by another auditor who expressed an
+unmodified opinion on those statements on March 31, 20X1.
+Other Information [or another title if appropriate such as “Information Other than the Financial Statements and Auditor’s
+Report Thereon”]
+[Reporting in accordance with the reporting requirements in ISA 720 (Revised)—see Illustration 1 in Appendix 2 of ISA 720
+(Revised)]
+Responsibilities of Management and Those Charged with Governance for the Financial Statements11
+[Reporting in accordance with ISA 700 (Revised) – see Illustration 1 in ISA 700 (Revised).]
+Auditor’s Responsibilities for the Audit of the Financial Statements
+[Reporting in accordance with ISA 700 (Revised) – see Illustration 1 in ISA 700 (Revised).]
+Report on Other Legal and Regulatory Requirements
+[Reporting in accordance with ISA 700 (Revised) – see Illustration 1 in ISA 700 (Revised).]
+
+
+10
+     The sub-title “Report on the Audit of the Financial Statements” is unnecessary in circumstances when the second sub-title “Report on Other Legal and
+     Regulatory Requirements” is not applicable.
+11
+     Or other terms that are appropriate in the context of the legal framework in the particular jurisdiction
+
+                                                                                                                                    ISA 510 APPENDIX
+                                                                              403
+                                        INITIAL AUDIT ENGAGEMENTS—OPENING BALANCES
+
+
+
+[Signature in the name of the audit firm, the personal name of the auditor, or both, as appropriate for the particular jurisdiction]
+[Auditor Address]
+[Date]
+
+
+
+
+ISA 510 APPENDIX
+                                                                   404
