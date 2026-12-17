@@ -1,0 +1,337 @@
+                                              INTERNATIONAL STANDARD ON AUDITING 320
+                                 MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+                        (Effective for audits of financial statements for periods beginning on or after December 15, 2009)
+
+                                                                                      CONTENTS
+                                                                                                                                                                                     Paragraph
+Introduction
+Scope of this ISA ...........................................................................................................................................................               1
+Materiality in the Context of an Audit ...........................................................................................................................                        2−6
+Effective Date ................................................................................................................................................................             7
+Objective .......................................................................................................................................................................           8
+Definition .......................................................................................................................................................................          9
+Requirements
+Determining Materiality and Performance Materiality When Planning the Audit .........................................................                                                   10−11
+Revision as the Audit Progresses ...................................................................................................................................                    12−13
+Documentation ...............................................................................................................................................................              14
+Application and Other Explanatory Material
+Materiality and Audit Risk .............................................................................................................................................                   A1
+Materiality in the Context of an Audit ...........................................................................................................................                         A2
+Determining Materiality and Performance Materiality When Planning the Audit .........................................................                                                 A3−A13
+Revision as the Audit Progresses ...................................................................................................................................                      A14
+
+
+
+  International Standard on Auditing (ISA) 320, Materiality in Planning and Performing an Audit, should be read in the context of
+  ISA 200, Overall Objectives of the Independent Auditor and the Conduct of an Audit in Accordance with International Standards
+  on Auditing.
+
+
+
+
+ISA 320
+                                                                                             324
+                                                MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+
+
+
+Introduction
+Scope of this ISA
+1.      This International Standard on Auditing (ISA) deals with the auditor’s responsibility to apply the concept of materiality in
+        planning and performing an audit of financial statements. ISA 4501 explains how materiality is applied in evaluating the
+        effect of identified misstatements on the audit and of uncorrected misstatements, if any, on the financial statements.
+
+Materiality in the Context of an Audit
+2.      Financial reporting frameworks often discuss the concept of materiality in the context of the preparation and presentation of
+        financial statements. Although financial reporting frameworks may discuss materiality in different terms, they generally
+        explain that:
+        •        Misstatements, including omissions, are considered to be material if they, individually or in the aggregate, could
+                 reasonably be expected to influence the economic decisions of users taken on the basis of the financial statements;
+        •        Judgments about materiality are made in light of surrounding circumstances, and are affected by the size or nature of
+                 a misstatement, or a combination of both; and
+        •        Judgments about matters that are material to users of the financial statements are based on a consideration of the
+                 common financial information needs of users as a group.2 The possible effect of misstatements on specific individual
+                 users, whose needs may vary widely, is not considered.
+3.      Such a discussion, if present in the applicable financial reporting framework, provides a frame of reference to the auditor in
+        determining materiality for the audit. If the applicable financial reporting framework does not include a discussion of the
+        concept of materiality, the characteristics referred to in paragraph 2 provide the auditor with such a frame of reference.
+4.      The auditor’s determination of materiality is a matter of professional judgment, and is affected by the auditor’s perception of
+        the financial information needs of users of the financial statements. In this context, it is reasonable for the auditor to assume
+        that users:
+        (a)      Have a reasonable knowledge of business and economic activities and accounting and a willingness to study the
+                 information in the financial statements with reasonable diligence;
+        (b)      Understand that financial statements are prepared, presented and audited to levels of materiality;
+        (c)      Recognize the uncertainties inherent in the measurement of amounts based on the use of estimates, judgment and the
+                 consideration of future events; and
+
+
+
+
+                                                                                                                                                                               ISA
+        (d)      Make reasonable economic decisions on the basis of the information in the financial statements.
+5.      The concept of materiality is applied by the auditor both in planning and performing the audit, and in evaluating the effect of
+        identified misstatements on the audit and of uncorrected misstatements, if any, on the financial statements and in forming the
+        opinion in the auditor’s report. (Ref: Para. A1)
+6.      In planning the audit, the auditor makes judgments about misstatements that will be considered material. These judgments
+        provide a basis for:
+        (a)      Determining the nature, timing and extent of risk assessment procedures;
+        (b)      Identifying and assessing the risks of material misstatement; and
+        (c)      Determining the nature, timing and extent of further audit procedures.
+        The materiality determined when planning the audit does not necessarily establish an amount below which uncorrected
+        misstatements, individually or in the aggregate, will always be evaluated as immaterial. The circumstances related to some
+        misstatements may cause the auditor to evaluate them as material even if they are below materiality. It is not practicable to
+        design audit procedures to detect all misstatements that could be material solely because of their nature. However,
+        consideration of the nature of potential misstatements in disclosures is relevant to the design of audit procedures to address
+
+
+1
+     ISA 450, Evaluation of Misstatements Identified during the Audit
+2
+     For example, the Framework for the Preparation and Presentation of Financial Statements, adopted by the International Accounting Standards Board in April
+     2001, indicates that, for a profit-oriented entity, as investors are providers of risk capital to the enterprise, the provision of financial statements that meet their
+     needs will also meet most of the needs of other users that financial statements can satisfy.
+
+                                                                                                                                                                   ISA 320
+                                                                                      325
+                                             MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+
+
+
+          risks of material misstatement. 3 In addition, when evaluating the effect on the financial statements of all uncorrected
+          misstatements, the auditor considers not only the size but also the nature of uncorrected misstatements, and the particular
+          circumstances of their occurrence.4 (Ref: Para. A2)
+
+Effective Date
+7.        This ISA is effective for audits of financial statements for periods beginning on or after December 15, 2009.
+
+Objective
+8.        The objective of the auditor is to apply the concept of materiality appropriately in planning and performing the audit.
+
+Definition
+9.        For purposes of the ISAs, the following terms have the meanings attributed below:
+          (a)    Performance materiality – The amount or amounts set by the auditor at less than materiality for the financial
+                 statements as a whole to reduce aggregation risk to an appropriately low level. If applicable, performance materiality
+                 also refers to the amount or amounts set by the auditor at less than the materiality level or levels for particular classes
+                 of transactions, account balances or disclosures.
+          (b)    Aggregation risk – The probability that the aggregate of uncorrected and undetected misstatements exceeds
+                 materiality for the financial statements as a whole.
+
+Requirements
+Determining Materiality and Performance Materiality When Planning the Audit
+10.       When establishing the overall audit strategy, the auditor shall determine materiality for the financial statements as a whole. If,
+          in the specific circumstances of the entity, there is one or more particular classes of transactions, account balances or
+          disclosures for which misstatements of lesser amounts than materiality for the financial statements as a whole could
+          reasonably be expected to influence the economic decisions of users taken on the basis of the financial statements, the auditor
+          shall also determine the materiality level or levels to be applied to those particular classes of transactions, account balances or
+          disclosures. (Ref: Para. A3–A12)
+11.       The auditor shall determine performance materiality for purposes of assessing the risks of material misstatement and
+          determining the nature, timing and extent of further audit procedures. (Ref: Para. A13)
+
+Revision as the Audit Progresses
+12.       The auditor shall revise materiality for the financial statements as a whole (and, if applicable, the materiality level or levels
+          for particular classes of transactions, account balances or disclosures) in the event of becoming aware of information during
+          the audit that would have caused the auditor to have determined a different amount (or amounts) initially. (Ref: Para. A14)
+13.       If the auditor concludes that a lower materiality for the financial statements as a whole (and, if applicable, materiality level or
+          levels for particular classes of transactions, account balances or disclosures) than that initially determined is appropriate, the
+          auditor shall determine whether it is necessary to revise performance materiality, and whether the nature, timing and extent of
+          the further audit procedures remain appropriate.
+
+Documentation
+14.       The auditor shall include in the audit documentation the following amounts and the factors considered in their
+          determination:5
+          (a)    Materiality for the financial statements as a whole (see paragraph 10);
+          (b)    If applicable, the materiality level or levels for particular classes of transactions, account balances or disclosures (see
+                 paragraph 10);
+
+
+3
+      See ISA 315 (Revised 2019), Identifying and Assessing the Risks of Material Misstatement, paragraphs A204–A233.
+4
+      ISA 450, paragraph A21
+5
+      ISA 230, Audit Documentation, paragraphs 8–11, and A6
+
+
+
+ISA 320
+                                                                         326
+                                                MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+
+
+
+        (c)      Performance materiality (see paragraph 11); and
+        (d)      Any revision of (a)–(c) as the audit progressed (see paragraphs 12–13).
+
+
+                                                                                ***
+
+Application and Other Explanatory Material
+Materiality and Audit Risk (Ref: Para. 5)
+A1.     In conducting an audit of financial statements, the overall objectives of the auditor are to obtain reasonable assurance about
+        whether the financial statements as a whole are free from material misstatement, whether due to fraud or error, thereby
+        enabling the auditor to express an opinion on whether the financial statements are prepared, in all material respects, in
+        accordance with an applicable financial reporting framework; and to report on the financial statements, and communicate as
+        required by the ISAs, in accordance with the auditor’s findings.6 The auditor obtains reasonable assurance by obtaining
+        sufficient appropriate audit evidence to reduce audit risk to an acceptably low level.7 Audit risk is the risk that the auditor
+        expresses an inappropriate audit opinion when the financial statements are materially misstated. Audit risk is a function of the
+        risks of material misstatement and detection risk. 8 Materiality and audit risk are considered throughout the audit, in
+        particular, when:
+        (a)      Identifying and assessing the risks of material misstatement;9
+        (b)      Determining the nature, timing and extent of further audit procedures;10 and
+        (c)      Evaluating the effect of uncorrected misstatements, if any, on the financial statements11 and in forming the opinion in
+                 the auditor’s report.12
+
+Materiality in the Context of an Audit (Ref: Para. 6)
+A2.     Identifying and assessing the risks of material misstatement13 involves the use of professional judgment to identify those
+        classes of transactions, account balances and disclosures, including qualitative disclosures, the misstatement of which could
+        be material (i.e., in general, misstatements are considered to be material if they could reasonably be expected to influence the
+        economic decisions of users taken on the basis of the financial statements as a whole). When considering whether
+        misstatements in qualitative disclosures could be material, the auditor may identify relevant factors such as:
+        •        The circumstances of the entity for the period (for example, the entity may have undertaken a significant business
+                 combination during the period).
+
+
+
+
+                                                                                                                                                                         ISA
+        •        The applicable financial reporting framework, including changes therein (for example, a new financial reporting
+                 standard may require new qualitative disclosures that are significant to the entity).
+        •        Qualitative disclosures that are important to users of the financial statements because of the nature of an entity (for
+                 example, liquidity risk disclosures may be important to users of the financial statements for a financial institution).
+
+Determining Materiality and Performance Materiality When Planning the Audit
+Considerations Specific to Public Sector Entities (Ref: Para. 10)
+A3.     In the case of a public sector entity, legislators and regulators are often the primary users of its financial statements.
+        Furthermore, the financial statements may be used to make decisions other than economic decisions. The determination of
+        materiality for the financial statements as a whole (and, if applicable, materiality level or levels for particular classes of
+        transactions, account balances or disclosures) in an audit of the financial statements of a public sector entity is therefore
+
+6
+      ISA 200, Overall Objectives of the Independent Auditor and the Conduct of an Audit in Accordance with International Standards on Auditing, paragraph 11
+7
+      ISA 200, paragraph 17
+8
+      ISA 200, paragraph 13(c)
+9
+      ISA 315 (Revised 2019)
+10
+      ISA 330, The Auditor’s Responses to Assessed Risks
+11
+      ISA 450
+12
+      ISA 700 (Revised), Forming an Opinion and Reporting on Financial Statements
+13
+      ISA 315 (Revised 2019), paragraphs 28–37, requires the auditor to identify and assess the risk of material misstatement at the financial statement and assertion
+      level.
+
+                                                                                                                                                             ISA 320
+                                                                                    327
+                                          MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+
+
+
+          influenced by law, regulation or other authority, and by the financial information needs of legislators and the public in
+          relation to public sector programs.
+
+Use of Benchmarks in Determining Materiality for the Financial Statements as a Whole (Ref: Para. 10)
+A4.       Determining materiality involves the exercise of professional judgment. A percentage is often applied to a chosen benchmark
+          as a starting point in determining materiality for the financial statements as a whole. Factors that may affect the identification
+          of an appropriate benchmark include the following:
+          •      The elements of the financial statements (for example, assets, liabilities, equity, revenue, expenses);
+          •      Whether there are items on which the attention of the users of the particular entity’s financial statements tends to be
+                 focused (for example, for the purpose of evaluating financial performance users may tend to focus on profit, revenue
+                 or net assets);
+          •      The nature of the entity, where the entity is in its life cycle, and the industry and economic environment in which the
+                 entity operates;
+          •      The entity’s ownership structure and the way it is financed (for example, if an entity is financed solely by debt rather
+                 than equity, users may put more emphasis on assets, and claims on them, than on the entity’s earnings); and
+          •      The relative volatility of the benchmark.
+A5.       Examples of benchmarks that may be appropriate, depending on the circumstances of the entity, include categories of
+          reported income such as profit before tax, total revenue, gross profit and total expenses, total equity or net asset value. Profit
+          before tax from continuing operations is often used for profit-oriented entities. When profit before tax from continuing
+          operations is volatile, other benchmarks may be more appropriate, such as gross profit or total revenues.
+A6.       In relation to the chosen benchmark, relevant financial data ordinarily includes prior periods’ financial results and financial
+          positions, the period-to-date financial results and financial position, and budgets or forecasts for the current period, adjusted
+          for significant changes in the circumstances of the entity (for example, a significant business acquisition) and relevant
+          changes of conditions in the industry or economic environment in which the entity operates. For example, when, as a starting
+          point, materiality for the financial statements as a whole is determined for a particular entity based on a percentage of profit
+          before tax from continuing operations, circumstances that give rise to an exceptional decrease or increase in such profit may
+          lead the auditor to conclude that materiality for the financial statements as a whole is more appropriately determined using a
+          normalized profit before tax from continuing operations figure based on past results.
+A7.       Materiality relates to the financial statements on which the auditor is reporting. Where the financial statements are prepared
+          for a financial reporting period of more or less than twelve months, such as may be the case for a new entity or a change in the
+          financial reporting period, materiality relates to the financial statements prepared for that financial reporting period.
+A8.       Determining a percentage to be applied to a chosen benchmark involves the exercise of professional judgment. There is a
+          relationship between the percentage and the chosen benchmark, such that a percentage applied to profit before tax from
+          continuing operations will normally be higher than a percentage applied to total revenue. For example, the auditor may
+          consider five percent of profit before tax from continuing operations to be appropriate for a profit-oriented entity in a
+          manufacturing industry, while the auditor may consider one percent of total revenue or total expenses to be appropriate for a
+          not-for-profit entity. Higher or lower percentages, however, may be deemed appropriate in the circumstances.
+
+Considerations Specific to Small Entities
+A9.       When an entity’s profit before tax from continuing operations is consistently nominal, as might be the case for an
+          owner-managed business where the owner takes much of the profit before tax in the form of remuneration, a benchmark such
+          as profit before remuneration and tax may be more relevant.
+
+Considerations Specific to Public Sector Entities
+A10. In an audit of a public sector entity, total cost or net cost (expenses less revenues or expenditure less receipts) may be
+     appropriate benchmarks for program activities. Where a public sector entity has custody of public assets, assets may be an
+     appropriate benchmark.
+
+
+
+
+ISA 320
+                                                                   328
+                                       MATERIALITY IN PLANNING AND PERFORMING AN AUDIT
+
+
+
+Materiality Level or Levels for Particular Classes of Transactions, Account Balances or Disclosures (Ref: Para. 10)
+A11. Factors that may indicate the existence of one or more particular classes of transactions, account balances or disclosures for
+     which misstatements of lesser amounts than materiality for the financial statements as a whole could reasonably be expected
+     to influence the economic decisions of users taken on the basis of the financial statements include the following:
+       •      Whether law, regulation or the applicable financial reporting framework affect users’ expectations regarding the
+              measurement or disclosure of certain items (for example, related party transactions, the remuneration of management
+              and those charged with governance, and sensitivity analysis for fair value accounting estimates with high estimation
+              uncertainty).
+       •      The key disclosures in relation to the industry in which the entity operates (for example, research and development
+              costs for a pharmaceutical company).
+       •      Whether attention is focused on a particular aspect of the entity’s business that is separately disclosed in the financial
+              statements (for example, disclosures about segments or a significant business combination).
+A12. In considering whether, in the specific circumstances of the entity, such classes of transactions, account balances or
+     disclosures exist, the auditor may find it useful to obtain an understanding of the views and expectations of those charged
+     with governance and management.
+
+Performance Materiality (Ref: Para. 11)
+A13. Planning the audit solely to detect individually material misstatements overlooks the fact that the aggregate of individually
+     immaterial misstatements may cause the financial statements to be materially misstated, and leaves no margin for possible
+     undetected misstatements. Performance materiality (which, as defined, is one or more amounts) is set at less than materiality
+     for the financial statements as a whole to reduce aggregation risk to an appropriately low level. Similarly, performance
+     materiality relating to a materiality level determined for a particular class of transactions, account balance or disclosure is set
+     to reduce to an appropriately low level the probability that the aggregate of uncorrected and undetected misstatements in that
+     particular class of transactions, account balance or disclosure exceeds the materiality level for that particular class of
+     transactions, account balance or disclosure. The determination of performance materiality is not a simple mechanical
+     calculation and involves the exercise of professional judgment. It is affected by the auditor’s understanding of the entity,
+     updated during the performance of the risk assessment procedures; and the nature and extent of misstatements identified in
+     previous audits and thereby the auditor’s expectations in relation to misstatements in the current period.
+
+Revision as the Audit Progresses (Ref: Para. 12)
+A14. Materiality for the financial statements as a whole (and, if applicable, the materiality level or levels for particular classes of
+
+
+
+
+                                                                                                                                           ISA
+     transactions, account balances or disclosures) may need to be revised as a result of a change in circumstances that occurred
+     during the audit (for example, a decision to dispose of a major part of the entity’s business), new information, or a change in
+     the auditor’s understanding of the entity and its operations as a result of performing further audit procedures. For example, if
+     during the audit it appears as though actual financial results are likely to be substantially different from the anticipated
+     period-end financial results that were used initially to determine materiality for the financial statements as a whole, the
+     auditor revises that materiality.
+
+
+
+
+                                                                                                                                ISA 320
+                                                                    329
