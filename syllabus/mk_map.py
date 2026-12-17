@@ -1,6 +1,57 @@
-import json, collections
+#!/usr/bin/env python3
+"""Mولّد خريطة منهج DipIFR: يقرأ بنك الأسئلة من index.html في جذر الريبو،
+ويكتب syllabus-map.json و syllabus-map.html، ويطبع الـPDF على A4 إن وُجد Chrome.
 
-q = json.load(open('/downloads/ifrs/q_all_live.json', encoding='utf-8'))
+التشغيل:  python3 syllabus/mk_map.py
+مفيش أي مسار مطلق: كل الملفات نسبية لمكان السكربت.
+"""
+import json, collections, shutil, subprocess, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+INDEX = REPO / 'index.html'
+
+
+def load_bank(path=INDEX):
+    """بنك الأسئلة: كائن D داخل index.html (JSON صالح). نستخرج q منه."""
+    src = path.read_text(encoding='utf-8')
+    marker = 'const D = '
+    if marker not in src:
+        sys.exit(f'مفيش "{marker}" في {path}')
+    i = src.index(marker) + len(marker)
+    depth = 0
+    in_str = False
+    esc = False
+    start = None
+    end = None
+    for k in range(i, len(src)):
+        c = src[k]
+        if in_str:
+            if esc:
+                esc = False
+            elif c == '\\':
+                esc = True
+            elif c == '"':
+                in_str = False
+        else:
+            if c == '"':
+                in_str = True
+            elif c == '{':
+                if start is None:
+                    start = k
+                depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0:
+                    end = k + 1
+                    break
+    if start is None or end is None:
+        sys.exit(f'مقدرتش أحدد كائن D في {path}')
+    return json.loads(src[start:end])['q']
+
+
+q = load_bank()
 cnt = collections.Counter(x[0] for x in q)
 total = len(q)
 
@@ -67,15 +118,21 @@ print('standards: named', sum(1 for s in cnt if M[s][2] == 'named'), 'wider', su
 
 f = lambda n: f'{n:,}'
 CSS = """
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('/downloads/ifrs/fonts/IBMPlexSansArabic-400-arabic.woff2') format('woff2');font-weight:400}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('/downloads/ifrs/fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('/downloads/ifrs/fonts/IBMPlexSansArabic-600-arabic.woff2') format('woff2');font-weight:600}
-@font-face{font-family:'Inter';src:url('/downloads/ifrs/fonts/Inter-400-latin.woff2') format('woff2');font-weight:400}
-@font-face{font-family:'Inter';src:url('/downloads/ifrs/fonts/Inter-600-latin.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-400-arabic.woff2') format('woff2');font-weight:400;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-400-latin.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-500-arabic.woff2') format('woff2');font-weight:500;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-500-latin.woff2') format('woff2');font-weight:500;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-600-arabic.woff2') format('woff2');font-weight:600;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBMPlexSansArabic-600-latin.woff2') format('woff2');font-weight:600;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';src:url('fonts/Inter-400-latin.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';src:url('fonts/Inter-600-latin.woff2') format('woff2');font-weight:600;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@page{size:A4;margin:0}
+html,body{margin:0;padding:0}
 :root{--bg:#F5F7F9;--card:#fff;--ink:#0D2537;--ink2:#33506A;--muted:#566B7E;--navy1:#0E2A3D;--navy2:#163B52;
 --accent:#0C7A6C;--accentDeep:#0A6459;--accentSoft:#E7F4F1;--gold:#8A5A12;--goldSoft:#FBF1DE;--line:#E4EAEF;--bad:#A5322E}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{background:#fff;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:'rlig' 0}
+/* rlig:0 مقصود: بدون كسر الرابطة لا، طبقة النص في الـPDF بتطلع عربي سليم للنسخ والبحث. */
 .sheet{width:794px;min-height:1123px;padding:24px 28px 20px;background:var(--bg);page-break-after:always;display:flex;flex-direction:column}
 .sheet:last-child{page-break-after:auto}
 .hd{background:linear-gradient(135deg,var(--navy1),var(--navy2));border-radius:14px;padding:14px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
@@ -126,9 +183,9 @@ areas = [
 arows = ''.join(f'<tr><td class="s"><b>{a}</b></td><td><b>{name}</b><br><span style="font-size:11.5px">{ "<br>".join(topics) }</span></td></tr>' for a, name, topics in areas)
 
 s1 = f'''<section><h2>شكل الامتحان كما يقوله دليل المنهج</h2>
-<ul><li>المدة <b>3 ساعات و15 دقيقة</b>، وأربعة أسئلة إجبارية، كل سؤال <b>25 درجة</b>، والنجاح <b>50%</b>.</li>
+<ul><li>المدة <b>3 ساعات و15 دقيقة</b>، وأربعة أسئلة إجبارية، كل سؤال <b>25 درجة</b>، ونسبة النجاح <b>50%</b> من الدرجة الكلية</li>
 <li><b>السؤال 1:</b> إعداد قائمة مالية مجمعة، وغالباً مع معالجات في قوائم الأم قبل التجميع.</li>
-<li><b>السؤال 2:</b> سيناريو معالجة وإفصاح، وفيه مكوّن أخلاقي ومهني بسقف <b>5 درجات</b>.</li>
+<li><b>السؤال 2:</b> سيناريو معالجة وإفصاح، وفيه جزء أخلاقي ومهني بسقف <b>5 درجات</b>.</li>
 <li><b>السؤال 3:</b> عادةً معيار واحد: شرح المبادئ وتطبيقها.</li>
 <li><b>السؤال 4:</b> استفسارات متعددة من زميل عمل، ونادراً ما تحتاج رقماً.</li></ul></section>
 <section><h2>المناطق الأربع — وهي A إلى D لا A إلى E</h2>
@@ -151,12 +208,23 @@ def table_for(items):
     return ('<table><tr><th style="width:88px">المعيار</th><th style="width:24px">منطقة</th><th>البند</th>'
             '<th style="width:34px">أسئلة</th><th style="width:74px">الحالة</th></tr>' + rows + '</table>')
 
-ab = [(std, n) for std, n in order if M[std][0] in ('A', 'B', 'C')]
-cd = [(std, n) for std, n in order if M[std][0] in ('D',)]
-rest = [(std, n) for std, n in order if M[std][0] == '-']
+# الجداول الرئيسة: المسمّى وما هو ضمن بند أوسع فقط.
+# غير المسمّى والمستبعد يروحوا جدول واحد في آخر الخريطة، عشان مجموعه يطابق الإجمالي.
+ab = [(std, n) for std, n in order if M[std][0] in ('A', 'B', 'C') and M[std][2] in ('named', 'wider')]
+cd = [(std, n) for std, n in order if M[std][0] in ('D',) and M[std][2] in ('named', 'wider')]
+rest = [(std, n) for std, n in order if M[std][2] in ('unnamed', 'excluded')]
+rest.sort(key=lambda x: (0 if M[x[0]][2] == 'unnamed' else 1, -x[1], x[0]))
+rest_unnamed = [s for s, _ in rest if M[s][2] == 'unnamed']
+rest_unnamed_sum = sum(n for s, n in rest if M[s][2] == 'unnamed')
 s2 = '<section><h2>المناطق A وB وC: المعيار وموقعه وعدد أسئلته</h2>' + table_for(ab) + '</section>'
+rest_note = ('<p style="margin-top:7px;font-size:11px;color:var(--muted)">'
+             'مجموع الجدول <b>' + f(sum(n for _, n in rest)) + ' سؤالاً</b> = ' + f(grp['unnamed']) +
+             ' في معايير غير مسمّاة + ' + f(grp['excluded']) + ' في مواضيع مستبعدة صريحاً. '
+             '<b>IFRS 5</b> غير مسمّى بالاسم في بنود المنهج لكنه يتطابق مع بند «العرض» في المنطقة C، '
+             'فمكانه هنا ومكانه مسجّل C في عمود المنطقة.</p>')
+
 s2b = ('<section><h2>المنطقة D</h2>' + table_for(cd) + '</section>'
-       '<section><h2>معايير ليست في بنود المنهج</h2>' + table_for(rest) + '</section>'
+       '<section><h2>معايير ليست في بنود المنهج</h2>' + table_for(rest) + rest_note + '</section>'
        '<section><h2>الحصيلة بالأرقام</h2><div class="kpi">'
        '<div><b>' + f(grp['named']) + '</b><span>سؤالاً في بنود مسمّاة</span></div>'
        '<div><b>' + f(grp['wider']) + '</b><span>ضمن بند أوسع</span></div>'
@@ -178,13 +246,14 @@ gaps = [
  ('D5', 'التخلص الكامل من أسهم تابعة', 'لا سؤال مخصص، والتغطية الحالية داخل أسئلة السيطرة'),
  ('D3', 'تعديلات القيمة العادلة يوم الاستحواذ', 'موجودة داخل أسئلة IFRS 3 لكن بلا تمرين مستقل'),
 ]
+rest_unnamed_text = ' · '.join(f'{s} ({n})' for s, n in rest if M[s][2] == 'unnamed')
 grows = ''.join(f'<tr><td class="s">{a}</td><td>{t}</td><td>{d}</td></tr>' for a, t, d in gaps)
 s3 = f'''<section><h2>الفجوات: بنود مسمّاة في المنهج ولا يوجد لها ما يكفي</h2>
 <table><tr><th style="width:34px">البند</th><th style="width:170px">الموضوع</th><th>الفجوة</th></tr>{grows}</table>
 <p style="margin-top:7px">أول ثلاث فجوات هي الأهم: الأخلاق (A2) والمنشآت الصغيرة (C7) والاستدامة (C9) بنود مسمّاة بلا أي تغطية، وكل واحدة منها قابلة للظهور في السؤال 2 أو السؤال 4.</p></section>
 <section><h2>ما يجب أن يخرج من البنك الحالي أو يُعلَّم</h2>
 <ul><li><b>مستبعد صريحاً:</b> IAS 7 (8 أسئلة) · IAS 29 (4) · IAS 34 (2) · IFRS 17 (3) — {grp['excluded']} سؤالاً.</li>
-<li><b>غير مسمّى:</b> IAS 20 · IAS 26 · IAS 27 · IAS 40 · IFRS 1 · IFRS 14 — {grp['unnamed']} سؤالاً. قد تكون مفيدة كخلفية، لكنها ليست من بنود المنهج.</li>
+<li><b>غير مسمّى:</b> {rest_unnamed_text} — {grp['unnamed']} سؤالاً. قد تكون مفيدة كخلفية، لكنها ليست من بنود المنهج.</li>
 <li>الأسئلة تفضل في البنك (مفيش حذف)، لكن تُعلَّم في التطبيق بوسم «خارج بنود المنهج» حتى لا يصرف وقت معاذ.</li></ul></section>
 <section><h2>توصية الترتيب للأسابيع القادمة</h2>
 <ul><li>الوحدة القادمة: الأخلاق والمهنية (A2) لأنها 5 درجات مضمونة وبلا تغطية.</li>
@@ -196,8 +265,9 @@ html = ['<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><s
 for i, s in enumerate(sheets):
     html.append(sheet(s, i + 1, len(sheets)))
 html.append('</body></html>')
-open('/downloads/ifrs/syllabus/syllabus-map.html', 'w', encoding='utf-8').write('\n'.join(html))
-print('wrote html')
+html_path = HERE / 'syllabus-map.html'
+html_path.write_text('\n'.join(html), encoding='utf-8')
+print('wrote', html_path.relative_to(REPO))
 
 json.dump({
  'source': 'ACCA DipIFR syllabus and study guide, December 2026 to June 2027',
@@ -212,5 +282,19 @@ json.dump({
  'standards': [{'standard': s, 'questions': n, 'area': M[s][0], 'topic': M[s][1], 'status': M[s][2]} for s, n in order],
  'totals': {'questions': total, **{k: grp[k] for k in ['named', 'wider', 'unnamed', 'excluded']}},
  'gaps': [{'topic': a, 'name': t, 'gap': d} for a, t, d in gaps],
-}, open('/downloads/ifrs/syllabus/syllabus-map.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('wrote json')
+}, open(HERE / 'syllabus-map.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('wrote', (HERE / 'syllabus-map.json').relative_to(REPO))
+
+# ---------- طباعة الـPDF ----------
+# المتصفح بيطبع الـHTML على A4 (الـCSS فيه @page). مفيش مكتبات خارجية.
+pdf_path = HERE / 'IFRS-DipIFR-Syllabus-Map.pdf'
+chrome = next((shutil.which(n) for n in ('google-chrome', 'chromium', 'chromium-browser', 'chrome')
+               if shutil.which(n)), None)
+if not chrome:
+    print('مفيش Chrome على الجهاز، فالـPDF ما اتطبعش. اطبع الـHTML يدويًا على A4:')
+    print(f'  google-chrome --headless --no-pdf-header-footer --print-to-pdf="{pdf_path}" "{html_path.as_uri()}"')
+else:
+    subprocess.run([chrome, '--headless', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
+                    f'--print-to-pdf={pdf_path}', html_path.as_uri()],
+                   check=True, capture_output=True)
+    print('wrote', pdf_path.relative_to(REPO), f'({pdf_path.stat().st_size:,} bytes)')
