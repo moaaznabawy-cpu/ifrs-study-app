@@ -481,6 +481,7 @@ function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
  let h=`<div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
+<div class="card"><div class="h2">نسخة احتياطية</div><p class="mute">التصدير يكتب ملف JSON فيه تقدمك كله. الاستيراد يستبدل التقدم الحالي بعد تأكيدك، ويقبل ملفاً صادراً من هذا التطبيق فقط.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="bk-exp" class="btn" type="button" style="flex:1;min-width:130px">تصدير التقدم</button><button id="bk-imp" class="btn ghost" type="button" style="flex:1;min-width:130px">استيراد ملف</button></div><input id="bk-file" type="file" accept="application/json,.json" hidden><div class="mute" id="bk-note" style="margin-top:10px;font-size:.85rem"></div></div>
 <div class="card"><div class="h2">مصادر أسئلة رسمية للتدرّب</div><div class="mute" style="font-size:.85rem;line-height:1.8">لم أجد أسئلة سابقة أو نماذج رسمية منشورة لاختبار الشهادة المهنية في IFRS من الهيئة السعودية (SOCPA). صفحة الاختبار: <a href="https://socpa.org.sa/Socpa/Technical-Resources/Professional-Tests/935.aspx" target="_blank" rel="noopener">socpa.org.sa …/935.aspx</a>. الهيئة نشرت في سبتمبر 2025 أسئلة محاكية لاختبارات الزمالة (مادة المحاسبة المالية) فقط، وهي ليست اختبار IFRS ولا تضمن الهيئة تطابقها مع الاختبار الفعلي: <a href="https://www.socpa.org.sa/Socpa/Media-Center/News/2025/4021.aspx" target="_blank" rel="noopener">إعلان الهيئة</a> · <a href="https://www.socpa.org.sa/getattachment/Socpa/Technical-Resources/Professional-Tests/3047/ZAM-25.pdf.aspx?lang=ar-SA" target="_blank" rel="noopener">ملف المحاسبة المالية</a>. وأمثلة IFRS Foundation التطبيقية (للمنشآت الصغيرة والمتوسطة) مفيدة للفهم لا كأسئلة اختبار: <a href="https://www.ifrs.org/supporting-implementation/2025-ifrs-for-smes-supporting-materials/modules/" target="_blank" rel="noopener">IFRS for SMEs modules</a>. ملفات الأسئلة المتداولة عند مواقع أخرى غير رسمية ولم أتحقق منها، فلا تعتمد عليها كأنها من الاختبار.</div></div>
  <div class="card"><div class="h2">المظهر</div><div class="seg" id="thm">`+[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(x=>`<button type="button" data-t="${x[0]}" class="${(S.theme||'auto')===x[0]?'on':''}">${x[1]}</button>`).join('')+`</div></div>
  <div class="card"><div class="h2">حجم الخط</div><input type="range" id="fs" min="0.9" max="1.4" step="0.05" value="${S.fs||1}" style="width:100%"></div>
@@ -583,5 +584,46 @@ applyTheme();
 /*DEVHOOK*/
 route();
 </script>
+<!-- BK-START -->
+<script>
+(function(){
+  var KEY='ifrs_study_v1';
+  function note(t){var n=document.getElementById('bk-note');if(n)n.textContent=t}
+  function wire(){
+    var exp=document.getElementById('bk-exp'),imp=document.getElementById('bk-imp'),file=document.getElementById('bk-file');
+    if(!exp||!imp||!file||exp.dataset.wired)return;
+    exp.dataset.wired='1';
+    exp.addEventListener('click',function(){
+      var st=null;
+      try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){st=null}
+      if(st===null){note('مفيش تقدم محفوظ على الجهاز لحد الآن.');return}
+      var blob=new Blob([JSON.stringify({app:'ifrs-study',exported:new Date().toISOString(),state:st},null,1)],{type:'application/json'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download='ifrs-progress-'+new Date().toISOString().slice(0,10)+'.json';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      note('تم إنشاء ملف التصدير.');
+    });
+    imp.addEventListener('click',function(){file.click()});
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0];if(!f)return;
+      var r=new FileReader();
+      r.onload=function(){
+        var d=null;
+        try{d=JSON.parse(String(r.result))}catch(e){note('الملف مش JSON صالح.');file.value='';return}
+        if(!d||d.app!=='ifrs-study'||!d.state||typeof d.state!=='object'){note('الملف مش صادر من التطبيق ده.');file.value='';return}
+        if(!confirm('استيراد الملف هيستبدل التقدم الحالي على الجهاز. تكمل؟')){file.value='';return}
+        try{localStorage.setItem(KEY,JSON.stringify(d.state))}catch(e){note('تعذر الحفظ — مساحة التخزين ممتلئة.');return}
+        note('تم الاستيراد. جاري إعادة التحميل…');
+        setTimeout(function(){location.reload()},400);
+      };
+      r.readAsText(f);
+    });
+  }
+  document.addEventListener('click',function(){setTimeout(wire,0)});
+  if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);
+})();
+</script>
+<!-- BK-END -->
 </body>
 </html>
