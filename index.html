@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E2A3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IFRS">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -583,5 +590,8 @@ applyTheme();
 /*DEVHOOK*/
 route();
 </script>
+<div id="updBar" role="status" aria-live="polite">نسخة جديدة — اضغط للتحديث</div>
+<style>#updBar{display:none;position:fixed;z-index:9999;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#0C7A6C;color:#fff;border-radius:12px;padding:12px 14px;font:600 15px/1.5 var(--ar,sans-serif);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer}#updBar.on{display:block}</style>
+<script>(function(){if(!("serviceWorker" in navigator))return;var bar=document.getElementById("updBar"),reloading=false,hadCtrl=!!navigator.serviceWorker.controller;function show(){if(hadCtrl&&bar)bar.classList.add("on")}if(bar)bar.addEventListener("click",function(){reloading=true;  navigator.serviceWorker.getRegistration().then(function(r){    if(r&&r.waiting)r.waiting.postMessage({type:"SKIP_WAITING"});else location.reload();});});navigator.serviceWorker.addEventListener("controllerchange",function(){  if(reloading)location.reload();else show();});navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(reg){  if(reg.waiting)show();  reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;    w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)show()});  });  try{reg.update()}catch(e){}}).catch(function(){});})();</script>
 </body>
 </html>
