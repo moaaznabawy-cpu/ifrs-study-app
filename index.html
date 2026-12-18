@@ -236,6 +236,7 @@ function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.s
  else if(r==='custom'){setNav('t-mock');customHome()}
  else if(r==='calc'){setNav('t-mock');calcPage(p[1])}
  else if(r==='plan'){setNav('t-plan');plan()}
+ else if(r==='workshop'){setNav('t-plan');workshop()}
  else if(r==='me'){setNav('t-me');me()}
  else {location.hash='#/'}
 }
@@ -488,11 +489,36 @@ function plan(){
  h+=`</div>`;$('#app').innerHTML=h}
 
 /* ---------- me / settings ---------- */
+
+/* ورشة: الشكل جاهز والمحتوى بيتحمّل من window.WORKSHOP_UNITS لما يوصل ملف الورشة.
+   الشكل المتوقع لكل وحدة: {n, title, hours, aim, refs:[], status:'قريباً'|'متاح'} */
+function workshop(){
+ $('#ttl').textContent='منهج الورشة';
+ $('#sub').textContent='وحدات الورشة، ساعاتها، ومراجعها';
+ const U=Array.isArray(window.WORKSHOP_UNITS)?window.WORKSHOP_UNITS:[];
+ let h='<div class="card"><div class="h2">منهج الورشة</div>'+
+  '<p class="mute">ده هيكل المسار. المحتوى (الوحدات، الأمثلة، أسئلة الورشة) بيتحمّل من ملف الورشة بعد ما يوصل، '+
+  'وكل وحدة بتظهر هنا بساعاتها ومراجعها.</p></div>';
+ if(!U.length){
+  h+='<div class="card"><div class="h2">مفيش وحدات بعد</div>'+
+     '<p class="mute">المسار جاهز فاضي. أول ما يوصل ملف الورشة، الوحدات هتظهر هنا تلقائياً بنفس ترتيبها وساعاتها.</p>'+
+     '<div class="mute" style="font-size:.82rem;line-height:1.9">الشكل المطلوب للملف: قائمة وحدات، كل وحدة فيها '+
+     'رقم، عنوان، عدد ساعات، هدف، ومراجع. أي وحدة ناقصة بياناتها مش هتتعرض.</div></div>';
+ } else {
+  h+='<div class="card"><div class="h2">'+U.length+' وحدة</div>'+
+     U.map(function(u){return '<div class="row" style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)">'+
+       '<span>'+(u.n?u.n+'. ':'')+(u.title||'')+'</span><span class="mute">'+(u.hours?u.hours+' ساعة':'')+'</span></div>'+
+       (u.aim?'<div class="mute" style="font-size:.85rem;padding:4px 0 10px">'+u.aim+'</div>':'')}).join('')+'</div>';
+ }
+ $('#app').innerHTML=h;
+}
+
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
  let h=`<div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
 <div class="card"><div class="h2">نسخة احتياطية</div><p class="mute">التصدير يكتب ملف JSON فيه تقدمك كله. الاستيراد يستبدل التقدم الحالي بعد تأكيدك، ويقبل ملفاً صادراً من هذا التطبيق فقط.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="bk-exp" class="btn" type="button" style="flex:1;min-width:130px">تصدير التقدم</button><button id="bk-imp" class="btn ghost" type="button" style="flex:1;min-width:130px">استيراد ملف</button></div><input id="bk-file" type="file" accept="application/json,.json" hidden><div class="mute" id="bk-note" style="margin-top:10px;font-size:.85rem"></div></div>
+<div class="card"><div class="h2">منهج الورشة</div><p class="mute">مسار الورشة جاهز كشكل: الوحدات والساعات والمراجع. المحتوى بيتحمّل من ملف الورشة لما يوصل.</p><a class="btn block" href="#/workshop">افتح منهج الورشة</a></div>
 <div class="card"><div class="h2">مصادر أسئلة رسمية للتدرّب</div><div class="mute" style="font-size:.85rem;line-height:1.8">لم أجد أسئلة سابقة أو نماذج رسمية منشورة لاختبار الشهادة المهنية في IFRS من الهيئة السعودية (SOCPA). صفحة الاختبار: <a href="https://socpa.org.sa/Socpa/Technical-Resources/Professional-Tests/935.aspx" target="_blank" rel="noopener">socpa.org.sa …/935.aspx</a>. الهيئة نشرت في سبتمبر 2025 أسئلة محاكية لاختبارات الزمالة (مادة المحاسبة المالية) فقط، وهي ليست اختبار IFRS ولا تضمن الهيئة تطابقها مع الاختبار الفعلي: <a href="https://www.socpa.org.sa/Socpa/Media-Center/News/2025/4021.aspx" target="_blank" rel="noopener">إعلان الهيئة</a> · <a href="https://www.socpa.org.sa/getattachment/Socpa/Technical-Resources/Professional-Tests/3047/ZAM-25.pdf.aspx?lang=ar-SA" target="_blank" rel="noopener">ملف المحاسبة المالية</a>. وأمثلة IFRS Foundation التطبيقية (للمنشآت الصغيرة والمتوسطة) مفيدة للفهم لا كأسئلة اختبار: <a href="https://www.ifrs.org/supporting-implementation/2025-ifrs-for-smes-supporting-materials/modules/" target="_blank" rel="noopener">IFRS for SMEs modules</a>. ملفات الأسئلة المتداولة عند مواقع أخرى غير رسمية ولم أتحقق منها، فلا تعتمد عليها كأنها من الاختبار.</div></div>
  <div class="card"><div class="h2">المظهر</div><div class="seg" id="thm">`+[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(x=>`<button type="button" data-t="${x[0]}" class="${(S.theme||'auto')===x[0]?'on':''}">${x[1]}</button>`).join('')+`</div></div>
  <div class="card"><div class="h2">حجم الخط</div><input type="range" id="fs" min="0.9" max="1.4" step="0.05" value="${S.fs||1}" style="width:100%"></div>
