@@ -147,6 +147,8 @@ nav.tabs a.on{color:var(--accent)}
 table{border-collapse:collapse;width:100%;direction:ltr;font-family:var(--latin);font-size:.8125rem}
 
 </style>
+<script>/* تثبيت التخزين: يطلب من المتصفح عدم مسح تقدم المستخدم تحت ضغط المساحة. */
+(function(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){window.__persist=!!ok}).catch(function(){})}}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="in"><div><h1 id="ttl">IFRS مذاكرة</h1><div class="sub" id="sub">اقرأ، اختبر نفسك، وراجع ما أخطأت فيه</div></div><div id="topr"></div></div></header>
