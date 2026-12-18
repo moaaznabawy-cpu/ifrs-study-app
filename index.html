@@ -212,7 +212,12 @@ function goal(){
  <div class="mute" style="margin-top:10px">يمكن تغيير الهدف لاحقاً، وتقدمك في كل هدف محفوظ منفصلاً على جهازك.</div></div>`;
  $('#app').innerHTML=h;
  $('#app').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=b.dataset.g;save();goal()});
- const d=$('#gdone');if(d)d.onclick=()=>{location.hash='#/'};
+ const d=$('#gdone');if(d)d.onclick=()=>{
+  // التنقل بعد اختيار الهدف: نضبط الهاش وننادي route() فوراً، عشان الموبايل ما يعلّقش
+  // لو حدث hashchange اتأخر أو الهاش كان '#/' بالفعل.
+  if(location.hash!=='#/'){try{location.hash='#/'}catch(e){}}
+  route();
+};
 }
 
 function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.split('?');const p=decodeURIComponent(path).split('/').filter(Boolean);const q=new URLSearchParams(qs||'');
