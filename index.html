@@ -635,7 +635,7 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v28</b> · بنك <b>284</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v29</b> · بنك <b>284</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
