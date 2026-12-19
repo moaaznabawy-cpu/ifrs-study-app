@@ -151,6 +151,44 @@ table{border-collapse:collapse;width:100%;direction:ltr;font-family:var(--latin)
 (function(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){window.__persist=!!ok}).catch(function(){})}}catch(e){}})();</script>
 </head>
 <body>
+<style>
+#mnu{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:30;width:44px;height:44px;border:0;border-radius:12px;
+ background:rgba(255,255,255,.16);color:#fff;font:400 22px/1 system-ui;cursor:pointer}
+#mnu:active{background:rgba(255,255,255,.28)}
+#scrim{position:fixed;inset:0;background:rgba(6,20,30,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:45}
+#scrim.on{opacity:1;pointer-events:auto}
+#drw{position:fixed;top:0;bottom:0;right:0;width:min(80vw,320px);background:var(--card);color:var(--ink);z-index:50;
+ transform:translateX(100%);transition:transform .22s ease;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.18);
+ padding:calc(14px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom))}
+#drw.on{transform:none}
+#drw .drwH{font:600 1.0625rem var(--ar);padding:0 18px 10px;color:var(--muted)}
+#drw a{display:block;padding:14px 18px;font:500 1.0625rem var(--ar);color:var(--ink);text-decoration:none;border-top:1px solid var(--line2)}
+#drw a:active{background:var(--chip)}
+#drwX{margin:14px 18px 0;width:calc(100% - 36px);border:0;border-radius:12px;padding:12px;background:var(--chip);
+ color:var(--ink);font:600 1rem var(--ar);cursor:pointer}
+.top .in{padding-right:56px}
+.statstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st{min-width:0}
+.st span{display:block;line-height:1.3}
+/* أرضية حجم الخط: نص المحتوى ١٦px على الأقل */
+.mute{font-size:1rem}
+.sub{font-size:1rem}
+#app p,#app li,#app div.sec{font-size:1rem}
+.chip{font-size:1rem}
+.btn{font-size:1rem}
+</style>
+<button id="mnu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drw">☰</button>
+<div id="scrim"></div>
+<nav id="drw" role="dialog" aria-modal="true" aria-label="الأقسام">
+ <div class="drwH">الأقسام</div>
+ <a href="#/">اليوم</a>
+ <a href="#/lib">المعايير</a>
+ <a href="#/mock">اختبار</a>
+ <a href="#/plan">الخطة</a>
+ <a href="#/workshop">منهج الورشة</a>
+ <a href="#/me">أنا</a>
+ <button id="drwX" type="button">إغلاق</button>
+</nav>
 <header class="top"><div class="in"><div><h1 id="ttl">IFRS مذاكرة</h1><div class="sub" id="sub">اقرأ، اختبر نفسك، وراجع ما أخطأت فيه</div></div><div id="topr"></div></div></header>
 <main class="wrap" id="app"></main>
 <nav class="tabs"><div class="in">
@@ -200,6 +238,22 @@ const GOALS=[
  {id:'zakat',name:'الزكاة والضريبة السعودية',note:'مقرره ومحاوره الخاصة',on:false},
  {id:'fellow',name:'زمالة الهيئة السعودية للمحاسبين',note:'مقررها ومحاورها الخاصة',on:false}
 ];
+
+function intro(){
+ $('#ttl').textContent='ابدأ هنا';
+ $('#sub').textContent='دقيقة واحدة قبل أول سؤال';
+ $('#app').innerHTML=
+  '<div class="card"><div class="h2">إزاي التطبيق بيشتغل</div>'+
+  '<div class="mute" style="line-height:2">١. اختار هدفك (شهادة IFRS من الهيئة، أو DipIFR، أو الزكاة، أو زمالة الهيئة).<br>'+
+  '٢. لكل معيار: ملخص عربي/إنجليزي، مثال محلول، والمقابل المصري.<br>'+
+  '٣. بعد كل معيار: أسئلة، والأخطاء بترجعلك في المراجعة.<br>'+
+  '٤. خطة لحد ٣٠ يونيو ٢٠٢٧ في تبويب «الخطة».</div></div>'+
+  '<div class="card"><button class="btn block gold" id="introGo" type="button">ابدأ هنا</button>'+
+  '<a class="btn block" style="margin-top:8px" href="#/lib">اتفرج على المعايير الأول</a></div>';
+ var b=$('#introGo');
+ if(b)b.onclick=function(){S.seenIntro=1;try{save()}catch(e){}location.hash='#/goal';route()};
+}
+
 function goal(){
  $('#ttl').textContent='اختر هدفك';$('#sub').textContent='الأسئلة والمحاور تُفلتر حسب الهدف';
  let h=`<div class="card"><div class="lbl">الهدف</div>`;
@@ -223,9 +277,11 @@ function goal(){
 function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.split('?');const p=decodeURIComponent(path).split('/').filter(Boolean);const q=new URLSearchParams(qs||'');
  window.scrollTo(0,0);$('#topr').innerHTML='';$('#ttl').textContent='IFRS مذاكرة';$('#sub').textContent='اقرأ، اختبر نفسك، وراجع ما أخطأت فيه';
  const r=p[0]||'home';
- if(!S.goal&&r!=='goal'){location.hash='#/goal';return}
+ if(!S.goal&&!S.seenIntro&&r!=='intro'){location.hash='#/intro';return}
+ if(!S.goal&&r!=='goal'&&r!=='intro'){location.hash='#/goal';return}
  if(r==='goal'){setNav('t-home');goal()}
- if(r==='home'){setNav('t-home');home()}
+ else if(r==='intro'){setNav('t-home');intro()}
+ else if(r==='home'){setNav('t-home');home()}
  else if(r==='lib'){setNav('t-lib');lib()}
  else if(r==='std'){setNav('t-lib');std(p[1],q.get('sec'))}
  else if(r==='quiz'){setNav('t-lib');startQuiz(p[1],q)}
@@ -731,5 +787,31 @@ route();
 <div id="updBar" role="status" aria-live="polite">نسخة جديدة — اضغط للتحديث</div>
 <style>#updBar{display:none;position:fixed;z-index:9999;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#0C7A6C;color:#fff;border-radius:12px;padding:12px 14px;font:600 15px/1.5 var(--ar,sans-serif);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer}#updBar.on{display:block}</style>
 <script>(function(){if(!("serviceWorker" in navigator))return;var bar=document.getElementById("updBar"),reloading=false,hadCtrl=!!navigator.serviceWorker.controller;function show(){if(hadCtrl&&bar)bar.classList.add("on")}if(bar)bar.addEventListener("click",function(){reloading=true;  navigator.serviceWorker.getRegistration().then(function(r){    if(r&&r.waiting)r.waiting.postMessage({type:"SKIP_WAITING"});else location.reload();});});navigator.serviceWorker.addEventListener("controllerchange",function(){  if(reloading)location.reload();else show();});navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(reg){  if(reg.waiting)show();  reg.addEventListener("updatefound",function(){var w=reg.installing;if(!w)return;    w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)show()});  });  try{reg.update()}catch(e){}}).catch(function(){});})();</script>
+<script>
+(function(){
+ if(D&&D.daily){var a=document.createElement('a');a.href='#/daily';a.textContent='الخطة اليومية';var x=document.getElementById('drw');if(x){var ex=x.querySelector('a[href="#/workshop"]');if(ex)x.insertBefore(a,ex)}}
+ var mnu=document.getElementById('mnu'),drw=document.getElementById('drw'),scrim=document.getElementById('scrim');
+ if(!mnu||!drw||!scrim)return;
+ function open(){drw.classList.add('on');scrim.classList.add('on');mnu.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+ function close(){drw.classList.remove('on');scrim.classList.remove('on');mnu.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+ mnu.addEventListener('click',function(){drw.classList.contains('on')?close():open()});
+ scrim.addEventListener('click',close);
+ document.getElementById('drwX').addEventListener('click',close);
+ drw.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ window.addEventListener('hashchange',close);
+ /* السحب شمال → يمين = رجوع */
+ var sx=0,sy=0,st=0;
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ document.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0];if(!t)return;
+  var dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Date.now()-st<800&&dx>70&&Math.abs(dy)<60&&sx<90){
+    if(drw.classList.contains('on')){close();return}
+    if(history.length>1)history.back();else location.hash='#/';
+  }
+ },{passive:true});
+})();
+</script>
 </body>
 </html>
