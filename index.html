@@ -239,6 +239,7 @@ function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.s
  else if(r==='custom'){setNav('t-mock');customHome()}
  else if(r==='calc'){setNav('t-mock');calcPage(p[1])}
  else if(r==='plan'){setNav('t-plan');plan()}
+ else if(r==='changes'){setNav('t-plan');changes()}
  else if(r==='dipifr'){setNav('t-plan');dipifr()}
  else if(r==='workshop'){setNav('t-plan');workshop()}
  else if(r==='me'){setNav('t-me');me()}
@@ -515,6 +516,31 @@ function dipifr(){
  $('#app').innerHTML=h;
 }
 
+
+/* تغييرات المعايير ٢٠٢٥–٢٠٢٩ — تواريخ سريان موثقة، والمؤجل مكتوب صريح إنه مؤجل. */
+var CHG = [{y:"2025",t:"تعديلات IAS 21 — انعدام قابلية التحويل",n:"يوضح متى تكون العملة غير قابلة للتحويل وكيف يُقدَّر سعر الصرف عندئذ.",c:"IAS 21"},{y:"2026",t:"تعديلات IFRS 9 و IFRS 7 — عقود الكهرباء المعتمدة على الطبيعة",n:"تسمح بمعالجة عقود شراء الكهرباء المتجددة كعقود استخدام عادي في حالات محددة، مع إفصاحات.",c:"IFRS 9"},{y:"2026",t:"تعديلات IFRS 9 و IFRS 7 — التصنيف والقياس",n:"توضيح شروط تصنيف الأصول المالية، وإطفاء الالتزام عبر التحويل الإلكتروني، وتقييم ميزات السداد المبكر.",c:"IFRS 9"},{y:"2026",t:"تعديلات IFRS 1 — محاسبة التحوط للمتبني أول مرة",n:"تسمح للمتبني أول مرة باستخدام بعض أحكام محاسبة التحوط قبل تاريخ التحول.",c:"IFRS 1"},{y:"2026",t:"تعديلات IFRS 7 — الربح أو الخسارة عند الاستبعاد",n:"إفصاحات إضافية عن الأرباح أو الخسائر عند استبعاد أصل مالي.",c:"IFRS 7"},{y:"2027",t:"IFRS 18 — العرض والإفصاح في القوائم المالية",n:"يحل محل IAS 1: بنود محددة في قائمة الأرباح أو الخسائر، وقياس «الربح التشغيلي»، وإفصاحات جديدة عن مقاييس الإدارة.",c:"IFRS 18"},{y:"2027",t:"IFRS 19 — الشركات التابعة بلا مساءلة عامة",n:"إفصاحات مخففة للتابعة التي لا تخضع للمساءلة العامة، مع تطبيق باقي المعايير كما هي.",c:"IFRS 19"},{y:"2027",t:"تعديلات IAS 28 — خيار القيمة العادلة",n:"يسمح للشركات الاستثمارية بتطبيق خيار القيمة العادلة على الاستثمارات في الزميلة والمشروع المشترك.",c:"IAS 28"},{y:"2027",t:"تعديلات IAS 21 — التحويل إلى عملة عرض شديدة التضخم",n:"قواعد تحويل النتائج إلى عملة عرض تعمل اقتصادياً بعملة شديدة التضخم.",c:"IAS 21"},{y:"2027",t:"تعديلات IFRS 19 — تحديث إفصاحات التابعة",n:"تحديثات على إفصاحات IFRS 19 بعد إصدار معايير جديدة.",c:"IFRS 19"},{y:"2029",t:"IFRS 20 — الأصول والالتزامات التنظيمية",n:"معيار جديد (٢٠٢٦) لتنظيم تكاليف وأنشطة الأصول التنظيمية؛ يحل محل IFRS 14.",c:"IFRS 14"},{y:"لاحقاً",t:"تعديلات IFRS 10 و IAS 28 — بيع أو إسهام الأصول",n:"الموعد مؤجل بلا تاريخ حتى ينتهي مشروع IASB عن طريقة حقوق الملكية.",c:"IFRS 10"}];
+function changes(){
+ $('#ttl').textContent='تغييرات المعايير';$('#sub').textContent='٢٠٢٥ – ٢٠٢٩ بتواريخ السريان';
+ var groups=[['2025','سارية من ١ يناير ٢٠٢٥'],['2026','سارية من ١ يناير ٢٠٢٦'],['2027','سارية من ١ يناير ٢٠٢٧'],['2029','سارية من ١ يناير ٢٠٢٩'],['لاحقاً','مؤجلة بلا موعد']];
+ var h='<div class="card"><div class="h2">إيه اللي بيتغير وإمتى</div><div class="mute" style="line-height:1.9">'+
+  'كل بند هنا له تاريخ سريان منشور. اللي لسه مؤجل مكتوب عليه «مؤجل» مش تاريخ تخميني.</div>'+
+  '<div class="mute" style="margin-top:8px;font-size:.9rem">المصدر: ملخص تواريخ السريان (CPA Canada، IFRS effective dates) — اتحقّق ١٩ ديسمبر ٢٠٢٦. المرجع النهائي مؤسسة IFRS.</div></div>';
+ groups.forEach(function(g){
+  var list=CHG.filter(function(x){return x.y===g[0]});
+  if(!list.length)return;
+  h+='<div class="card"><div class="row"><b>'+g[1]+'</b><span class="chip">'+list.length+' تغيير</span></div>';
+  list.forEach(function(x){
+   h+='<div style="padding:10px 0;border-bottom:1px solid var(--line2)">'+
+      '<div><b>'+esc(x.t)+'</b></div><div class="mute" style="margin-top:4px">'+esc(x.n)+'</div>'+
+      '<a class="chip" style="text-decoration:none;margin-top:6px;display:inline-block" href="#/std/'+encodeURIComponent(x.c)+'">افتح '+esc(x.c)+'</a></div>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="card"><div class="h2">ملاحظة على التطبيق</div><div class="mute" style="line-height:1.9">'+
+  'IFRS 14 اللي في التطبيق هيحل محله IFRS 20 من ١ يناير ٢٠٢٩ — فدراسته مفيدة للفهم، وامتحانات ٢٠٢٧ لسه على IFRS 14.</div></div>';
+ $('#app').innerHTML=h;
+}
+
 function plan(){
  $('#ttl').textContent='خطة 31 أسبوعًا حتى نهاية يونيو 2027';
  const st=new Date(2026,10,26).getTime();const wkNow=Math.floor((Date.now()-st)/(7*DAY))+1;
@@ -553,8 +579,9 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v23</b> · بنك <b>284</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v28</b> · بنك <b>284</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
+<div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
 <div class="card"><div class="h2">نسخة احتياطية</div><p class="mute">التصدير يكتب ملف JSON فيه تقدمك كله. الاستيراد يستبدل التقدم الحالي بعد تأكيدك، ويقبل ملفاً صادراً من هذا التطبيق فقط.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="bk-exp" class="btn" type="button" style="flex:1;min-width:130px">تصدير التقدم</button><button id="bk-imp" class="btn ghost" type="button" style="flex:1;min-width:130px">استيراد ملف</button></div><input id="bk-file" type="file" accept="application/json,.json" hidden><div class="mute" id="bk-note" style="margin-top:10px;font-size:.85rem"></div></div>
 <div class="card"><div class="h2">منهج الورشة</div><p class="mute">مسار الورشة جاهز كشكل: الوحدات والساعات والمراجع. المحتوى بيتحمّل من ملف الورشة لما يوصل.</p><a class="btn block" href="#/workshop">افتح منهج الورشة</a></div>
