@@ -143,7 +143,7 @@ class Prompts(unittest.TestCase):
 
     def test_the_two_that_were_vague_now_name_their_standard_and_keep_their_id(self):
         pins = json.load(open(os.path.join(ROOT, "qbank", "id-pins.json"), encoding="utf-8"))
-        self.assertEqual(len(pins), 2)
+        self.assertGreaterEqual(len(pins), 2)  # ٢ أصليتان + التسعة اللي اتسمّت في ديسمبر
         by_id = {row[ID_AT]: row for row in DATA["q"]}
         for key, ident in pins.items():
             row = by_id.get(ident)
