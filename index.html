@@ -239,6 +239,7 @@ function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.s
  else if(r==='custom'){setNav('t-mock');customHome()}
  else if(r==='calc'){setNav('t-mock');calcPage(p[1])}
  else if(r==='plan'){setNav('t-plan');plan()}
+ else if(r==='dipifr'){setNav('t-plan');dipifr()}
  else if(r==='workshop'){setNav('t-plan');workshop()}
  else if(r==='me'){setNav('t-me');me()}
  else {location.hash='#/'}
@@ -481,6 +482,39 @@ function mockEnd(){clearInterval(TIMER);const s=SESS;if(!s)return;
  h+=`<a class="btn block" style="margin-top:10px" href="#/">خطة اليوم</a></div>`;$('#app').innerHTML=h;$('#sub').textContent='انتهى';SESS=null}
 
 /* ---------- plan ---------- */
+
+/* مسار الدبلومة على المنهج الرسمي: ACCA DipIFR syllabus & study guide, Dec 2026–Jun 2027 */
+var DIP_AREAS = [{k:"A",title:"المصادر الدولية للسلطة",topics:[{n:1,t:"مجلس معايير المحاسبة الدولية (IASB) والإطار التنظيمي",std:["Conceptual Framework"]},{n:2,t:"المبادئ الأخلاقية والمهنية الأساسية",std:[]}]},{k:"B",title:"عناصر القوائم المالية",topics:[{n:1,t:"الاعتراف بالإيراد",std:["IFRS 15"]},{n:2,t:"الأصول الثابتة والممتلكات والآلات والمعدات",std:["IAS 16"]},{n:3,t:"اضمحلال الأصول",std:["IAS 36"]},{n:4,t:"عقود الإيجار",std:["IFRS 16"]},{n:5,t:"الأصول غير الملموسة والشهرة",std:["IAS 38", "IFRS 3"]},{n:6,t:"المخزون",std:["IAS 2"]},{n:7,t:"الأدوات المالية",std:["IFRS 9", "IAS 32", "IFRS 7"]},{n:8,t:"المخصصات والأصول والالتزامات المحتملة",std:["IAS 37"]},{n:9,t:"مزايا العاملين",std:["IAS 19", "IAS 26"]},{n:10,t:"الضريبة في القوائم المالية",std:["IAS 12"]},{n:11,t:"آثار تغير أسعار الصرف الأجنبي",std:["IAS 21"]},{n:12,t:"الزراعة",std:["IAS 41"]},{n:13,t:"المدفوعات المبنية على أسهم",std:["IFRS 2"]},{n:14,t:"مصروفات الاستكشاف والتقييم",std:["IFRS 6"]},{n:15,t:"قياس القيمة العادلة",std:["IFRS 13"]}]},{k:"C",title:"عرض القوائم المالية والإفصاحات الإضافية",topics:[{n:1,t:"عرض قائمة المركز المالي وقائمة/قوائم الأداء المالي وقائمة التغير في حقوق الملكية",std:["IAS 1", "IFRS 18"]},{n:2,t:"ربحية السهم",std:["IAS 33"]},{n:3,t:"الأحداث بعد فترة التقرير",std:["IAS 10"]},{n:4,t:"السياسات المحاسبية وتغير التقديرات والأخطاء",std:["IAS 8"]},{n:5,t:"إفصاحات الأطراف ذات العلاقة",std:["IAS 24"]},{n:6,t:"القطاعات التشغيلية",std:["IFRS 8"]},{n:7,t:"متطلبات التقارير للمنشآت الصغيرة والمتوسطة (SMEs)",std:[]},{n:8,t:"متطلبات التقارير للشركات التابعة التي لا تخضع للمساءلة العامة",std:["IFRS 19"]},{n:9,t:"إفصاحات الاستدامة",std:[]}]},{k:"D",title:"إعداد التقارير الخارجية للمنشآت المجمعة والزميلة والترتيبات المشتركة",topics:[{n:1,t:"إعداد التقارير المجمعة الخارجية",std:["IFRS 10"]},{n:2,t:"مزيج الأعمال — التعديلات داخل المجموعة",std:["IFRS 3"]},{n:3,t:"مزيج الأعمال — تعديلات القيمة العادلة",std:["IFRS 3", "IFRS 13"]},{n:4,t:"مزيج الأعمال — الشركات الزميلة والترتيبات المشتركة",std:["IAS 28", "IFRS 11", "IFRS 12"]},{n:5,t:"التخلص الكامل من أسهم الشركات التابعة",std:["IFRS 10", "IFRS 5"]}]}];
+var DIP_EXCLUDED = ["الهياكل المجمعة المعقدة (شركات تحت التابعة، والمجموعات المختلطة، والتابعة الأجنبية)", "الاستحواذ على مراحل، والتخلص الجزئي من التابعة، وإعادة هيكلة المجموعة", "القوائم المالية للبنوك والمؤسسات المالية المشابهة", "إعداد قائمة التدفقات النقدية (الشركة الواحدة والمجمعة)", "إعداد القوائم المالية المرحلية", "المحاسبة عن منشآت التأمين", "مسودات وأوراق نقاش المعايير الدولية", "المنظور الدولي للقطاع العام", "برامج المزايا متعددة أصحاب العمل", "المعلومات التي تعكس آثار تغير الأسعار والتقرير في الاقتصادات شديدة التضخم"];
+function dipifr(){
+ $('#ttl').textContent='مسار الدبلومة';
+ $('#sub').textContent='DipIFR على منهج ACCA الرسمي';
+ var done=0,total=0;
+ var h='<div class="card"><div class="h2">الامتحان</div><div class="mute" style="line-height:1.9">'+
+  'امتحان واحد محوسب، <b>٣ ساعات و١٥ دقيقة</b>، أربعة أسئلة <b>٢٥ درجة</b> لكل سؤال، والنجاح <b>٥٠٪</b>. '+
+  'السؤال الأول دايماً إعداد قوائم مالية مجمعة، وغالباً قبله مسائل لازم تتظبط قبل التجميع.</div>'+
+  '<div class="mute" style="margin-top:8px;font-size:.95rem">المصدر: ACCA — Syllabus and study guide (DipIFR)، نسخة <b>ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧</b>، اتحقّق منه ١٩ ديسمبر ٢٠٢٦.</div></div>';
+ DIP_AREAS.forEach(function(a){
+  var cnt=0;
+  a.topics.forEach(function(t){total++; if(t.std.length&&t.std.every(function(c){return S.read[c]})){done++;cnt++}});
+  h+='<div class="card"><div class="row"><b>'+esc(a.k)+' · '+esc(a.title)+'</b><span class="chip">'+a.topics.length+' بند</span></div>';
+  a.topics.forEach(function(t){
+   var ok=t.std.length&&t.std.every(function(c){return S.read[c]});
+   var first=t.std[0];
+   h+='<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2)">'+
+      '<div style="min-width:0"><div>'+t.n+'. '+esc(t.t)+'</div>'+
+      '<div class="mute" style="font-size:.85rem">'+(t.std.length?esc(t.std.join(' · ')):'مفيش معيار مطابق في التطبيق')+'</div></div>'+
+      (ok?'<span class="chip ok">تم</span>':(first?'<a class="chip" style="text-decoration:none" href="#/std/'+encodeURIComponent(first)+'">افتح</a>':''))+
+      '</div>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="card"><div class="h2">مواضيع مستثناة من المنهج</div><div class="mute" style="line-height:1.9">'+
+   DIP_EXCLUDED.map(function(x){return '• '+esc(x)}).join('<br>')+'</div>'+
+   '<div class="mute" style="margin-top:8px;font-size:.9rem">مش هتتسأل فيها، فمتضيّعش وقتك عليها.</div></div>';
+ $('#app').innerHTML=h;
+}
+
 function plan(){
  $('#ttl').textContent='خطة 31 أسبوعًا حتى نهاية يونيو 2027';
  const st=new Date(2026,10,26).getTime();const wkNow=Math.floor((Date.now()-st)/(7*DAY))+1;
@@ -519,7 +553,9 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v23</b> · بنك <b>284</b> سؤال</div></div>
+<div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
+<div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
 <div class="card"><div class="h2">نسخة احتياطية</div><p class="mute">التصدير يكتب ملف JSON فيه تقدمك كله. الاستيراد يستبدل التقدم الحالي بعد تأكيدك، ويقبل ملفاً صادراً من هذا التطبيق فقط.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="bk-exp" class="btn" type="button" style="flex:1;min-width:130px">تصدير التقدم</button><button id="bk-imp" class="btn ghost" type="button" style="flex:1;min-width:130px">استيراد ملف</button></div><input id="bk-file" type="file" accept="application/json,.json" hidden><div class="mute" id="bk-note" style="margin-top:10px;font-size:.85rem"></div></div>
 <div class="card"><div class="h2">منهج الورشة</div><p class="mute">مسار الورشة جاهز كشكل: الوحدات والساعات والمراجع. المحتوى بيتحمّل من ملف الورشة لما يوصل.</p><a class="btn block" href="#/workshop">افتح منهج الورشة</a></div>
 <div class="card"><div class="h2">مصادر أسئلة رسمية للتدرّب</div><div class="mute" style="font-size:.85rem;line-height:1.8">لم أجد أسئلة سابقة أو نماذج رسمية منشورة لاختبار الشهادة المهنية في IFRS من الهيئة السعودية (SOCPA). صفحة الاختبار: <a href="https://socpa.org.sa/Socpa/Technical-Resources/Professional-Tests/935.aspx" target="_blank" rel="noopener">socpa.org.sa …/935.aspx</a>. الهيئة نشرت في سبتمبر 2025 أسئلة محاكية لاختبارات الزمالة (مادة المحاسبة المالية) فقط، وهي ليست اختبار IFRS ولا تضمن الهيئة تطابقها مع الاختبار الفعلي: <a href="https://www.socpa.org.sa/Socpa/Media-Center/News/2025/4021.aspx" target="_blank" rel="noopener">إعلان الهيئة</a> · <a href="https://www.socpa.org.sa/getattachment/Socpa/Technical-Resources/Professional-Tests/3047/ZAM-25.pdf.aspx?lang=ar-SA" target="_blank" rel="noopener">ملف المحاسبة المالية</a>. وأمثلة IFRS Foundation التطبيقية (للمنشآت الصغيرة والمتوسطة) مفيدة للفهم لا كأسئلة اختبار: <a href="https://www.ifrs.org/supporting-implementation/2025-ifrs-for-smes-supporting-materials/modules/" target="_blank" rel="noopener">IFRS for SMEs modules</a>. ملفات الأسئلة المتداولة عند مواقع أخرى غير رسمية ولم أتحقق منها، فلا تعتمد عليها كأنها من الاختبار.</div></div>

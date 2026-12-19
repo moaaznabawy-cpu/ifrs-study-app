@@ -8,6 +8,11 @@ const [bankFile, paperFile] = process.argv.slice(2);
 if (!bankFile || !paperFile) { console.error('usage: node check_audit_bank.mjs <audit-bank.json> <audit-paper.json>'); process.exit(2); }
 const bank = JSON.parse(readFileSync(bankFile, 'utf8'));
 const paper = JSON.parse(readFileSync(paperFile, 'utf8'));
+// نصوص المعايير مش في الريبو (محمية بحقوق IFAC). لما النص مش موجود، الفحص بيقع على
+// قائمة المراجع المحفوظة (qbank/isa-refs.json): المعيار موجود ورقم الفقرة مسجّل.
+const REFS_FILE = new URL('./isa-refs.json', import.meta.url);
+const REFS = existsSync(REFS_FILE) ? JSON.parse(readFileSync(REFS_FILE, 'utf8')) : null;
+let textChecked = 0, refChecked = 0;
 const isaDir = join(dirname(bankFile), 'isa');
 const errs = [];
 const qs = bank.questions || [];
@@ -40,7 +45,14 @@ qs.forEach(q => {
   // the cited paragraph must exist in the saved standard text
   const std = (q.standard || '').trim();
   const file = join(isaDir, std.replace(/ /g, '_') + '.txt');
-  if (!existsSync(file)) { errs.push(`${at}: no saved text for ${std}`); return; }
+  if (!existsSync(file)) {
+    const list = REFS && REFS.standards && REFS.standards[std];
+    if (!list) { errs.push(`${at}: ${std} مش في قائمة المراجع المحفوظة`); return; }
+    if (!list.includes(String(q.ref_para))) { errs.push(`${at}: ${std} ${q.ref_para} مش مسجّل في قائمة المراجع`); return; }
+    refChecked++;
+    return;
+  }
+  textChecked++;
   const txt = readFileSync(file, 'utf8');
   const para = String(q.ref_para || '');
   if (std === 'IESBA Code') {
@@ -98,4 +110,5 @@ console.log(`bank: ${qs.length} of ${TARGET} authored | remaining ${bank.remaini
 console.log('answer positions: ' + pos.map((p, i) => `${i}:${p} (${(share[i]*100).toFixed(0)}%)`).join(' | '));
 console.log('per topic: ' + Object.entries(perTopic).sort((a, b) => a[0] - b[0]).map(([k, v]) => `T${k} ${v}/${(bp.items?.[k - 1]?.questions) ?? '?'}`).join(' | '));
 if (errs.length) { errs.slice(0, 30).forEach(e => console.log('  FAIL ' + e)); console.log(`failing checks: ${errs.length}`); process.exit(1); }
-console.log(`pass: ${qs.length} questions, four options each with a stated reason for every option, every cited paragraph exists in the saved handbook text, and the bank matches the paper blueprint`);
+console.log(`pass: ${qs.length} questions, four options each with a stated reason for every option, and the bank matches the paper blueprint`);
+console.log(`citations: ${textChecked} مقابلة على النص المحفوظ · ${refChecked} على قائمة المراجع (النصوص المحمية مش في الريبو)`);
