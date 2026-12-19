@@ -22,6 +22,7 @@ for (let k = ds; k < src.length; k++) {
 }
 const D = JSON.parse(src.slice(ds, de));
 
+const EXPECTED_MIN_BANK = 275; // أرضية: البنك ما ينزلش تحت عدد عصر ٢٧٥
 const DAY = 86400000, INTERVALS = [0, 1, 3, 7, 14], KEY = 'ifrs_study_v1', CUT = Date.UTC(2026, 11, 17, 12, 2, 0);
 const run = new Function('KEY', 'CUT', 'D', 'INTERVALS', 'DAY', 'localStorage', loadSrc + '; return load();');
 
@@ -85,7 +86,9 @@ if (gone >= 0) {
   const r5 = withSave(save);
   const wantIds = new Set(D.mig.filter((x) => x != null));
   const gotIds = Object.keys(r5.q);
-  ok(D.n === 275, '269→275: bank size is ' + D.n + ', expected 275');
+  // حجم البنك يُقرأ من البنك نفسه، مش رقم مثبّت. ٢٧٥ أرضية تاريخية (عصر بنك ٢٧٥) بس.
+  ok(D.n === D.q.length, 'bank size: D.n=' + D.n + ' but questions=' + D.q.length);
+  ok(D.n >= EXPECTED_MIN_BANK, 'bank size ' + D.n + ' is below the floor ' + EXPECTED_MIN_BANK);
   ok(wantIds.size === 269, '269→275: the 269 table carries ' + wantIds.size + ' ids, expected 269');
   ok(gotIds.length === wantIds.size, '269→275: kept ' + gotIds.length + ' of ' + wantIds.size + ' answers');
   const stray = gotIds.filter((id) => !wantIds.has(id));
@@ -96,7 +99,7 @@ if (gone >= 0) {
   ok(missing.length === 0, '269→275: ' + missing.length + ' of the 269 ids are not in the 275 bank');
   // والستة الجداد مش لازم يكون لهم إجابة محفوظة من العصر القديم
   const newIds = [...bankIds].filter((id) => !wantIds.has(id));
-  ok(newIds.length === 6, '269→275: expected 6 new ids, found ' + newIds.length);
+  ok(newIds.length >= 6, 'expected at least 6 ids added after the 269 era, found ' + newIds.length);
   ok(newIds.every((id) => !(id in r5.q)), '269→275: a new question came back with a saved answer');
 }
 
