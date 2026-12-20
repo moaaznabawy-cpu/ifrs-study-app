@@ -1,4 +1,4 @@
-const PREFIX='ifrs-',CACHE=PREFIX+'v39';
+const PREFIX='ifrs-',CACHE=PREFIX+'v40';
 const FILES=['./','index.html','manifest.json','icon.png','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png',
  'cards/card39.png','cards/card40.png','cards/card41.png','cards/card42.png','cards/card43.png'];
 self.addEventListener('install',function(e){
