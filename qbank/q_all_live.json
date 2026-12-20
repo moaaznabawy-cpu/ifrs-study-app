@@ -4313,5 +4313,357 @@
   2,
   "EAS 22 ربحية السهم.",
   "e"
+ ],
+ [
+  "IAS 34",
+  "في التقرير المالي المرحلي، المقارنات المطلوبة هي:",
+  "In an interim financial report, the required comparatives are:",
+  [
+   "الفترة المرحلية الحالية والسنة حتى تاريخه مقابل نفس الفترتين من العام السابق، وقائمة المركز المالي مقابل نهاية العام السابق",
+   "الفترة المرحلية الحالية فقط",
+   "الفترة المرحلية الحالية مقابل الفترة المرحلية السابقة فقط",
+   "السنة حتى تاريخه مقابل التوقعات السنوية للشركة"
+  ],
+  0,
+  "IAS 34 يطلب المقارنة مع نفس الفترات من العام السابق، والمركز المالي مع نهاية العام السابق. الموضوع: محتوى التقرير المرحلي والمقارنات.",
+  "o",
+  null,
+  [
+   "The current interim period and the year to date against the same periods last year, and the statement of financial position against the last year end",
+   "The current interim period only",
+   "The current interim period against the previous interim period only",
+   "The year to date against the company's annual forecast"
+  ],
+  "IAS 34 requires comparatives with the same periods of the prior year, and the financial position against the prior year end. Topic: interim report content and comparatives."
+ ],
+ [
+  "IAS 34",
+  "هل يجوز استخدام سياسة محاسبية مختلفة في التقرير المرحلي عن القوائم السنوية؟",
+  "May an entity use an accounting policy in its interim report that differs from its annual statements?",
+  [
+   "نعم لو أعطت صورة أفضل عن الأداء",
+   "لا — نفس السياسات المحاسبية المطبقة في القوائم السنوية",
+   "نعم إذا وافق مراجع الحسابات",
+   "نعم في الفترة المرحلية الأخيرة من السنة فقط"
+  ],
+  1,
+  "الفترة المرحلية جزء من السنة المالية، فتُطبق نفس السياسات، ولا تؤجل التكاليف أو تُستحق لغير ما تخصه. الموضوع: السياسات المحاسبية في التقارير المرحلية.",
+  "t",
+  null,
+  [
+   "Yes, if it gives a better view of performance",
+   "No — the same accounting policies as the annual financial statements",
+   "Yes, if the auditor agrees",
+   "Yes, but only in the final interim period of the year"
+  ],
+  "An interim period is part of the financial year, so the same policies apply; costs are not deferred or accrued beyond what they relate to. Topic: accounting policies in interim reporting."
+ ],
+ [
+  "IAS 34",
+  "مكافأة سنوية معروفة المقدار وتُدفع في نهاية العام — كيف تُعامل في التقارير المرحلية؟",
+  "A reliably measurable annual bonus is paid at year end. How is it treated in interim reports?",
+  [
+   "تُحمّل بالكامل على الربع الأخير",
+   "تُستحق على الفترات المرحلية بما يتناسب مع الخدمة المقدمة في كل فترة",
+   "لا تُعترف إلا عند الدفع الفعلي",
+   "تُعترف فقط لو أعلنت الإدارة التزامها بها"
+  ],
+  1,
+  "كل فترة مرحلية جزء من السنة، فتُوزع التكلفة على الفترات التي استُهلكت فيها خدمة الموظف. الموضوع: تخصيص التكاليف بين الفترات المرحلية.",
+  "s",
+  null,
+  [
+   "Charged in full to the final quarter",
+   "Accrued over the interim periods in proportion to the service received in each period",
+   "Not recognised until it is actually paid",
+   "Recognised only if management announces the commitment"
+  ],
+  "Each interim period is part of the year, so the cost is spread over the periods in which the employee's service is received. Topic: allocating costs across interim periods."
+ ],
+ [
+  "IAS 27",
+  "السياسة المحاسبية للاستثمارات في القوائم المالية المستقلة:",
+  "The accounting policy for investments in separate financial statements:",
+  [
+   "سياسة واحدة تُطبق على كل فئة: التوابع والمشروعات المشتركة والزميلة",
+   "سياسة مختلفة لكل فئة بحرية كاملة",
+   "تُقاس دائمًا بالقيمة العادلة",
+   "تُشطب التكلفة دائمًا"
+  ],
+  0,
+  "IAS 27 يسمح بثلاث سياسات: التكلفة، أو IFRS 9، أو طريقة حقوق الملكية — لكن تُطبق سياسة واحدة على كل فئة: التوابع والمشروعات المشتركة والزميلة، فلا تختار التكلفة للتابعة والقيمة العادلة للزميلة. الموضوع: القوائم المالية المستقلة — السياسة المحاسبية.",
+  "d",
+  null,
+  [
+   "One policy applied to each category: subsidiaries, joint ventures and associates",
+   "A different policy for each category at will",
+   "Always measured at fair value",
+   "Cost is always written off"
+  ],
+  "IAS 27 permits three policies: cost, IFRS 9 or the equity method — but one policy is applied to each category: subsidiaries, joint ventures and associates, so cost for a subsidiary and fair value for an associate is not allowed. Topic: separate financial statements — accounting policy."
+ ],
+ [
+  "IAS 27",
+  "قوائم مالية مستقلة تُعرض:",
+  "Separate financial statements are presented:",
+  [
+   "بدلًا من القوائم الموحدة دائمًا",
+   "بالإضافة إلى القوائم الموحدة أو بدلًا منها، حسب ما يقتضيه القانون المحلي",
+   "مع القوائم الموحدة إلزاميًا في كل الحالات",
+   "للشركات المقيدة في البورصة فقط"
+  ],
+  1,
+  "IAS 27 يعرضها كإضافة إلى القوائم الموحدة أو بديلًا عنها وفق متطلبات القانون المحلي. الموضوع: عرض القوائم المالية المستقلة.",
+  "o",
+  null,
+  [
+   "Always instead of consolidated statements",
+   "In addition to, or instead of, consolidated statements as local law requires",
+   "Together with consolidated statements in every case",
+   "Only for listed companies"
+  ],
+  "IAS 27 presents them in addition to, or instead of, consolidated statements as required by local law. Topic: presenting separate financial statements."
+ ],
+ [
+  "IAS 27",
+  "الإفصاح المطلوب في القوائم المالية المستقلة يشمل:",
+  "Required disclosures in separate financial statements include:",
+  [
+   "بيان أن القوائم مستقلة وقائمة بالاستثمارات الجوهرية",
+   "أسماء جميع عملاء التابعة",
+   "تفاصيل رواتب الإدارة",
+   "لا يوجد إفصاح إضافي مطلوب"
+  ],
+  0,
+  "المطلوب بيان طبيعة القوائم المستقلة وقائمة بالاستثمارات الجوهرية. الموضوع: إفصاحات القوائم المستقلة.",
+  "o",
+  null,
+  [
+   "A statement that the statements are separate, and a list of significant investments",
+   "The names of all the subsidiary's customers",
+   "Details of management remuneration",
+   "No additional disclosure is required"
+  ],
+  "The entity discloses that the statements are separate and lists its significant investments. Topic: separate statements disclosures."
+ ],
+ [
+  "IAS 20",
+  "منحة مرتبطة بأصل وتُعرض كدخل مؤجل — متى تُعترف في الربح أو الخسارة؟",
+  "An asset-related grant presented as deferred income is recognised in profit or loss:",
+  [
+   "فورًا عند الاستلام",
+   "على مدار العمر الإنتاجي للأصل وبوتيرة إهلاكه",
+   "عند بيع الأصل فقط",
+   "لا تُعترف أبدًا في الربح أو الخسارة"
+  ],
+  1,
+  "طريقة الدخل المؤجل تعترف بالمنحة على الفترات التي تُتحمل فيها تكاليف الأصل. الموضوع: الاعتراف بالمنح المرتبطة بالأصول.",
+  "o",
+  null,
+  [
+   "Immediately on receipt",
+   "Over the asset's useful life, on the same basis as its depreciation",
+   "Only when the asset is sold",
+   "Never in profit or loss"
+  ],
+  "The deferred income method recognises the grant over the periods in which the costs of the asset are incurred. Topic: recognition of asset-related grants."
+ ],
+ [
+  "IAS 20",
+  "منحة حكومية استُلمت ثم أصبحت مستردة — المعالجة:",
+  "A government grant received later becomes repayable. The treatment is:",
+  [
+   "تُعامل كتغيير في التقدير المحاسبي",
+   "تُعامل كتصحيح خطأ جوهري بأثر رجعي",
+   "تُسجل في الأرباح المحتجزة مباشرة",
+   "تُلغى قوائم كل السنوات السابقة"
+  ],
+  0,
+  "الاسترداد يُعامل كتغيير في التقدير، ويُعدّل القيمة الدفترية للأصل أو رصيد الدخل المؤجل بحسب الحالة. الموضوع: استرداد المنح الحكومية.",
+  "s",
+  null,
+  [
+   "Treated as a change in accounting estimate",
+   "Treated as the correction of a material prior-period error",
+   "Recorded directly in retained earnings",
+   "All prior-year statements are cancelled"
+  ],
+  "Repayment is treated as a change in estimate, adjusting the asset's carrying amount or the deferred income balance as appropriate. Topic: repayment of government grants."
+ ],
+ [
+  "IAS 8",
+  "لا يوجد معيار IFRS ينطبق على معاملة معينة — تُختار السياسة المحاسبية بـ:",
+  "No IFRS Standard applies to a particular transaction. The accounting policy is chosen by:",
+  [
+   "الحكم الشخصي باستخدام متطلبات معايير مشابهة ثم الإطار المفاهيمي",
+   "أي سياسة تختارها الإدارة بلا قيود",
+   "سياسة الشركة الأم الأجنبية",
+   "السياسة الضريبية للدولة فقط"
+  ],
+  0,
+  "IAS 8: انظر إلى المعايير المشابهة أولًا، ثم الإطار المفاهيمي، بما يحقق معلومات ملائمة وموثوقة. الموضوع: اختيار السياسات عند غياب معيار.",
+  "o",
+  null,
+  [
+   "Judgement using the requirements of similar Standards, then the Conceptual Framework",
+   "Any policy management chooses without constraint",
+   "The policy of the foreign parent company",
+   "The country's tax rules only"
+  ],
+  "IAS 8: look to similar Standards first, then the Conceptual Framework, producing relevant and reliable information. Topic: choosing policies when no Standard applies."
+ ],
+ [
+  "IAS 29",
+  "مؤشر الأسعار العام ارتفع من ٢٠٠ إلى ٣٠٠. أصل غير نقدي بالتكلفة ٤٠٠ — التكلفة المعاد صياغتها:",
+  "The general price index rose from 200 to 300. A non-monetary asset carried at cost 400 — restated cost:",
+  [
+   "٤٠٠",
+   "٦٠٠",
+   "٢٦٦٫٦٧",
+   "٧٠٠"
+  ],
+  1,
+  "٤٠٠ × ٣٠٠ ÷ ٢٠٠ = ٦٠٠. الموضوع: إعادة صياغة البنود غير النقدية.",
+  "c",
+  null,
+  [
+   "400",
+   "600",
+   "266.67",
+   "700"
+  ],
+  "400 × 300 / 200 = 600. Topic: restating non-monetary items."
+ ],
+ [
+  "IAS 40",
+  "عقار استثماري بنموذج التكلفة — الإهلاك:",
+  "An investment property under the cost model — depreciation:",
+  [
+   "لا يُستهلك أبدًا",
+   "يُستهلك وفق IAS 16 ويُقاس بالتكلفة ناقص الإهلاك",
+   "يُستهلك بطريقة القيمة العادلة",
+   "يُستهلك في سنة الشراء فقط"
+  ],
+  1,
+  "نموذج التكلفة يطبّق متطلبات IAS 16، فيوجد إهلاك؛ بخلاف نموذج القيمة العادلة. الموضوع: نموذج التكلفة للعقار الاستثماري.",
+  "o",
+  null,
+  [
+   "Never depreciated",
+   "Depreciated under IAS 16 and measured at cost less depreciation",
+   "Depreciated using the fair value model",
+   "Depreciated only in the year of purchase"
+  ],
+  "The cost model applies IAS 16 requirements, so depreciation is charged; the fair value model is different. Topic: cost model for investment property."
+ ],
+ [
+  "IFRS 7",
+  "تحليل الاستحقاقات (maturity analysis) للالتزامات المالية يُفصح به أساسًا عن مخاطر:",
+  "The maturity analysis of financial liabilities discloses mainly:",
+  [
+   "مخاطر السوق",
+   "مخاطر السيولة",
+   "المخاطر التشغيلية",
+   "مخاطر السمعة"
+  ],
+  1,
+  "التحليل العمري للالتزامات يخدم الإفصاح عن مخاطر السيولة. الموضوع: إفصاحات مخاطر السيولة.",
+  "d",
+  null,
+  [
+   "Market risk",
+   "Liquidity risk",
+   "Operational risk",
+   "Reputational risk"
+  ],
+  "The ageing of liabilities supports the liquidity risk disclosure. Topic: liquidity risk disclosures."
+ ],
+ [
+  "IFRS 17",
+  "مجموعة عقود تكون فيها التدفقات المتوقعة صافية خسارة — متى يُعترف بالخسارة؟",
+  "A group of contracts whose expected cash flows are a net loss — when is the loss recognised?",
+  [
+   "على مدار مدة العقد",
+   "فورًا عند الاعتراف الأولي بالمجموعة",
+   "عند أول مطالبة فعلية",
+   "لا يُعترف بها إطلاقًا"
+  ],
+  1,
+  "المجموعات الخاسرة: تُعترف الخسارة فورًا عند الاعتراف الأولي، وتُعرض في الربح أو الخسارة. الموضوع: المجموعات الخاسرة في IFRS 17.",
+  "o",
+  null,
+  [
+   "Over the term of the contract",
+   "Immediately on initial recognition of the group",
+   "On the first actual claim",
+   "Never"
+  ],
+  "Onerous groups: the loss is recognised immediately on initial recognition and presented in profit or loss. Topic: onerous groups under IFRS 17."
+ ],
+ [
+  "IFRS 11",
+  "العامل الحاسم في تصنيف الترتيب المشترك كعملية مشتركة أو مشروع مشترك:",
+  "The decisive factor in classifying a joint arrangement as a joint operation or a joint venture:",
+  [
+   "نسبة الملكية في الترتيب",
+   "حقوق الأطراف والتزاماتها: حقوق في الأصول والتزامات عن الالتزامات، مقابل حقوق في صافي الأصول",
+   "الشكل القانوني وحده",
+   "مكان تسجيل الشركة"
+  ],
+  1,
+  "التصنيف يقوم على حقوق الأطراف والتزاماتها: حقوق في الأصول والتزامات عن الالتزامات = عملية مشتركة؛ حقوق في صافي الأصول = مشروع مشترك. الشكل القانوني والشروط التعاقدية عوامل مساعدة. الموضوع: تصنيف الترتيبات المشتركة.",
+  "d",
+  null,
+  [
+   "The ownership percentage in the arrangement",
+   "The parties' rights and obligations: rights to the assets and obligations for the liabilities, versus rights to the net assets",
+   "Legal form alone",
+   "The country of incorporation"
+  ],
+  "Classification rests on the parties' rights and obligations: rights to the assets and obligations for the liabilities = joint operation; rights to the net assets = joint venture. Legal form and contractual terms are supporting factors. Topic: classifying joint arrangements."
+ ],
+ [
+  "IFRS 13",
+  "مفهوم «أعلى وأفضل استخدام» يُطبق أساسًا على:",
+  "The 'highest and best use' concept applies mainly to:",
+  [
+   "الأصول غير المالية",
+   "الالتزامات المالية",
+   "أدوات حقوق الملكية المدرجة",
+   "كل الأصول والالتزامات بالتساوي"
+  ],
+  0,
+  "أعلى وأفضل استخدام يُطبق على الأصول غير المالية؛ الأصول المالية والالتزامات تُقاس بمنطق التعويض عن المخاطر. الموضوع: أعلى وأفضل استخدام.",
+  "o",
+  null,
+  [
+   "Non-financial assets",
+   "Financial liabilities",
+   "Listed equity instruments",
+   "All assets and liabilities equally"
+  ],
+  "Highest and best use applies to non-financial assets; financial assets and liabilities are measured on a risk-compensation basis. Topic: highest and best use."
+ ],
+ [
+  "IFRS 19",
+  "المنشأة التي تطبق IFRS 19 يجب أن:",
+  "An entity applying IFRS 19 must:",
+  [
+   "تفصح صراحةً بأنها طبقت IFRS 19",
+   "توقف تطبيق باقي معايير IFRS",
+   "تطبقه على القوائم الموحدة للشركة الأم",
+   "تحصل على موافقة هيئة السوق المالية"
+  ],
+  0,
+  "التطبيق اختياري، لكن مع بيان صريح في القوائم بأن المنشأة طبقت IFRS 19. الموضوع: تطبيق IFRS 19 والإفصاح عنه.",
+  "o",
+  null,
+  [
+   "Disclose explicitly that it has applied IFRS 19",
+   "Stop applying the other IFRS Standards",
+   "Apply it to the parent's consolidated statements",
+   "Obtain the regulator's approval"
+  ],
+  "Application is voluntary but must be stated explicitly in the financial statements. Topic: applying and disclosing IFRS 19."
  ]
 ]
