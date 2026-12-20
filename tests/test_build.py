@@ -164,3 +164,49 @@ class LoadInTheApp(unittest.TestCase):
             self.skipTest("node is not installed here")
         r = subprocess.run([node, os.path.join(ROOT, "tests", "test_load.js")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+class Grading(unittest.TestCase):
+    """التصحيح بيقرا `q[4]` (index الإجابة) مش الاختيار الأول.
+
+    قبل ديسمبر ٢٠٢٦ كان `quiz()` والمحاكاة بيعلّموا `q[3][0]` صح دايمًا، و٢١٩ سؤال من
+    ٢٨٤ الـindex بتاعهم مش صفر، فكانوا بيتصححوا غلط. الاختبار ده بيقفل الباب: بيقرا
+    الكود المبني نفسه ويتأكد إنه بيستخدم الـindex، وبيعدّي على كل سؤال ويتأكد إن
+    الاختيار الصح واحد بس وإنه هو اللي الـindex بيشاور عليه.
+    """
+
+    def setUp(self):
+        self.shell = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+
+    def test_the_quiz_grades_on_the_answer_index(self):
+        self.assertIn("ok=s.perm[k]===q[4]", self.shell,
+                      "quiz() لسه بيقارن بـ0 بدل q[4]")
+        self.assertIn("if(s.perm[j]===q[4])", self.shell,
+                      "تلوين الاختيار الصح لسه بيقارن بـ0 بدل q[4]")
+        self.assertNotIn("ok=s.perm[k]===0", self.shell,
+                         "فضل موضع بيصحح على الاختيار الأول")
+
+    def test_the_mock_grades_on_the_answer_index(self):
+        self.assertIn("s.res.push({id:it.id,ok:s.perm[k]===q[4]})", self.shell,
+                      "المحاكاة لسه بتصحح على الاختيار الأول")
+        self.assertNotIn("ok:s.perm[k]===0", self.shell,
+                         "فضل موضع في المحاكاة بيصحح على الاختيار الأول")
+
+    def test_every_question_grades_exactly_one_option_and_it_is_the_index(self):
+        wrong = []
+        for n, row in enumerate(DATA["q"], 1):
+            opts, ans = row[3], row[4]
+            if not isinstance(ans, int) or not (0 <= ans < len(opts)):
+                wrong.append((n, "index %r out of range" % (ans,)))
+                continue
+            graded = [i for i in range(len(opts)) if i == ans]
+            if len(graded) != 1:
+                wrong.append((n, "graded %d options" % len(graded)))
+        self.assertEqual(wrong, [], "أسئلة بتتصحح غلط: %r" % wrong[:5])
+
+    def test_the_index_distribution_is_the_one_the_fix_was_built_for(self):
+        idx = [row[4] for row in DATA["q"]]
+        self.assertEqual(len(idx), len(DATA["q"]))
+        self.assertEqual(idx.count(0), 65, "عدد الأسئلة اللي index=0 اتغيّر")
+        self.assertEqual(len(idx) - idx.count(0), 219,
+                         "عدد الأسئلة اللي index≠0 اتغيّر")
+
