@@ -444,9 +444,9 @@ function quiz(reuse){
  if(window.__auto){const m=window.__auto;window.__auto=null;setTimeout(()=>{const ks=[...document.querySelectorAll('.opt')];const right=s.perm.indexOf(0);ks[m==='right'?right:(right+1)%4].click()},30)}
 }
 function answer(k,replay){
- const s=SESS,it=s.queue[s.i],q=QS[it.id],ok=s.perm[k]===0;if(!replay)s.answered=k;
+ const s=SESS,it=s.queue[s.i],q=QS[it.id],ok=s.perm[k]===q[4];if(!replay)s.answered=k;
  const btns=[...document.querySelectorAll('.opt')];
- btns.forEach((b,j)=>{b.classList.add('dim');if(s.perm[j]===0){b.classList.add('ok');b.classList.remove('dim')}});
+ btns.forEach((b,j)=>{b.classList.add('dim');if(s.perm[j]===q[4]){b.classList.add('ok');b.classList.remove('dim')}});
  if(!ok){btns[k].classList.add('bad');btns[k].classList.remove('dim')}
  if(!replay){
   const st=S.q[QID(it.id)]||(S.q[QID(it.id)]={b:0,due:0,s:0,w:0});st.s++;
@@ -527,7 +527,7 @@ function mockQ(){const s=SESS;if(!s||s.kind!=='mock')return;if(s.i>=s.queue.leng
  <div class="q ar">${esc(q[1])}</div>${s.exam?'':`<details style="margin-top:4px"><summary class="mute">English</summary><div class="en mute">${esc(q[2])}</div></details>`}<div id="opts">`;
  s.perm.forEach((p,k)=>{h+=`<button class="opt ar" data-k="${k}">${esc(q[3][p])}</button>`});h+=`</div></div>`;
  $('#app').innerHTML=h;
- $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k;s.res.push({id:it.id,ok:s.perm[k]===0});s.i++;mockQ()}}
+ $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const k=+b.dataset.k;s.res.push({id:it.id,ok:s.perm[k]===q[4]});s.i++;mockQ()}}
 function mockEnd(){clearInterval(TIMER);const s=SESS;if(!s)return;
  const done=new Set(s.res.map(r=>r.id));
  s.queue.forEach(it=>{if(!done.has(it.id))s.res.push({id:it.id,ok:false})});
@@ -677,7 +677,7 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v35</b> · بنك <b>300</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v36</b> · بنك <b>300</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
