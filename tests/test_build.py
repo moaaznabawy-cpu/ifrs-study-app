@@ -203,10 +203,17 @@ class Grading(unittest.TestCase):
                 wrong.append((n, "graded %d options" % len(graded)))
         self.assertEqual(wrong, [], "أسئلة بتتصحح غلط: %r" % wrong[:5])
 
-    def test_the_index_distribution_is_the_one_the_fix_was_built_for(self):
-        idx = [row[4] for row in DATA["q"]]
-        self.assertEqual(len(idx), len(DATA["q"]))
-        self.assertEqual(idx.count(0), 65, "عدد الأسئلة اللي index=0 اتغيّر")
-        self.assertEqual(len(idx) - idx.count(0), 219,
-                         "عدد الأسئلة اللي index≠0 اتغيّر")
+    def test_the_shipped_bank_is_the_bank_file(self):
+        """الأسئلة اللي في التطبيق لازم تكون هي نفسها اللي في ملف البنك، بنفس الترتيب وبنفس الـindex.
+
+        الاختبار مش بيقفّل عدد معيّن (٦٥ / ٢١٩) لأن البنك بيكبر؛ بيثبت إن `index.html` مبني من
+        `qbank/q_all_live.json` فعلًا، فأي سؤال جديد بيدخل بالـindex بتاعه الصح أو الاختبار بيقع.
+        """
+        bank = json.load(open(os.path.join(ROOT, "qbank", "q_all_live.json"), encoding="utf-8"))
+        rows = bank["q"] if isinstance(bank, dict) else bank
+        self.assertEqual(len(rows), len(DATA["q"]), "عدد أسئلة التطبيق ≠ عدد أسئلة البنك")
+        for field, name in ((0, "المعيار"), (1, "نص السؤال"), (3, "الاختيارات"), (4, "index الإجابة")):
+            self.assertEqual([r[field] for r in rows], [q[field] for q in DATA["q"]],
+                             "حقل «%s» مختلف بين التطبيق وملف البنك" % name)
+        self.assertGreater(len(DATA["q"]), 0)
 
