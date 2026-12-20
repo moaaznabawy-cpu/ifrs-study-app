@@ -219,6 +219,8 @@ document.documentElement.style.setProperty('--fs',S.fs||1);
 const STD=D.std, QS=D.q; const AB=D.ab||[], ATOP=D.atop||[], ABM=D.abm||{max_marks:75,questions:90,per_question_num:75,per_question_den:90};
 const byCode={};STD.forEach((s,i)=>{byCode[s.code]=s;s.i=i});
 const qOf={};QS.forEach((q,i)=>{(qOf[q[0]]=qOf[q[0]]||[]).push(i)});/* معرّف ثابت لكل سؤال (العنصر 11)، وPOS بيرجّع الموضع من المعرّف */const QID=i=>QS[i][10], POS={};QS.forEach((q,i)=>{POS[q[10]]=i});
+/* إضافي: معايير خارج منهج DipIFR + أسئلة مقارنة المعايير المصرية — تظهر في قسم مستقل ومتُستبعد من الاختبارات */
+const EXSTD=['IAS 34','IAS 29','IAS 26','IFRS 14','IFRS 17','IFRS 1'];const isExtra=i=>EXSTD.indexOf(QS[i][0])>-1||QS[i][6]==='e';
 function mastery(code){const a=qOf[code]||[];if(!a.length)return 0;let m=0;a.forEach(i=>{const x=S.q[QID(i)];if(x&&x.b>=3)m++});return m/a.length}
 function seenFrac(code){const a=qOf[code]||[];let m=0;a.forEach(i=>{if(S.q[QID(i)])m++});return a.length?m/a.length:0}
 function dueIds(){const t=Date.now();return Object.keys(S.q).filter(id=>POS[id]!==undefined).map(id=>POS[id]).filter(i=>S.q[QID(i)].due<=t)}
@@ -287,6 +289,7 @@ function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.s
  else if(r==='quiz'){setNav('t-lib');startQuiz(p[1],q)}
  else if(r==='review'){setNav('t-home');startReview(q)}
  else if(r==='mock'){setNav('t-mock');mockHome()}
+ else if(r==='extra'){setNav('t-plan');extraPage()}
  else if(r==='mockrun'){setNav('t-mock');startMock(20,40)}
  else if(r==='mockrun60'){setNav('t-mock');startMock(60,120)}
  else if(r==='paperfa'){setNav('t-mock');startMockFA()}
@@ -386,10 +389,15 @@ function lib(){
  let h='';
  Object.entries(D.parts).forEach(([p,nm])=>{
   h+=`<div class="card"><div class="h2">الجزء ${p}: ${esc(nm[1])}</div><div class="mute en" style="margin-bottom:4px">${esc(nm[0])}</div>`;
-  STD.filter(s=>s.part===p).forEach(s=>{
+  STD.filter(s=>s.part===p&&EXSTD.indexOf(s.code)<0).forEach(s=>{
    const m=mastery(s.code),r=S.read[s.code];
    h+=`<a class="li" href="#/std/${encodeURIComponent(s.code)}"><div><b>${esc(s.code)}</b> ${r?'<span class="chip ok">قُرئ</span>':''}<div class="mute">${esc(s.ar)}</div></div><div class="mast"><div class="bar"><i style="width:${pct(m)}%"></i></div><div class="mute" style="text-align:center;font-size:.68rem">${pct(m)}%</div></div></a>`});
   h+=`</div>`});
+ let ex=STD.filter(s=>EXSTD.indexOf(s.code)>-1);
+ const exq=QS.filter((q,i)=>isExtra(i)).length;
+ h+=`<div class="card"><div class="h2">إضافي — خارج منهج DipIFR</div><div class="mute" style="margin-bottom:6px">${exq} سؤالًا في ${ex.length} معيارًا لا تدخل امتحانات الدبلومة ولا المحاكاة. للمعرفة والاطمئنان فقط.</div>`;
+ ex.forEach(s=>{const nq=(qOf[s.code]||[]).length;h+=`<a class="li" href="#/std/${encodeURIComponent(s.code)}"><div><b>${esc(s.code)}</b><div class="mute">${esc(s.ar)}</div></div><div class="mute">${nq} أسئلة</div></a>`});
+ h+=`<a class="btn block" style="margin-top:10px" href="#/extra">افتح قسم إضافي</a></div>`;
  $('#app').innerHTML=h;$('#ttl').textContent='كل المعايير';
 }
 
@@ -421,7 +429,7 @@ function std(code,hl){
 
 /* ---------- quiz engine ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startQuiz(code,q){const lv=q&&q.get&&q.get('lvl')||'all';const ids=shuffle((qOf[code]||[]).filter(i=>lvOk(i,lv)));if(!ids.length){location.hash='#/std/'+encodeURIComponent(code);return}
+function startQuiz(code,q){const lv=q&&q.get&&q.get('lvl')||'all';const base=code==='EAS'?QS.map((x,i)=>i).filter(i=>QS[i][6]==='e'):(qOf[code]||[]);const ids=shuffle(base.filter(i=>lvOk(i,lv)));if(!ids.length){location.hash='#/std/'+encodeURIComponent(code);return}
  SESS={kind:'std',code,queue:ids.map(i=>({id:i,retest:false})),i:0,res:[],requeued:{},answered:null};
  $('#topr').innerHTML='';quiz()}
 function startReview(q){let ids=dueIds();ids.sort((a,b)=>S.q[QID(a)].due-S.q[QID(b)].due);ids=shuffle(ids.slice(0,15));
@@ -521,7 +529,7 @@ function startMockFA(){
  TIMER=setInterval(()=>{if(!SESS||SESS.kind!=='mock'){clearInterval(TIMER);return}const t=Math.max(0,SESS.end-Date.now());const el=document.getElementById('tm');if(el)el.textContent=fmtT(t);if(t<=0){clearInterval(TIMER);mockEnd()}},500);
 }
 let TIMER=null;
-function startMock(n,mins,hard){let pool=QS.map((_,i)=>i);if(hard)pool=pool.filter(i=>['h','c','s'].includes(QS[i][6]));const ids=arguments[3]||shuffle(pool).slice(0,n);
+function startMock(n,mins,hard){let pool=QS.map((_,i)=>i).filter(i=>!isExtra(i));if(hard)pool=pool.filter(i=>['h','c','s'].includes(QS[i][6]));const ids=arguments[3]||shuffle(pool).slice(0,n);
  SESS={kind:'mock',queue:ids.map(i=>({id:i})),i:0,res:[],answered:null,end:Date.now()+mins*60000,exam:n===60&&!arguments[3],hard:!!hard,mins:mins};mockQ();
  clearInterval(TIMER);TIMER=setInterval(()=>{if(!SESS||SESS.kind!=='mock'){clearInterval(TIMER);return}const t=Math.max(0,SESS.end-Date.now());const el=document.getElementById('tm');if(el)el.textContent=fmtT(t);if(t<=0){clearInterval(TIMER);mockEnd()}},500)}
 function mockQ(){const s=SESS;if(!s||s.kind!=='mock')return;if(s.i>=s.queue.length)return mockEnd();
@@ -643,6 +651,19 @@ function daily(){
  $('#app').innerHTML=h;
 }
 
+
+function extraPage(){
+ $('#ttl').textContent='إضافي';$('#sub').textContent='معايير وأسئلة خارج منهج DipIFR';
+ const ex=STD.filter(s=>EXSTD.indexOf(s.code)>-1);
+ const easQ=QS.map((q,i)=>i).filter(i=>QS[i][6]==='e');
+ let h='<div class="card"><div class="h2">إيه ده؟</div><div class="mute" style="line-height:1.9">الأسئلة اللي هنا <b>مش</b> من منهج DipIFR الرسمي (ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧)، ولا بتدخل الاختبارات ولا المحاكاة. للمعرفة العامة والاطمئنان، ومش مطلوبة للامتحان.</div></div>';
+ h+='<div class="card"><div class="h2">معايير خارج المنهج</div>';
+ ex.forEach(s=>{const nq=(qOf[s.code]||[]).length;
+  h+='<a class="li" href="#/std/'+encodeURIComponent(s.code)+'"><div><b>'+esc(s.code)+'</b><div class="mute">'+esc(s.ar)+'</div></div><div class="mute">'+nq+' أسئلة</div></a>'});
+ h+='</div>';
+ h+='<div class="card"><div class="h2">مقارنة بالمعايير المصرية (EAS)</div><div class="mute" style="margin-bottom:6px">'+easQ.length+' سؤالًا تربط كل معيار دولي بمقابله المصري الموثق.</div><a class="btn block gold" href="#/quiz/EAS">اختبرني على الـ١٥ سؤال</a></div>';
+ $('#app').innerHTML=h;
+}
 
 function progress(){
  $('#ttl').textContent='لوحة التقدم';$('#sub').textContent='أداؤك لكل معيار ومواضع الضعف';
@@ -773,7 +794,7 @@ let CT={codes:new Set(),lvl:'all',n:20,timed:true};
 function lvOk(i,l){return l==='all'||LV[l].includes(QS[i][6])}
 function customHome(){
  $('#ttl').textContent='اختبار مخصص';$('#sub').textContent='اختر المعايير والمستوى وعدد الأسئلة';
- const pool=()=>QS.map((_,i)=>i).filter(i=>(CT.codes.size===0||CT.codes.has(QS[i][0]))&&lvOk(i,CT.lvl));
+ const pool=()=>QS.map((_,i)=>i).filter(i=>!isExtra(i)&&(CT.codes.size===0||CT.codes.has(QS[i][0]))&&lvOk(i,CT.lvl));
  let h=`<div class="card"><div class="h2">المعايير</div><div class="mute">لا تختر شيئًا لتشمل كل المعايير.</div><div id="cs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">`+
  STD.filter(s=>(qOf[s.code]||[]).length).map(s=>`<button type="button" class="btn sm ${CT.codes.has(s.code)?'':'ghost'}" data-c="${esc(s.code)}">${esc(s.code)}</button>`).join('')+`</div>
  <div style="margin-top:8px"><button type="button" class="btn sm ghost" id="cclr">مسح الاختيار</button></div></div>
