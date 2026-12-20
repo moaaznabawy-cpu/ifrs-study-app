@@ -221,6 +221,8 @@ const byCode={};STD.forEach((s,i)=>{byCode[s.code]=s;s.i=i});
 const qOf={};QS.forEach((q,i)=>{(qOf[q[0]]=qOf[q[0]]||[]).push(i)});/* معرّف ثابت لكل سؤال (العنصر 11)، وPOS بيرجّع الموضع من المعرّف */const QID=i=>QS[i][10], POS={};QS.forEach((q,i)=>{POS[q[10]]=i});
 /* إضافي: معايير خارج منهج DipIFR + أسئلة مقارنة المعايير المصرية — تظهر في قسم مستقل ومتُستبعد من الاختبارات */
 const EXSTD=['IAS 34','IAS 29','IAS 26','IFRS 14','IFRS 17','IFRS 1'];const isExtra=i=>EXSTD.indexOf(QS[i][0])>-1||QS[i][6]==='e';
+/* بركة الاختبار = كل الأسئلة ما عدا الإضافية — مصدر واحد للأرقام اللي بتظهر للمستخدم */
+const examPool=()=>QS.map((_,i)=>i).filter(i=>!isExtra(i));const POOLN=examPool().length;const HARDPOOLN=examPool().filter(i=>['h','c','s'].includes(QS[i][6])).length;
 function mastery(code){const a=qOf[code]||[];if(!a.length)return 0;let m=0;a.forEach(i=>{const x=S.q[QID(i)];if(x&&x.b>=3)m++});return m/a.length}
 function seenFrac(code){const a=qOf[code]||[];let m=0;a.forEach(i=>{if(S.q[QID(i)])m++});return a.length?m/a.length:0}
 function dueIds(){const t=Date.now();return Object.keys(S.q).filter(id=>POS[id]!==undefined).map(id=>POS[id]).filter(i=>S.q[QID(i)].due<=t)}
@@ -506,12 +508,12 @@ function mockHome(){
  const hist=(S.mock||[]).slice(-5).reverse();
  let h=`<div class="card"><div class="h2">اختبار بزمن (أسئلة من كل المعايير)</div><p class="mute">20 سؤالًا في 40 دقيقة، أي دقيقتان للسؤال كما في نسبة اختبار الهيئة (60 سؤالًا في 120 دقيقة). بدون إجابة فورية: تظهر النتيجة والأخطاء في النهاية، وتدخل أخطاؤك في المراجعة.</p>
  <a class="btn block gold" href="#/mockrun">اختبار سريع: 20 سؤالًا / 40 دقيقة</a></div>
- <div class="card"><div class="h2">اختبار بصيغة الهيئة: 60 سؤالًا / 120 دقيقة</div><p class="mute">نفس عدد الأسئلة والزمن المعلنين لاختبار IFRS من الهيئة السعودية، بالعربية فقط (بدون ترجمة)، والنجاح 60% أي 36 من 60. الأسئلة أصلية من تأليفي وغير معايَرة، فالنتيجة مؤشر تقريبي لا توقع للدرجة الحقيقية. لا تظهر الإجابات إلا في النهاية. الأسئلة مسحوبة عشوائيًا من بنك ${QS.length} سؤالًا، فقد يتكرر بعضها بين المحاولات.</p><a class="btn block" href="#/mockrun60">ابدأ اختبار الـ 60</a></div>
+ <div class="card"><div class="h2">اختبار بصيغة الهيئة: 60 سؤالًا / 120 دقيقة</div><p class="mute">نفس عدد الأسئلة والزمن المعلنين لاختبار IFRS من الهيئة السعودية، بالعربية فقط (بدون ترجمة)، والنجاح 60% أي 36 من 60. الأسئلة أصلية من تأليفي وغير معايَرة، فالنتيجة مؤشر تقريبي لا توقع للدرجة الحقيقية. لا تظهر الإجابات إلا في النهاية. الأسئلة مسحوبة عشوائيًا من بنك ${POOLN} سؤالًا، فقد يتكرر بعضها بين المحاولات.</p><a class="btn block" href="#/mockrun60">ابدأ اختبار الـ 60</a></div>
  <div class="card"><div class="h2">ورقة المحاسبة المالية بصيغة الزمالة</div><p class="mute">60 سؤالًا في 180 دقيقة، وكل الـ43 معيارًا داخل الورقة مرة على الأقل، بالعربية فقط، والنجاح 60% أي 36 من 60. هذه هي الورقة الأولى (اختيار من متعدد) من مادة المحاسبة المالية في زمالة الهيئة؛ الورقة المقالية لم تُؤلف أسئلتها بعد.</p><a class="btn block gold" href="#/paperfa">ابدأ ورقة المحاسبة المالية</a></div>
  <div class="card"><div class="h2">اختبار مخصص</div><p class="mute">اختر المعايير والمستوى وعدد الأسئلة.</p><a class="btn block ghost" href="#/custom">ابنِ اختبارك</a></div>
  <div class="card"><div class="h2">حاسبات</div><p class="mute">ربحية السهم، التزام الإيجار، التكلفة المستنفدة، الضريبة المؤجلة، الشهرة، الخسارة الائتمانية.</p><a class="btn block ghost" href="#/calc">افتح الحاسبات</a></div>
  <div class="card"><div class="h2">ورقة المراجعة بصيغة الزمالة</div><p class="mute">90 سؤالًا في 180 دقيقة، بتوزيع موضوعات الهيئة العشرة، والنجاح في المادة 60 من 100 ومنها 5 من 25 في الورقة المقالية. هذه الورقة الأولى فقط، فدرجتها من 75 ولا تكفي وحدها للحكم بالنجاح. كل سؤال مربوط بمعيار ورقم بند، ويظهر سجل الأخطاء برقم البند والموضوع.</p><a class="btn block gold" href="#/paperaudit">ابدأ ورقة المراجعة</a></div>
- <div class="card"><div class="h2">اختبار صعب: 40 سؤالًا / 80 دقيقة</div><p class="mute">من الأسئلة المتقدمة والحسابية وأسئلة السيناريو فقط (حوالي ${QS.filter(q=>['h','c','s'].includes(q[6])).length} سؤالًا في البنك). أصعب من الاختبار العادي بحسب تقديري أنا، ولم أعايره على اختبار حقيقي. حد النجاح المعتمد هنا 60%.</p><a class="btn block" href="#/mockhard">ابدأ الاختبار الصعب</a></div>`;
+ <div class="card"><div class="h2">اختبار صعب: 40 سؤالًا / 80 دقيقة</div><p class="mute">من الأسئلة المتقدمة والحسابية وأسئلة السيناريو فقط (حوالي ${HARDPOOLN} سؤالًا في البنك). أصعب من الاختبار العادي بحسب تقديري أنا، ولم أعايره على اختبار حقيقي. حد النجاح المعتمد هنا 60%.</p><a class="btn block" href="#/mockhard">ابدأ الاختبار الصعب</a></div>`;
  if(hist.length){h+=`<div class="card"><div class="h2">آخر المحاولات</div>`+hist.map(m=>`<div class="li"><span>${m.d}</span><b>${m.ok} / ${m.n}</b></div>`).join('')+`</div>`}
  h+=aboutNote();$('#app').innerHTML=h}
 function fmtT(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'):m+':'+String(ss).padStart(2,'0')}
@@ -529,7 +531,7 @@ function startMockFA(){
  TIMER=setInterval(()=>{if(!SESS||SESS.kind!=='mock'){clearInterval(TIMER);return}const t=Math.max(0,SESS.end-Date.now());const el=document.getElementById('tm');if(el)el.textContent=fmtT(t);if(t<=0){clearInterval(TIMER);mockEnd()}},500);
 }
 let TIMER=null;
-function startMock(n,mins,hard){let pool=QS.map((_,i)=>i).filter(i=>!isExtra(i));if(hard)pool=pool.filter(i=>['h','c','s'].includes(QS[i][6]));const ids=arguments[3]||shuffle(pool).slice(0,n);
+function startMock(n,mins,hard){let pool=examPool();if(hard)pool=pool.filter(i=>['h','c','s'].includes(QS[i][6]));const ids=arguments[3]||shuffle(pool).slice(0,n);
  SESS={kind:'mock',queue:ids.map(i=>({id:i})),i:0,res:[],answered:null,end:Date.now()+mins*60000,exam:n===60&&!arguments[3],hard:!!hard,mins:mins};mockQ();
  clearInterval(TIMER);TIMER=setInterval(()=>{if(!SESS||SESS.kind!=='mock'){clearInterval(TIMER);return}const t=Math.max(0,SESS.end-Date.now());const el=document.getElementById('tm');if(el)el.textContent=fmtT(t);if(t<=0){clearInterval(TIMER);mockEnd()}},500)}
 function mockQ(){const s=SESS;if(!s||s.kind!=='mock')return;if(s.i>=s.queue.length)return mockEnd();
@@ -742,7 +744,7 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v39</b> · بنك <b>300</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v40</b> · بنك <b>${QS.length}</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">لوحة التقدم</div><p class="mute">أداؤك لكل معيار، حسب أقسام المنهج، ومواضع الضعف اللي تستحق تركيز.</p><a class="btn block gold" href="#/progress">افتح لوحة التقدم</a></div>
@@ -794,7 +796,7 @@ let CT={codes:new Set(),lvl:'all',n:20,timed:true};
 function lvOk(i,l){return l==='all'||LV[l].includes(QS[i][6])}
 function customHome(){
  $('#ttl').textContent='اختبار مخصص';$('#sub').textContent='اختر المعايير والمستوى وعدد الأسئلة';
- const pool=()=>QS.map((_,i)=>i).filter(i=>!isExtra(i)&&(CT.codes.size===0||CT.codes.has(QS[i][0]))&&lvOk(i,CT.lvl));
+ const pool=()=>examPool().filter(i=>(CT.codes.size===0||CT.codes.has(QS[i][0]))&&lvOk(i,CT.lvl));
  let h=`<div class="card"><div class="h2">المعايير</div><div class="mute">لا تختر شيئًا لتشمل كل المعايير.</div><div id="cs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">`+
  STD.filter(s=>(qOf[s.code]||[]).length).map(s=>`<button type="button" class="btn sm ${CT.codes.has(s.code)?'':'ghost'}" data-c="${esc(s.code)}">${esc(s.code)}</button>`).join('')+`</div>
  <div style="margin-top:8px"><button type="button" class="btn sm ghost" id="cclr">مسح الاختيار</button></div></div>
