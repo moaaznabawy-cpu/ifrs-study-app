@@ -295,6 +295,7 @@ function route(){const h=location.hash.replace(/^#/,'')||'/';const [path,qs]=h.s
  else if(r==='custom'){setNav('t-mock');customHome()}
  else if(r==='calc'){setNav('t-mock');calcPage(p[1])}
  else if(r==='plan'){setNav('t-plan');plan()}
+ else if(r==='progress'){setNav('t-me');progress()}
  else if(r==='daily'){setNav('t-plan');daily()}
  else if(r==='changes'){setNav('t-plan');changes()}
  else if(r==='dipifr'){setNav('t-plan');dipifr()}
@@ -639,6 +640,46 @@ function daily(){
  $('#app').innerHTML=h;
 }
 
+
+function progress(){
+ $('#ttl').textContent='لوحة التقدم';$('#sub').textContent='أداؤك لكل معيار ومواضع الضعف';
+ const rows=STD.map(s=>{
+  const ids=qOf[s.code]||[];let n=0,w=0,seen=0;
+  ids.forEach(i=>{const r=S.q[QS[i][10]];if(r){n+=r.s||0;w+=r.w||0;if((r.s||0)>0)seen++}});
+  return {code:s.code,part:s.part,n:n,w:w,seen:seen,total:ids.length,acc:n?(n-w)/n:null};
+ });
+ const tN=rows.reduce((a,r)=>a+r.n,0),tW=rows.reduce((a,r)=>a+r.w,0);
+ const done=rows.filter(r=>r.seen>0).length;
+ const due=QS.filter(q=>{const r=S.q[q[10]];return r&&r.due&&r.due<=Date.now()}).length;
+ let h='<div class="card"><div class="h2">الصورة الكبيرة</div>';
+ h+='<div class="row"><span>أسئلة جاوبتها</span><b>'+tN+'</b></div>';
+ h+='<div class="row"><span>دقة الإجابات</span><b>'+(tN?Math.round((tN-tW)/tN*100)+'%':'—')+'</b></div>';
+ h+='<div class="row"><span>معايير بدأت فيها</span><b>'+done+' من '+rows.length+'</b></div>';
+ h+='<div class="row"><span>مستحقة للمراجعة النهارده</span><b>'+due+'</b></div>';
+ h+='<div class="row"><span>سلسلة الأيام</span><b>'+streak()+'</b></div></div>';
+ const AREAS={A:'أ',B:'ب',C:'ج',D:'د',E:'هـ',F:'و'};
+ h+='<div class="card"><div class="h2">حسب القسم</div>';
+ ['A','B','C','D','E','F'].forEach(p=>{const rs=rows.filter(r=>r.part===p);if(!rs.length)return;
+  const n=rs.reduce((a,r)=>a+r.n,0),w=rs.reduce((a,r)=>a+r.w,0);
+  h+='<div class="row"><span>قسم '+AREAS[p]+'</span><b>'+(n?Math.round((n-w)/n*100)+'%':'—')+' <span class="mute">('+n+' إجابة)</span></b></div>'});
+ h+='</div>';
+ const weak=rows.filter(r=>r.n>=3&&r.acc!==null).sort((a,b)=>a.acc-b.acc).slice(0,5);
+ h+='<div class="card"><div class="h2">مواضع الضعف</div>';
+ if(!weak.length)h+='<div class="mute">لسه مش كفاية إجابات. جاوب ٣ أسئلة على الأقل في معيار عشان يظهر هنا.</div>';
+ else weak.forEach(r=>{h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)"><div><b>'+esc(r.code)+'</b><div class="mute" style="font-size:.82rem">'+Math.round(r.acc*100)+'% صح · '+r.n+' إجابة · '+r.seen+' من '+r.total+' سؤال</div></div><a class="btn sm gold" style="flex:0 0 auto" href="#/quiz/'+encodeURIComponent(r.code)+'">تدرّب</a></div>'});
+ h+='</div>';
+ h+='<div class="card"><div class="h2">كل المعايير</div><div class="mute" style="font-size:.82rem;margin-bottom:6px">اضغط المعيار تفتح أسئلته.</div>';
+ rows.slice().sort((a,b)=>(a.acc===null?2:a.acc)-(b.acc===null?2:b.acc)||b.n-a.n).forEach(r=>{
+  h+='<a href="#/quiz/'+encodeURIComponent(r.code)+'" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit"><span>'+esc(r.code)+'</span><span class="mute">'+(r.acc===null?'لم يبدأ':Math.round(r.acc*100)+'%')+' · '+r.seen+'/'+r.total+'</span></a>'});
+ h+='</div>';
+ const ms=(S.mock||[]).slice(-5).reverse();
+ h+='<div class="card"><div class="h2">آخر الاختبارات</div>';
+ if(!ms.length)h+='<div class="mute">مفيش اختبار بزمن لسه. <a href="#/mock">ابدأ واحد</a>.</div>';
+ else ms.forEach(m=>{h+='<div class="row"><span>'+esc(m.d)+'</span><b>'+m.ok+' من '+m.n+'</b></div>'});
+ h+='</div>';
+ $('#app').innerHTML=h;
+}
+
 function plan(){
  $('#ttl').textContent='خطة 31 أسبوعًا حتى نهاية يونيو 2027';
  const st=new Date(2026,10,26).getTime();const wkNow=Math.floor((Date.now()-st)/(7*DAY))+1;
@@ -677,9 +718,10 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v36</b> · بنك <b>300</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v37</b> · بنك <b>300</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
+<div class="card"><div class="h2">لوحة التقدم</div><p class="mute">أداؤك لكل معيار، حسب أقسام المنهج، ومواضع الضعف اللي تستحق تركيز.</p><a class="btn block gold" href="#/progress">افتح لوحة التقدم</a></div>
 <div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
 <div class="card"><div class="h2">نسخة احتياطية</div><p class="mute">التصدير يكتب ملف JSON فيه تقدمك كله. الاستيراد يستبدل التقدم الحالي بعد تأكيدك، ويقبل ملفاً صادراً من هذا التطبيق فقط.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="bk-exp" class="btn" type="button" style="flex:1;min-width:130px">تصدير التقدم</button><button id="bk-imp" class="btn ghost" type="button" style="flex:1;min-width:130px">استيراد ملف</button></div><input id="bk-file" type="file" accept="application/json,.json" hidden><div class="mute" id="bk-note" style="margin-top:10px;font-size:.85rem"></div></div>
 <div class="card"><div class="h2">منهج الورشة</div><p class="mute">مسار الورشة جاهز كشكل: الوحدات والساعات والمراجع. المحتوى بيتحمّل من ملف الورشة لما يوصل.</p><a class="btn block" href="#/workshop">افتح منهج الورشة</a></div>
