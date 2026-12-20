@@ -595,7 +595,7 @@ function changes(){
  groups.forEach(function(g){
   var list=CHG.filter(function(x){return x.y===g[0]});
   if(!list.length)return;
-  h+='<div class="card"><div class="row"><b>'+g[1]+'</b><span class="chip">'+list.length+' تغيير</span></div>';
+  h+='<div class="card"><div class="row"><b>'+g[1]+'</b><span class="chip">'+String(list.length).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+(list.length===1?' تغيير واحد':list.length===2?' تغييران':list.length<=10?' تغييرات':' تغييرًا')+'</span></div>';
   list.forEach(function(x){
    h+='<div style="padding:10px 0;border-bottom:1px solid var(--line2)">'+
       '<div><b>'+esc(x.t)+'</b></div><div class="mute" style="margin-top:4px">'+esc(x.n)+'</div>'+
@@ -647,7 +647,7 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v30</b> · بنك <b>284</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v31</b> · بنك <b>284</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">إحصائياتك</div><div class="mute">أسئلة أجبتها: ${tot} · أخطاء: ${wrong} · سلسلة: ${streak()} يوم</div></div>
