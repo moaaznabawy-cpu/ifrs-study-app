@@ -56,14 +56,44 @@ def score(opts, exp):
     return out
 
 
+def extract_object(html):
+    """نص اول كائن JSON بعد `const X =` مهما كان ترتيب مفاتيحه (مش شرط يبدا بـ"std")."""
+    m = re.search(r'(?:const|var|let)\s+\w+\s*=\s*\{', html)
+    if not m:
+        return None
+    start = m.end() - 1
+    depth = 0
+    i = start
+    quote = None
+    n = len(html)
+    while i < n:
+        ch = html[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('"', "'"):
+            quote = ch
+        elif ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0:
+                return html[start:i + 1]
+        i += 1
+    return None
+
+
 def load(path):
     if path.endswith('.json'):
         return json.load(open(path, encoding='utf-8'))
     html = open(path, encoding='utf-8').read()
-    m = re.search(r'(?:const|var|let)\s+\w+\s*=\s*(\{"std".*?\})\s*;', html, re.S)
-    if not m:
+    obj = extract_object(html)
+    if obj is None:
         raise SystemExit('no question data found in the HTML')
-    return json.loads(m.group(1))['q']
+    return json.loads(obj)['q']
 
 
 def main():
