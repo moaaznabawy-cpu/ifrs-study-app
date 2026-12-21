@@ -205,6 +205,13 @@ const DAY=86400000;
 const INTERVALS=[0,1,3,7,14];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// RTL: تعبير فيه أرقام عربي-هندي بيتفك وبيتقلب جوه سياق RTL. بنكتب الأرقام لاتيني
+// ونلفّ كل تعبير في <bdi dir="ltr"> عشان الترتيب يفضل زي ما هو (٢١-١٢-٢٠٢٦).
+const ARD='٠١٢٣٤٥٦٧٨٩';
+const numLtr=s=>String(s).replace(/[٠-٩]/g,c=>String(ARD.indexOf(c))).replace(/٬/g,',').replace(/٫/g,'.')
+ .replace(/[0-9][0-9.,()+\-−×÷=*/%\s]*[0-9)]|[0-9]/g,m=>'<bdi dir="ltr" style="display:inline-block;max-width:100%">'+m.replace(/\s+$/,'')+'</bdi>');
+const markNow=s=>s.replace(/\(([٠-٩]+) درجات\)/g,'<span style="white-space:nowrap">($1 درجات)</span>');
+const bilN=(en,ar)=>{let o='';if(S.lang!=='ar')o+=`<div class="en">${esc(en)}</div>`;if(S.lang!=='en')o+=`<div class="ar">${numLtr(esc(ar))}</div>`;return o};
 let S=load();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v===1){if(!x.mig){const ks=Object.keys(x.q);let newest=0;ks.forEach(k=>{const r=x.q[k];if(r&&typeof r.due==='number'&&typeof r.b==='number'){const t0=r.due-(INTERVALS[r.b]||0)*DAY;if(t0>newest)newest=t0}});/* وقت آخر إجابة محفوظ جوه كل سؤال: due ناقص فترة الصندوق. لو أحدث إجابة قبل دمج البنك الجديد (2026-12-17 12:02 UTC) يبقى المحفوظ من ترتيب الـ281. */const t=(newest&&newest<CUT)?D.mig281:D.mig;if(t){const y={};ks.forEach(k=>{const id=t[+k];if(id)y[id]=x.q[k]});x.q=y}x.mig=1}if(!x.n)x.n=D.n;return x}}catch(e){}
  return {v:1,mig:1,n:D.n,q:{},weak:{},read:{},lang:'both',fs:1,start:Date.now(),log:{},mock:[]}}
@@ -733,12 +740,12 @@ function wqList(){
 function wqPage(id){
  const w=(D.wq||[]).filter(x=>x.id===id)[0];if(!w){location.hash='#/written';return}
  $('#ttl').textContent='سؤال '+w.n;$('#sub').textContent=w.marks+' درجة';
- let h='<div class="card"><div class="h2">'+esc(w.t_ar)+'</div><div class="sec" style="line-height:2;font-size:1rem">'+bil(w.q_en,w.q_ar)+'</div></div>';
+ let h='<div class="card"><div class="h2">'+esc(w.t_ar)+'</div><div class="sec" style="line-height:2;font-size:1rem">'+bilN(w.q_en,w.q_ar)+'</div></div>';
  h+='<div class="card"><button class="btn block gold" id="rev">أظهر نموذج الإجابة وتوزيع الدرجات</button><div id="ans" style="display:none;margin-top:10px"></div></div>';
  h+='<div class="card"><div class="mute">المرجع: '+esc(w.ref)+'</div></div>';
  $('#app').innerHTML=h;
  $('#rev').onclick=()=>{const a=$('#ans');if(a.style.display!=='none'){a.style.display='none';$('#rev').textContent='أظهر نموذج الإجابة وتوزيع الدرجات';return}
-  a.innerHTML=(S.lang!=='ar'?'<div class="en" style="line-height:1.9">'+w.a_en.map(x=>'• '+esc(x)).join('<br>')+'</div>':'')+(S.lang!=='en'?'<div style="line-height:1.9">'+w.a_ar.map(x=>'• '+esc(x)).join('<br>')+'</div>':'');
+  a.innerHTML=(S.lang!=='ar'?'<div class="en" style="line-height:1.9">'+w.a_en.map(x=>'• '+esc(x)).join('<br>')+'</div>':'')+(S.lang!=='en'?'<div style="line-height:1.9">'+w.a_ar.map(x=>'• '+numLtr(markNow(esc(x)))).join('<br>')+'</div>':'');
   a.style.display='block';$('#rev').textContent='إخفاء نموذج الإجابة'};
 }
 function wmockPage(id){
@@ -790,7 +797,7 @@ function workshop(){
 function me(){
  $('#ttl').textContent='أنا';
  const tot=Object.values(S.q).reduce((a,x)=>a+x.s,0),wrong=Object.values(S.q).reduce((a,x)=>a+x.w,0);
- let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v49</b> · بنك <b>${QS.length}</b> سؤال</div></div>
+ let h=`<div class="card"><div class="h2">الإصدار</div><div class="mute">الإصدار <b id="appVer">2.6.0</b> · كاش <b>v52</b> · بنك <b>${QS.length}</b> سؤال</div></div>
 <div class="card"><div class="h2">مسار الدبلومة (DipIFR)</div><p class="mute">المنهج الرسمي بأربعة أقسام (A–D) و٣١ بنداً، كل بند مربوط بمعياره في التطبيق، ومعاه المواضيع المستثناة. نسخة ACCA: ديسمبر ٢٠٢٦ – يونيو ٢٠٢٧.</p><a class="btn block gold" href="#/dipifr">افتح مسار الدبلومة</a></div>
 <div class="card"><div class="h2">تغييرات المعايير ٢٠٢٥–٢٠٢٩</div><p class="mute">كل تغيير بتاريخ سريانه: IFRS 18 و19 من ٢٠٢٧، تعديلات IFRS 9 وIAS 21 من ٢٠٢٥–٢٠٢٦، وIFRS 20 من ٢٠٢٩.</p><a class="btn block gold" href="#/changes">افتح تغييرات المعايير</a></div>
 <div class="card"><div class="h2">لوحة التقدم</div><p class="mute">أداؤك لكل معيار، حسب أقسام المنهج، ومواضع الضعف اللي تستحق تركيز.</p><a class="btn block gold" href="#/progress">افتح لوحة التقدم</a></div>
