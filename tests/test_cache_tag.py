@@ -1,9 +1,10 @@
 import io
+import os
 import re
 import unittest
 
 
-ROOT = '/tmp/mainnow'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class CacheTagTest(unittest.TestCase):
